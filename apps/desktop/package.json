@@ -16,7 +16,7 @@
     "@zinc/shared": "0.1.0"
   },
   "devDependencies": {
-    "electron": "^35.1.5",
+    "electron": "^45.7.0",
     "electron-builder": "^26.0.12"
   }
 }

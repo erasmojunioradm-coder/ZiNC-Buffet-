@@ -1,0 +1,22 @@
+{
+  "name": "@zinc/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/apps/desktop/src/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:win": "tsc -p tsconfig.json && electron-builder --win --config electron-builder.yml",
+    "build:linux": "tsc -p tsconfig.json && electron-builder --linux deb --config electron-builder.yml",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "@zinc/shared": "0.1.0"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12"
+  }
+}

@@ -1,0 +1,55 @@
+name: Gerar Instaladores (.exe e .deb)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    name: Build ${{ matrix.label }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            label: Windows (.exe)
+            command: pnpm build:win
+            artifact: zinc-buffet-windows-installer
+            path: apps/desktop/release/*.exe
+          - os: ubuntu-latest
+            label: Linux / Pop!_OS (.deb)
+            command: pnpm build:linux
+            artifact: zinc-buffet-linux-deb
+            path: apps/desktop/release/*.deb
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Baixar código-fonte
+        uses: actions/checkout@v4
+
+      - name: Configurar pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Instalar dependências
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Gerar Prisma Client e compilar instalador
+        run: ${{ matrix.command }}
+
+      - name: Anexar instalador pronto para download
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.path }}
+          if-no-files-found: error

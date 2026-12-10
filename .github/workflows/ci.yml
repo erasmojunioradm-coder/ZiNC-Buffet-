@@ -1,0 +1,105 @@
+name: CI (Verificação automática)
+
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+
+jobs:
+  verify:
+    name: Typecheck, Testes e Isolamento
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar código-fonte
+        uses: actions/checkout@v4
+
+      - name: Configurar pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Instalar dependências
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Gerar Prisma Client
+        run: pnpm db:generate
+
+      - name: Executar typecheck em todos os pacotes (continua se falhar)
+        id: typecheck
+        continue-on-error: true
+        run: |
+          mkdir -p ci-logs
+          set -o pipefail
+          pnpm -r typecheck 2>&1 | tee ci-logs/typecheck.log
+
+      - name: Executar testes em todos os pacotes (continua se falhar)
+        id: tests
+        continue-on-error: true
+        run: |
+          mkdir -p ci-logs
+          set -o pipefail
+          pnpm -r test 2>&1 | tee ci-logs/tests.log
+
+      - name: Varredura de isolamento e escopo exclusivo ZiNC Buffet
+        id: isolation
+        continue-on-error: true
+        run: |
+          mkdir -p ci-logs
+          set -o pipefail
+          pnpm check:isolation 2>&1 | tee ci-logs/isolation.log
+
+      - name: Gerar Resumo para copiar e colar na IA
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## Resumo para copiar e colar na IA"
+            echo ""
+            echo "Corrija os erros abaixo no ERP ZINC Buffet (commit \`${GITHUB_SHA}\`, branch \`${GITHUB_REF_NAME}\`):"
+            echo ""
+            echo "- Typecheck: **${{ steps.typecheck.outcome }}**"
+            echo "- Testes: **${{ steps.tests.outcome }}**"
+            echo "- Isolamento: **${{ steps.isolation.outcome }}**"
+            echo ""
+            echo "### Primeiros 60 erros de código (typecheck)"
+            echo '```text'
+            if [ -f ci-logs/typecheck.log ]; then
+              grep -E "error TS|ERR_PNPM" ci-logs/typecheck.log | head -n 60 || tail -n 60 ci-logs/typecheck.log
+            else
+              echo "Log de typecheck não encontrado."
+            fi
+            echo '```'
+            echo ""
+            echo "### Testes que falharam / resumo dos testes"
+            echo '```text'
+            if [ -f ci-logs/tests.log ]; then
+              grep -E "FAIL|AssertionError|Error:|Test Files|Tests" ci-logs/tests.log | head -n 60 || tail -n 60 ci-logs/tests.log
+            else
+              echo "Log de testes não encontrado."
+            fi
+            echo '```'
+            echo ""
+            echo "### Varredura de isolamento"
+            echo '```text'
+            cat ci-logs/isolation.log || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Salvar logs completos como artefato
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-logs-${{ github.run_id }}
+          path: ci-logs/
+
+      - name: Falhar job se alguma verificação obrigatória falhou
+        if: steps.typecheck.outcome != 'success' || steps.tests.outcome != 'success' || steps.isolation.outcome != 'success'
+        run: exit 1

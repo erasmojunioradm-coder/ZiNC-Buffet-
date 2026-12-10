@@ -1,0 +1,6 @@
+{
+  "name": "ZiNC Buffet ERP",
+  "description": "Sistema independente de gestão de eventos, cardápios, produção, estoque e financeiro da ZiNC Buffet.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

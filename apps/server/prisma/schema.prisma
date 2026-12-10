@@ -1,0 +1,240 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "windows", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model SystemMetadata {
+  id            String   @id @default("singleton")
+  appName       String   @default("ZiNC Buffet")
+  schemaVersion String   @default("3")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Company {
+  id                    String   @id @default("singleton")
+  tradeName             String
+  legalName             String
+  cnpj                  String   @unique
+  stateRegistration     String   @default("")
+  municipalRegistration String   @default("")
+  taxRegime             String   @default("Simples Nacional")
+  cnae                  String   @default("")
+  zipCode               String   @default("")
+  street                String   @default("")
+  number                String   @default("")
+  complement            String   @default("")
+  neighborhood          String   @default("")
+  city                  String   @default("")
+  state                 String   @default("")
+  phone                 String   @default("")
+  whatsapp              String   @default("")
+  email                 String   @default("")
+  website               String   @default("")
+  instagram             String   @default("")
+  logoDataUrl           String   @default("")
+  legalResponsibleName  String   @default("")
+  legalResponsibleCpf   String   @default("")
+  legalResponsibleRole  String   @default("Proprietário")
+  openingHours          String   @default("")
+  pixKeyType            String   @default("cnpj")
+  pixKey                String   @default("")
+  pixReceiverName       String   @default("")
+  pixCity               String   @default("")
+  bankName              String   @default("")
+  bankBranch            String   @default("")
+  bankAccount           String   @default("")
+  bankAccountType       String   @default("")
+  defaultReceiptText    String   @default("")
+  defaultContractText   String   @default("")
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+}
+
+model Permission {
+  id              String           @id @default(cuid())
+  code            String           @unique
+  module          String
+  action          String
+  label           String
+  description     String           @default("")
+  rolePermissions RolePermission[]
+  userPermissions UserPermission[]
+}
+
+model Role {
+  id              String           @id @default(cuid())
+  companyId       String           @default("singleton")
+  slug            String           @unique
+  name            String
+  description     String           @default("")
+  isSystem        Boolean          @default(false)
+  isAdmin         Boolean          @default(false)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  rolePermissions RolePermission[]
+  users           User[]
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+}
+
+model Employee {
+  id        String    @id @default(cuid())
+  companyId String    @default("singleton")
+  fullName  String
+  cpf       String    @default("")
+  email     String    @default("")
+  phone     String    @default("")
+  jobTitle  String
+  notes     String    @default("")
+  active    Boolean   @default(true)
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  user      User?
+}
+
+model User {
+  id                  String               @id @default(cuid())
+  companyId           String               @default("singleton")
+  name                String
+  cpf                 String               @default("")
+  email               String               @unique
+  phone               String               @default("")
+  photoDataUrl        String               @default("")
+  passwordHash        String
+  mustChangePassword  Boolean              @default(false)
+  failedLoginAttempts Int                  @default(0)
+  lockedUntil         DateTime?
+  isOwner             Boolean              @default(false)
+  active              Boolean              @default(true)
+  roleId              String
+  role                Role                 @relation(fields: [roleId], references: [id])
+  employeeId          String?              @unique
+  employee            Employee?            @relation(fields: [employeeId], references: [id])
+  lastLoginAt         DateTime?
+  deletedAt           DateTime?
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+  userPermissions     UserPermission[]
+  sessions            Session[]
+  passwordResetTokens PasswordResetToken[]
+}
+
+model UserPermission {
+  userId       String
+  permissionId String
+  granted      Boolean    @default(true)
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([userId, permissionId])
+}
+
+model Session {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ipAddress String    @default("")
+  userAgent String    @default("")
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
+model PasswordResetToken {
+  id              String    @id @default(cuid())
+  userId          String
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash       String    @unique
+  mode            String    @default("token")
+  createdByUserId String?
+  expiresAt       DateTime
+  usedAt          DateTime?
+  createdAt       DateTime  @default(now())
+
+  @@index([userId])
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  companyId   String   @default("singleton")
+  actorUserId String?
+  actorName   String   @default("Sistema")
+  actorEmail  String   @default("")
+  action      String
+  entityType  String
+  entityId    String   @default("")
+  summary     String
+  beforeJson  String?
+  afterJson   String?
+  ipAddress   String   @default("")
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([action])
+  @@index([entityType])
+}
+
+model Setting {
+  key             String   @id
+  companyId       String   @default("singleton")
+  valueJson       String
+  updatedByUserId String?
+  updatedAt       DateTime @updatedAt
+}
+
+model DocumentSequence {
+  id           String   @id @default(cuid())
+  companyId    String   @default("singleton")
+  documentType String   @unique
+  prefix       String   @default("")
+  currentValue Int      @default(0)
+  padding      Int      @default(4)
+  updatedAt    DateTime @updatedAt
+}
+
+model DiagnosticError {
+  id               String    @id @default(cuid())
+  companyId        String    @default("singleton")
+  requestId        String    @default("")
+  source           String    @default("server")
+  severity         String    @default("error")
+  code             String    @default("INTERNAL_ERROR")
+  message          String
+  stack            String    @default("")
+  method           String    @default("")
+  path             String    @default("")
+  statusCode       Int?
+  route            String    @default("")
+  userAction       String    @default("")
+  userId           String?
+  userName         String    @default("")
+  requestBodyJson  String    @default("")
+  contextJson      String    @default("")
+  resolved         Boolean   @default(false)
+  resolvedAt       DateTime?
+  resolvedByUserId String?
+  resolvedByName   String    @default("")
+  createdAt        DateTime  @default(now())
+
+  @@index([createdAt])
+  @@index([requestId])
+  @@index([resolved])
+  @@index([source])
+}

@@ -1,0 +1,28 @@
+{
+  "name": "@zinc/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/apps/server/src/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/apps/server/src/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "lint": "eslint src",
+    "db:generate": "prisma generate --schema=prisma/schema.prisma",
+    "db:migrate": "prisma migrate deploy --schema=prisma/schema.prisma"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.1.5",
+    "@fastify/cors": "^11.4.3",
+    "@fastify/static": "^11.0.0",
+    "@prisma/client": "6.19.0",
+    "@zinc/shared": "0.1.0",
+    "argon2": "^0.45.2",
+    "fastify": "^5.12.8",
+    "prisma": "6.19.0",
+    "zod": "^4.6.7"
+  }
+}

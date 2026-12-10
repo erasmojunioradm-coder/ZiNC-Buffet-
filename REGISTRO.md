@@ -1,0 +1,17 @@
+# REGISTRO.md — Índice de registros do projeto
+
+Este arquivo centraliza o registro técnico de cada etapa concluída do **ZiNC Buffet ERP**, mantendo rastreabilidade entre requisitos, módulos, rotas, modelos Prisma e isolamento de escopo.
+
+## Registros por etapa
+
+- [ETAPA 01 — Fundação do projeto e instaladores](docs/registro/etapa-01-fundacao.md) — Concluída
+- [ETAPA 02 — Design System e experiência bonita](docs/registro/etapa-02-design-system.md) — Concluída
+- [ETAPA 03 — Cadastro da empresa, login, recuperação de senha, perfis e auditoria](docs/registro/etapa-03-empresa-auth-perfis.md) — Concluída
+- [ETAPA 04 — Diagnóstico de erros com "Copiar para a IA"](docs/registro/etapa-04-diagnostico-erros.md) — Concluída
+
+## Documentos vivos complementares
+
+- [CONTEXTO.md](CONTEXTO.md) — Regras mestras de domínio, stack e isolamento.
+- [docs/ZINC-pacote-vivo.md](docs/ZINC-pacote-vivo.md) — Estado consolidado atual do sistema.
+- [SUPOSICOES.md](SUPOSICOES.md) — Decisões técnicas e premissas documentadas.
+- [PENDENCIAS.md](PENDENCIAS.md) — Testes reais pendentes (GitHub Actions, dispositivos, hardware e serviços externos).

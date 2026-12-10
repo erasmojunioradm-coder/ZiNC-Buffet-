@@ -1,0 +1,52 @@
+appId: com.zinc.buffet
+productName: ERP ZINC Buffet
+copyright: Copyright © 2026 ZiNC Buffet
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - src/first-run.html
+  - package.json
+asar: true
+asarUnpack:
+  - "**/node_modules/.prisma/**/*"
+  - "**/node_modules/@prisma/engines/**/*"
+  - "**/node_modules/argon2/**/*"
+  - "**/apps/server/prisma/**/*"
+extraResources:
+  - from: ../server/dist
+    to: server/dist
+  - from: ../server/prisma
+    to: server/prisma
+  - from: ../web/dist
+    to: web/dist
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.png
+  artifactName: ERP-ZINC-Buffet-Setup-${version}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: ERP ZINC Buffet
+  deleteAppDataOnUninstall: false
+  installerLanguages:
+    - pt_BR
+linux:
+  target:
+    - target: deb
+      arch:
+        - x64
+  icon: build/icon.png
+  category: Office
+  packageCategory: office
+  maintainer: ZiNC Buffet <contato@zincbuffet.local>
+  synopsis: ERP independente de gestão de eventos da ZiNC Buffet
+  description: Sistema independente de gestão de festas, cardápios, produção, estoque e financeiro exclusivo da ZiNC Buffet.
+  artifactName: ERP-ZINC-Buffet-${version}-${arch}.${ext}

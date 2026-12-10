@@ -1,0 +1,31 @@
+# PENDENCIAS.md — Itens que dependem de teste real externo
+
+Este documento registra tudo o que foi implementado em código/estrutura, mas **ainda não foi executado em ambiente real** fora do container de desenvolvimento e, portanto, precisa de validação prática pelo usuário.
+
+## ETAPA 1 — Pendente de teste real
+
+1. **Execução dos workflows no GitHub Actions (`ci.yml` e `build-installers.yml`):**
+   - Necessário sincronizar o código com o repositório exclusivo do ZiNC Buffet no GitHub e confirmar a execução verde de `pnpm -r typecheck`, `pnpm -r test`, geração do `GITHUB_STEP_SUMMARY` e geração dos artefatos `.exe` e `.deb`.
+2. **Instalação e execução do `.exe` (NSIS) no Windows 10/11:**
+   - Baixar o artefato `.exe` do GitHub Actions, instalar em computador Windows real, verificar ícone âmbar, atalhos, descompactação correta do motor do Prisma fora do `asar`, criação de `%APPDATA%\ZINC-Buffet`, janela de primeira execução ("SERVIDOR ou CLIENTE?") e diálogo de consentimento para liberação da porta `4310` no Firewall do Windows.
+3. **Instalação e execução do `.deb` no Linux / Pop!_OS:**
+   - Baixar o artefato `.deb` do GitHub Actions, instalar com `sudo apt install ./arquivo.deb`, testar abertura em modo SERVIDOR, verificar criação de `~/.local/share/ZINC-Buffet` e liberar a porta `4310` no `ufw` (`sudo ufw allow 4310/tcp`).
+4. **Teste de rede real em modo CLIENTE:**
+   - Em um segundo computador na mesma rede local (ou VPN), escolher modo CLIENTE, informar `IP_DO_SERVIDOR:4310`, validar o teste de conexão e conferir que a interface conecta ao servidor da empresa e permite trocar de modo depois.
+
+## ETAPA 2 — Pendente de teste real em dispositivos
+
+1. **Conferência visual e toque em tablet e monitores variados (1280px a 4K):**
+   - Validar o comportamento tátil (alvos de toque >= 44 px) e a legibilidade em tablet físico, monitor Full HD e telas 4K no aplicativo instalado via Electron.
+
+## ETAPA 3 — Pendente de teste real externo
+
+1. **Envio real de e-mail SMTP na recuperação de senha:**
+   - Caso a empresa habilite o fluxo opcional por e-mail em *Administração > Dados da Empresa*, será necessário informar as credenciais reais do provedor SMTP (host, porta e remetente) e validar o disparo em ambiente externo; no modo offline padrão, a recuperação via código do Dono funciona integralmente sem internet.
+2. **Empacotamento nativo do `argon2` nos instaladores `.exe` e `.deb`:**
+   - Confirmar após sincronização com o GitHub Actions que os binários nativos do `argon2` descompactam corretamente via `asarUnpack` no Windows e no Pop!_OS.
+
+## ETAPA 4 — Pendente de teste real externo
+
+1. **Captura real de falhas do processo principal Electron e queda de rede em modo CLIENTE:**
+   - Validar nos instaladores `.exe` e `.deb` reais a gravação de `zinc-desktop.log.jsonl`, a exibição da tela própria de "Servidor inacessível" ao desligar o servidor em modo CLIENTE e o preenchimento do sistema operacional no relatório copiado para a IA.

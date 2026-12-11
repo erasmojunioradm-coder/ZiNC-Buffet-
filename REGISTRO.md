@@ -8,6 +8,7 @@ Este arquivo centraliza o registro técnico de cada etapa concluída do **ZiNC B
 - [ETAPA 02 — Design System e experiência bonita](docs/registro/etapa-02-design-system.md) — Concluída
 - [ETAPA 03 — Cadastro da empresa, login, recuperação de senha, perfis e auditoria](docs/registro/etapa-03-empresa-auth-perfis.md) — Concluída
 - [ETAPA 04 — Diagnóstico de erros com "Copiar para a IA"](docs/registro/etapa-04-diagnostico-erros.md) — Concluída
+- [ETAPA 05 — Cadastros de pessoas (clientes, fornecedores, equipe, consultores, anexos e importação)](docs/registro/etapa-05-cadastros-pessoas.md) — Concluída
 
 ## Documentos vivos complementares
 

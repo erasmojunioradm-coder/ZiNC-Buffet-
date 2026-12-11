@@ -11,7 +11,7 @@ datasource db {
 model SystemMetadata {
   id            String   @id @default("singleton")
   appName       String   @default("ZiNC Buffet")
-  schemaVersion String   @default("3")
+  schemaVersion String   @default("4")
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 }
@@ -91,46 +91,54 @@ model RolePermission {
 }
 
 model Employee {
-  id        String    @id @default(cuid())
-  companyId String    @default("singleton")
-  fullName  String
-  cpf       String    @default("")
-  email     String    @default("")
-  phone     String    @default("")
-  jobTitle  String
-  notes     String    @default("")
-  active    Boolean   @default(true)
-  deletedAt DateTime?
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
-  user      User?
+  id               String                 @id @default(cuid())
+  companyId        String                 @default("singleton")
+  fullName         String
+  cpf              String                 @default("")
+  email            String                 @default("")
+  phone            String                 @default("")
+  staffRole        String                 @default("garcom")
+  jobTitle         String
+  employmentType   String                 @default("diarista_freelancer")
+  dailyRateCents   Int                    @default(0)
+  pixKey           String                 @default("")
+  availabilityJson String                 @default("{\"weekdays\":[0,1,2,3,4,5,6],\"blockedDates\":[],\"availableDates\":[]}")
+  documentsNotes   String                 @default("")
+  notes            String                 @default("")
+  active           Boolean                @default(true)
+  deletedAt        DateTime?
+  createdAt        DateTime               @default(now())
+  updatedAt        DateTime               @updatedAt
+  user             User?
+  consultants      CommercialConsultant[]
 }
 
 model User {
-  id                  String               @id @default(cuid())
-  companyId           String               @default("singleton")
+  id                  String                 @id @default(cuid())
+  companyId           String                 @default("singleton")
   name                String
-  cpf                 String               @default("")
-  email               String               @unique
-  phone               String               @default("")
-  photoDataUrl        String               @default("")
+  cpf                 String                 @default("")
+  email               String                 @unique
+  phone               String                 @default("")
+  photoDataUrl        String                 @default("")
   passwordHash        String
-  mustChangePassword  Boolean              @default(false)
-  failedLoginAttempts Int                  @default(0)
+  mustChangePassword  Boolean                @default(false)
+  failedLoginAttempts Int                    @default(0)
   lockedUntil         DateTime?
-  isOwner             Boolean              @default(false)
-  active              Boolean              @default(true)
+  isOwner             Boolean                @default(false)
+  active              Boolean                @default(true)
   roleId              String
-  role                Role                 @relation(fields: [roleId], references: [id])
-  employeeId          String?              @unique
-  employee            Employee?            @relation(fields: [employeeId], references: [id])
+  role                Role                   @relation(fields: [roleId], references: [id])
+  employeeId          String?                @unique
+  employee            Employee?              @relation(fields: [employeeId], references: [id])
   lastLoginAt         DateTime?
   deletedAt           DateTime?
-  createdAt           DateTime             @default(now())
-  updatedAt           DateTime             @updatedAt
+  createdAt           DateTime               @default(now())
+  updatedAt           DateTime               @updatedAt
   userPermissions     UserPermission[]
   sessions            Session[]
   passwordResetTokens PasswordResetToken[]
+  consultants         CommercialConsultant[]
 }
 
 model UserPermission {
@@ -238,3 +246,190 @@ model DiagnosticError {
   @@index([resolved])
   @@index([source])
 }
+
+model Client {
+  id                   String                 @id @default(cuid())
+  companyId            String                 @default("singleton")
+  personType           String                 @default("PF")
+  fullName             String
+  tradeName            String                 @default("")
+  document             String                 @default("")
+  rgIe                 String                 @default("")
+  birthDate            String                 @default("")
+  email                String                 @default("")
+  additionalEmailsJson String                 @default("[]")
+  origin               String                 @default("Indicação")
+  tagsJson             String                 @default("[]")
+  creditLimitCents     Int                    @default(0)
+  status               String                 @default("ativo")
+  notes                String                 @default("")
+  anonymizedAt         DateTime?
+  deletedAt            DateTime?
+  createdAt            DateTime               @default(now())
+  updatedAt            DateTime               @updatedAt
+  phones               ClientPhone[]
+  addresses            ClientAddress[]
+  events               ClientEventRecord[]
+  commissions          ConsultantCommission[]
+
+  @@index([companyId, fullName])
+  @@index([companyId, document])
+  @@index([status])
+}
+
+model ClientPhone {
+  id         String  @id @default(cuid())
+  clientId   String
+  label      String  @default("Principal")
+  number     String
+  digits     String
+  isWhatsapp Boolean @default(true)
+  isPrimary  Boolean @default(false)
+  client     Client  @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@index([clientId])
+  @@index([digits])
+}
+
+model ClientAddress {
+  id           String  @id @default(cuid())
+  clientId     String
+  type         String  @default("residencial")
+  label        String  @default("")
+  zipCode      String  @default("")
+  street       String  @default("")
+  number       String  @default("")
+  complement   String  @default("")
+  neighborhood String  @default("")
+  city         String  @default("")
+  state        String  @default("")
+  isPrimary    Boolean @default(false)
+  client       Client  @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@index([clientId])
+}
+
+model ClientEventRecord {
+  id                    String    @id @default(cuid())
+  companyId             String    @default("singleton")
+  clientId              String
+  title                 String
+  eventType             String    @default("Aniversário")
+  eventDate             String    @default("")
+  guestCount            Int       @default(0)
+  venueName             String    @default("")
+  status                String    @default("orcamento")
+  proposalCode          String    @default("")
+  contractCode          String    @default("")
+  contractedAmountCents Int       @default(0)
+  paidAmountCents       Int       @default(0)
+  notes                 String    @default("")
+  deletedAt             DateTime?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  client                Client    @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@index([clientId])
+  @@index([eventDate])
+}
+
+model Supplier {
+  id                String    @id @default(cuid())
+  companyId         String    @default("singleton")
+  personType        String    @default("PJ")
+  companyName       String
+  tradeName         String    @default("")
+  document          String    @default("")
+  stateRegistration String    @default("")
+  contactName       String    @default("")
+  email             String    @default("")
+  phone             String    @default("")
+  whatsapp          String    @default("")
+  zipCode           String    @default("")
+  street            String    @default("")
+  number            String    @default("")
+  complement        String    @default("")
+  neighborhood      String    @default("")
+  city              String    @default("")
+  state             String    @default("")
+  categoriesJson    String    @default("[]")
+  paymentTerms      String    @default("À vista no Pix")
+  rating            Int       @default(5)
+  suppliedItemsJson String    @default("[]")
+  notes             String    @default("")
+  active            Boolean   @default(true)
+  deletedAt         DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@index([companyId, companyName])
+  @@index([companyId, document])
+}
+
+model CommercialConsultant {
+  id                   String                 @id @default(cuid())
+  companyId            String                 @default("singleton")
+  name                 String
+  cpf                  String                 @default("")
+  email                String                 @default("")
+  phone                String                 @default("")
+  commissionPercentBps Int                    @default(300)
+  employeeId           String?
+  employee             Employee?              @relation(fields: [employeeId], references: [id], onDelete: SetNull)
+  userId               String?
+  user                 User?                  @relation(fields: [userId], references: [id], onDelete: SetNull)
+  notes                String                 @default("")
+  active               Boolean                @default(true)
+  deletedAt            DateTime?
+  createdAt            DateTime               @default(now())
+  updatedAt            DateTime               @updatedAt
+  commissions          ConsultantCommission[]
+}
+
+model ConsultantCommission {
+  id                    String               @id @default(cuid())
+  companyId             String               @default("singleton")
+  consultantId          String
+  consultant            CommercialConsultant @relation(fields: [consultantId], references: [id], onDelete: Cascade)
+  clientId              String?
+  client                Client?              @relation(fields: [clientId], references: [id], onDelete: SetNull)
+  eventTitle            String
+  eventDate             String               @default("")
+  proposalCode          String               @default("")
+  contractCode          String               @default("")
+  baseAmountCents       Int                  @default(0)
+  commissionPercentBps  Int                  @default(300)
+  commissionAmountCents Int                  @default(0)
+  status                String               @default("prevista")
+  closedAt              DateTime?
+  paidAt                DateTime?
+  paymentMethod         String               @default("")
+  notes                 String               @default("")
+  deletedAt             DateTime?
+  createdAt             DateTime             @default(now())
+  updatedAt             DateTime             @updatedAt
+
+  @@index([consultantId])
+  @@index([status])
+}
+
+model Attachment {
+  id               String    @id @default(cuid())
+  companyId        String    @default("singleton")
+  entityType       String
+  entityId         String
+  category         String    @default("documento")
+  title            String    @default("")
+  fileName         String
+  storedRelPath    String
+  mimeType         String
+  sizeBytes        Int
+  uploadedByUserId String?
+  uploadedByName   String    @default("")
+  deletedAt        DateTime?
+  createdAt        DateTime  @default(now())
+
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}
+

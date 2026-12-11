@@ -5,7 +5,7 @@ export const APP_INFO = {
   dataFolderName: 'ZINC-Buffet',
   defaultPort: 4310,
   version: '0.1.0',
-  schemaVersion: '3',
+  schemaVersion: '4',
   currency: 'BRL',
   locale: 'pt-BR',
   timezone: 'America/Sao_Paulo',

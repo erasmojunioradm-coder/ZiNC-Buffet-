@@ -18,9 +18,14 @@ import {
 import { loadSessionContext } from './auth/session.js';
 import type { DataPaths } from './paths.js';
 import { registerAdminRoutes } from './routes/admin.js';
+import { registerAttachmentRoutes } from './routes/attachments.js';
+import { registerClientRoutes } from './routes/clients.js';
 import { registerDiagnosticsRoutes } from './routes/diagnostics.js';
 import { registerProfileAndCompanyRoutes } from './routes/profile-and-company.js';
 import { registerSetupAndAuthRoutes } from './routes/setup-and-auth.js';
+import { registerSpreadsheetRoutes } from './routes/spreadsheets.js';
+import { registerSupplierRoutes } from './routes/suppliers.js';
+import { registerTeamAndConsultantRoutes } from './routes/team-and-consultants.js';
 import { seedRolesPermissionsAndDefaults } from './services/bootstrap.js';
 import { RotatingJsonlLogger } from './services/diagnostics-logger.js';
 
@@ -45,7 +50,7 @@ export async function buildServer(options: BuildServerOptions): Promise<FastifyI
 
   const app = Fastify({
     logger: false,
-    bodyLimit: 4 * 1024 * 1024, // 4 MB para suportar logotipo/foto recortada
+    bodyLimit: 10 * 1024 * 1024, // 10 MB para suportar anexos (até 5 MB em base64) e planilhas
     genReqId: () => crypto.randomUUID(),
   });
 
@@ -227,6 +232,11 @@ export async function buildServer(options: BuildServerOptions): Promise<FastifyI
   registerSetupAndAuthRoutes(app, prisma);
   registerProfileAndCompanyRoutes(app, prisma);
   registerAdminRoutes(app, prisma);
+  registerAttachmentRoutes(app, prisma, dataPaths);
+  registerSpreadsheetRoutes(app, prisma);
+  registerClientRoutes(app, prisma);
+  registerSupplierRoutes(app, prisma);
+  registerTeamAndConsultantRoutes(app, prisma);
   registerDiagnosticsRoutes(app, prisma, diagnosticsLogger, dataPaths);
 
   if (webDistDir && fs.existsSync(webDistDir)) {

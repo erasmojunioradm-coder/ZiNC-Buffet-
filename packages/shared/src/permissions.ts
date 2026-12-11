@@ -125,6 +125,18 @@ export const PERMISSION_CATALOG: PermissionDefinition[] = [
   def('team', 'Equipe e Escalas', 'delete', 'Remover escalas de eventos.'),
   def('team', 'Equipe e Escalas', 'approve', 'Aprovar fechamento de diárias.'),
 
+  // Consultores Comerciais e Comissões
+  def('consultants', 'Consultores e Comissões', 'view', 'Visualizar consultores comerciais e comissões.'),
+  def('consultants', 'Consultores e Comissões', 'create', 'Cadastrar consultores e lançar comissões.'),
+  def('consultants', 'Consultores e Comissões', 'edit', 'Editar percentuais e dados de consultores.'),
+  def('consultants', 'Consultores e Comissões', 'delete', 'Inativar consultores ou cancelar comissões.'),
+  def('consultants', 'Consultores e Comissões', 'approve', 'Fechar e confirmar pagamento de comissões.'),
+
+  // Anexos e Comprovantes
+  def('attachments', 'Anexos e Comprovantes', 'view', 'Visualizar e baixar documentos, fotos e comprovantes anexados.'),
+  def('attachments', 'Anexos e Comprovantes', 'create', 'Enviar novos anexos e comprovantes.'),
+  def('attachments', 'Anexos e Comprovantes', 'delete', 'Excluir anexos de registros.'),
+
   // Logística e Dia D
   def('logistics', 'Logística e Dia D', 'view', 'Visualizar transporte, veículos e checklists.'),
   def('logistics', 'Logística e Dia D', 'create', 'Criar rotas e checklists de carga.'),
@@ -279,6 +291,13 @@ export const INITIAL_ROLES: InitialRoleSeed[] = [
       'team:create',
       'team:edit',
       'team:approve',
+      'consultants:view',
+      'consultants:create',
+      'consultants:edit',
+      'consultants:approve',
+      'attachments:view',
+      'attachments:create',
+      'attachments:delete',
       'logistics:view',
       'logistics:create',
       'logistics:edit',
@@ -312,6 +331,9 @@ export const INITIAL_ROLES: InitialRoleSeed[] = [
       'contracts:edit',
       'contracts:export',
       'menus:view',
+      'consultants:view',
+      'attachments:view',
+      'attachments:create',
     ],
   },
   {
@@ -341,6 +363,10 @@ export const INITIAL_ROLES: InitialRoleSeed[] = [
       'payments:export',
       'reports:view',
       'reports:export',
+      'consultants:view',
+      'consultants:approve',
+      'attachments:view',
+      'attachments:create',
     ],
   },
   {
@@ -362,6 +388,8 @@ export const INITIAL_ROLES: InitialRoleSeed[] = [
       'purchases:edit',
       'purchases:export',
       'production:view',
+      'attachments:view',
+      'attachments:create',
     ],
   },
   {
@@ -404,6 +432,8 @@ export const INITIAL_ROLES: InitialRoleSeed[] = [
       'logistics:view',
       'logistics:create',
       'logistics:edit',
+      'attachments:view',
+      'attachments:create',
     ],
   },
 ];

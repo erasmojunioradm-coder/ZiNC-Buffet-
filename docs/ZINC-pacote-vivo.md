@@ -1,8 +1,8 @@
 # ZiNC Buffet ERP — Pacote Vivo
 
-**Última etapa concluída:** ETAPA 4 — Diagnóstico de erros com "Copiar para a IA"  
+**Última etapa concluída:** ETAPA 5 — Cadastros de pessoas (ZiNC Buffet)  
 **Versão atual do sistema:** `0.1.0`  
-**Versão atual do esquema de banco:** `3`
+**Versão atual do esquema de banco:** `4`
 
 ## Estado atual dos módulos
 
@@ -12,7 +12,8 @@
 | Design System e experiência bonita | 2 | Concluído | Tokens âmbar/laranja, fontes offline, 8 itens no menu lateral, busca Ctrl+K, 21 componentes, 8 gráficos 2D |
 | Empresa única, login, recuperação de senha, perfis e auditoria | 3 | Concluído | Assistente inicial (com botão 1-clique em dev/preview), Argon2id + cookie httpOnly, Esqueci minha senha, 8 perfis + matriz individual, funcionários separados, Meu perfil e AuditLog |
 | Diagnóstico de erros ("Copiar para a IA") | 4 | Concluído | `requestId` em todas as rotas, log JSONL rotativo, `ErrorBoundary` global/rota, registro circular 50 eventos, sanitização obrigatória, tela "Algo deu errado", tela de servidor inacessível e aba Diagnóstico |
-| Cadastros de pessoas, Cardápio/Insumos, Financeiro, Estoque, Agenda, Contratos, Propostas, Produção, Pagamentos, Fechamento, Parceria, CRM, Logística, Dashboard, Fiscal, Backup | 5–22 | Pendentes | A executar na ordem |
+| Cadastros de pessoas (ZiNC Buffet) | 5 | Concluído | Clientes PF/PJ com checagem de duplicidade, múltiplos eventos/histórico, LGPD, Fornecedores, Equipe/Freelancers + Consultores/Comissões, Anexos genéricos (foto/PDF com compressão) e Importador CSV/Excel |
+| Cardápio/Insumos, Financeiro, Estoque, Agenda, Contratos, Propostas, Produção, Pagamentos, Fechamento, Parceria, CRM, Logística, Dashboard, Fiscal, Backup | 6–22 | Pendentes | A executar na ordem |
 
 ## Como o sistema funciona hoje
 

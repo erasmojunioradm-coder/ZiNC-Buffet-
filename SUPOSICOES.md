@@ -24,3 +24,7 @@
 9. **Diagnóstico em SQLite + logs JSONL rotativos e botão 1-clique em dev/preview (Etapa 4):**
    - Mantemos a lista dos últimos 100 erros e seu status (`Em aberto`/`Resolvido`) na tabela `DiagnosticError` do SQLite (permitindo filtro e marcação rápida de resolvido entre reinícios) em conjunto com os arquivos rotativos `zinc-server.log.jsonl` e `zinc-desktop.log.jsonl` para trilha completa de logs e exportação.
    - O botão "Preencher dados de teste (1 clique)" no Assistente Inicial é renderizado exclusivamente em desenvolvimento ou pré-visualização web (e nunca dentro do executável desktop de produção), preenchendo dados válidos localmente sem misturar banco de demonstração.
+10. **Integração de Equipe/Freelancers com `Employee` e vínculo pré-Etapa 9 de múltiplos eventos por cliente (Etapa 5):**
+   - Em vez de duplicar tabelas entre Administração → Funcionários e Operação → Equipe, estendemos a tabela `Employee` com função operacional, vínculo (`CLT`, `MEI`, `diarista_freelancer`), diária em centavos e disponibilidade JSON; o vínculo a usuário permanece opcional e nunca cria acesso automaticamente.
+   - A tabela `ClientEventRecord` permite vincular múltiplos eventos, orçamentos e contratos ao mesmo cliente desde a Etapa 5, somando valores contratados/pagos/pendentes e preparando o vínculo direto com a Agenda e Contratos das Etapas 9–11.
+   - Os arquivos `.xlsx` (Excel) são lidos e gerados no servidor via `exceljs` mantendo o pacote da interface leve, e imagens enviadas como anexo são comprimidas no cliente via `<canvas>` antes do envio até 5 MB.

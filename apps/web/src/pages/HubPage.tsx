@@ -3,6 +3,9 @@ import { CompanySettingsTab } from '../components/admin/CompanySettingsTab';
 import { DiagnosticsTab } from '../components/admin/DiagnosticsTab';
 import { UsersAndRolesTab } from '../components/admin/UsersAndRolesTab';
 import { ErrorBoundary } from '../components/diagnostics/ErrorBoundary';
+import { ClientsTab } from '../components/people/ClientsTab';
+import { SuppliersTab } from '../components/people/SuppliersTab';
+import { TeamAndConsultantsTab } from '../components/people/TeamAndConsultantsTab';
 import {
   EmptyState,
   InlineHelp,
@@ -83,6 +86,9 @@ export function HubPage({
     let content;
     if (item.id === 'inicio') content = <HomePage embedded />;
     else if (item.id === 'onde-fica') content = <HelpDirectoryPage embedded />;
+    else if (item.id === 'clientes') content = <ClientsTab />;
+    else if (item.id === 'compras-fornecedores') content = <SuppliersTab />;
+    else if (item.id === 'equipe-escalas') content = <TeamAndConsultantsTab />;
     else if (item.id === 'dados-empresa') content = <CompanySettingsTab />;
     else if (item.id === 'usuarios-perfis') content = <UsersAndRolesTab />;
     else if (item.id === 'diagnostico-backup') content = <DiagnosticsTab />;

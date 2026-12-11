@@ -29,3 +29,8 @@ Este documento registra tudo o que foi implementado em código/estrutura, mas **
 
 1. **Captura real de falhas do processo principal Electron e queda de rede em modo CLIENTE:**
    - Validar nos instaladores `.exe` e `.deb` reais a gravação de `zinc-desktop.log.jsonl`, a exibição da tela própria de "Servidor inacessível" ao desligar o servidor em modo CLIENTE e o preenchimento do sistema operacional no relatório copiado para a IA.
+
+## ETAPA 5 — Pendente de teste real externo
+
+1. **Consulta automática de CEP via ViaCEP e importação de planilhas reais do cliente:**
+   - A busca de CEP na ficha de clientes e fornecedores utiliza `https://viacep.com.br` quando há internet (e permite preenchimento manual quando offline); validar em máquina local com os arquivos `.csv`/`.xlsx` reais da empresa e testar visualização de PDFs no aplicativo Electron instalado.

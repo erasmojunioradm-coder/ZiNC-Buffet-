@@ -24,46 +24,46 @@ export function MenuCard({
   actionLabel = 'Abrir',
 }: MenuCardProps) {
   return (
-    <div className="flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-5 transition-colors hover:border-amber-300 dark:border-stone-800 dark:bg-stone-900 dark:hover:border-amber-700">
+    <div className="flex flex-col justify-between rounded-[12px] border border-[#E2E8F0] bg-white p-4 shadow-[0_1px_3px_rgba(11,30,56,0.04)] transition-colors hover:border-[#0099E5]/60 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-[#0099E5]">
       <div>
         <div className="flex items-start justify-between gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300">
-            <Icon className="h-5 w-5" aria-hidden="true" />
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0099E5]/10 text-[#0099E5] dark:bg-[#0099E5]/20 dark:text-[#00D2FF]">
+            <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" />
           </div>
           {onToggleFavorite && (
             <button
               type="button"
               onClick={onToggleFavorite}
               aria-label={isFavorite ? `Remover ${title} dos favoritos` : `Fixar ${title} nos favoritos`}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-stone-400 hover:bg-stone-100 hover:text-amber-600 dark:hover:bg-stone-800"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#64748B] hover:bg-[#F4F7FA] hover:text-[#0099E5] dark:hover:bg-slate-800"
             >
               <Star
-                className={`h-4 w-4 ${isFavorite ? 'fill-amber-500 text-amber-500' : ''}`}
+                className={`h-4 w-4 ${isFavorite ? 'fill-[#F59E0B] text-[#F59E0B]' : ''}`}
                 aria-hidden="true"
               />
             </button>
           )}
         </div>
         {groupLabel && (
-          <p className="mt-3 text-xs font-medium text-stone-500 dark:text-stone-400">
+          <p className="mt-2.5 text-[11px] font-medium text-[#64748B] dark:text-slate-400">
             {groupLabel}
           </p>
         )}
-        <h3 className="mt-1 text-base font-semibold text-stone-900 dark:text-stone-100">
+        <h3 className="mt-1 text-sm font-bold text-[#0B1E38] dark:text-slate-100">
           {title}
         </h3>
-        <p className="mt-1.5 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+        <p className="mt-1 text-xs leading-relaxed text-[#64748B] dark:text-slate-400">
           {description}
         </p>
       </div>
 
-      <div className="mt-4 pt-3 border-t border-stone-100 dark:border-stone-800">
+      <div className="mt-3 border-t border-[#E2E8F0] pt-2.5 dark:border-slate-800">
         <Link
           to={to}
-          className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-amber-700 hover:text-orange-600 dark:text-amber-400 dark:hover:text-amber-300"
+          className="inline-flex min-h-[32px] items-center gap-1.5 text-xs font-semibold text-[#0099E5] hover:text-[#007AB8] dark:text-[#00D2FF]"
         >
           <span>{actionLabel}</span>
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
         </Link>
       </div>
     </div>
@@ -75,26 +75,29 @@ export interface QuickActionTileProps {
   subtitle: string;
   icon: LucideIcon;
   to: string;
-  tone?: 'amber' | 'orange' | 'emerald' | 'stone';
+  tone?: 'primary' | 'amber' | 'orange' | 'emerald' | 'stone';
   badge?: ReactNode;
 }
 
 const TILE_TONE: Record<NonNullable<QuickActionTileProps['tone']>, string> = {
+  primary:
+    'border-[#E2E8F0] bg-white hover:border-[#0099E5] dark:border-slate-800 dark:bg-slate-900 dark:hover:border-[#0099E5]',
   amber:
-    'from-amber-400/20 to-orange-400/10 border-amber-200 hover:border-amber-400 dark:border-amber-900/60 dark:from-amber-950/50 dark:to-orange-950/30',
+    'border-[#E2E8F0] bg-white hover:border-[#0099E5] dark:border-slate-800 dark:bg-slate-900 dark:hover:border-[#0099E5]',
   orange:
-    'from-orange-400/20 to-amber-400/10 border-orange-200 hover:border-orange-400 dark:border-orange-900/60 dark:from-orange-950/50 dark:to-amber-950/30',
+    'border-[#E2E8F0] bg-white hover:border-[#0B1E38] dark:border-slate-800 dark:bg-slate-900 dark:hover:border-[#00D2FF]',
   emerald:
-    'from-emerald-400/15 to-teal-400/10 border-emerald-200 hover:border-emerald-400 dark:border-emerald-900/60 dark:from-emerald-950/40 dark:to-teal-950/20',
+    'border-[#E2E8F0] bg-white hover:border-[#10B981] dark:border-slate-800 dark:bg-slate-900 dark:hover:border-[#10B981]',
   stone:
-    'from-stone-200/50 to-stone-100/40 border-stone-200 hover:border-stone-400 dark:border-stone-800 dark:from-stone-900 dark:to-stone-900',
+    'border-[#E2E8F0] bg-white hover:border-[#0099E5] dark:border-slate-800 dark:bg-slate-900 dark:hover:border-[#0099E5]',
 };
 
 const ICON_TONE: Record<NonNullable<QuickActionTileProps['tone']>, string> = {
-  amber: 'bg-amber-500 text-stone-950',
-  orange: 'bg-orange-500 text-white',
-  emerald: 'bg-emerald-600 text-white',
-  stone: 'bg-stone-800 text-white dark:bg-stone-700',
+  primary: 'bg-[#0099E5] text-white',
+  amber: 'bg-[#0099E5] text-white',
+  orange: 'bg-[#0B1E38] text-[#00D2FF]',
+  emerald: 'bg-[#10B981] text-white',
+  stone: 'bg-[#15345E] text-white dark:bg-slate-700',
 };
 
 export function QuickActionTile({
@@ -102,27 +105,27 @@ export function QuickActionTile({
   subtitle,
   icon: Icon,
   to,
-  tone = 'amber',
+  tone = 'primary',
   badge,
 }: QuickActionTileProps) {
   return (
     <Link
       to={to}
-      className={`group flex min-h-[112px] flex-col justify-between rounded-2xl border bg-gradient-to-br p-5 transition-all hover:shadow-sm focus-visible:outline-2 focus-visible:outline-amber-500 ${TILE_TONE[tone]}`}
+      className={`group flex min-h-[96px] flex-col justify-between rounded-[12px] border p-4 shadow-[0_1px_3px_rgba(11,30,56,0.04)] transition-all hover:shadow-sm focus-visible:outline-2 focus-visible:outline-[#0099E5] ${TILE_TONE[tone]}`}
     >
       <div className="flex items-start justify-between gap-3">
         <div
-          className={`flex h-11 w-11 items-center justify-center rounded-xl shadow-xs ${ICON_TONE[tone]}`}
+          className={`flex h-9 w-9 items-center justify-center rounded-lg shadow-xs ${ICON_TONE[tone]}`}
         >
-          <Icon className="h-5 w-5" aria-hidden="true" />
+          <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" />
         </div>
         {badge}
       </div>
-      <div className="mt-4">
-        <p className="text-base font-bold text-stone-900 group-hover:text-amber-800 dark:text-stone-50 dark:group-hover:text-amber-300">
+      <div className="mt-3">
+        <p className="text-sm font-bold text-[#0B1E38] group-hover:text-[#0099E5] dark:text-slate-50 dark:group-hover:text-[#00D2FF]">
           {title}
         </p>
-        <p className="mt-0.5 text-xs text-stone-600 dark:text-stone-400">{subtitle}</p>
+        <p className="mt-0.5 truncate text-xs text-[#64748B] dark:text-slate-400">{subtitle}</p>
       </div>
     </Link>
   );

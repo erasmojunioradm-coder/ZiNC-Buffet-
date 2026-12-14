@@ -379,11 +379,11 @@ export function SuppliersTab() {
           <button
             type="button"
             onClick={() => openEdit(s, 'dados')}
-            className="text-left font-semibold text-stone-900 hover:text-amber-700 dark:text-stone-100 dark:hover:text-amber-400"
+            className="text-left font-semibold text-[#0B1E38] hover:text-[#0099E5] dark:text-slate-100 dark:hover:text-[#00D2FF]"
           >
             {s.tradeName || s.companyName}
           </button>
-          <p className="text-xs text-stone-500 dark:text-stone-400">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             {s.companyName}
             {s.document ? ` · ${formatCpfOrCnpj(s.document)}` : ''}
           </p>
@@ -396,10 +396,10 @@ export function SuppliersTab() {
       csvValue: (s) => s.categories.join(', '),
       render: (s) => (
         <div className="text-xs">
-          <p className="font-medium text-stone-800 dark:text-stone-200">
+          <p className="font-medium text-slate-800 dark:text-slate-200">
             {s.categories.join(', ')}
           </p>
-          <p className="text-stone-500 dark:text-stone-400">
+          <p className="text-slate-500 dark:text-slate-400">
             {s.suppliedItems.length > 0
               ? s.suppliedItems
                   .slice(0, 3)
@@ -416,8 +416,8 @@ export function SuppliersTab() {
       csvValue: (s) => `${s.paymentTerms} · ${s.whatsapp || s.phone}`,
       render: (s) => (
         <div className="text-xs">
-          <p className="font-medium text-stone-800 dark:text-stone-200">{s.paymentTerms}</p>
-          <p className="text-stone-500 dark:text-stone-400">
+          <p className="font-medium text-slate-800 dark:text-slate-200">{s.paymentTerms}</p>
+          <p className="text-slate-500 dark:text-slate-400">
             {s.contactName ? `${s.contactName} · ` : ''}
             {s.whatsapp || s.phone || s.email || 'Sem contato'}
           </p>
@@ -432,8 +432,8 @@ export function SuppliersTab() {
       sortValue: (s) => s.rating,
       csvValue: (s) => `${s.rating}/5`,
       render: (s) => (
-        <span className="inline-flex items-center gap-1 text-xs font-semibold tabular-nums text-amber-700 dark:text-amber-300">
-          <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" aria-hidden="true" />
+        <span className="inline-flex items-center gap-1 text-xs font-semibold tabular-nums text-[#F59E0B]">
+          <Star className="h-3.5 w-3.5 fill-[#F59E0B] text-[#F59E0B]" aria-hidden="true" />
           <span>{s.rating}/5</span>
         </span>
       ),
@@ -456,11 +456,11 @@ export function SuppliersTab() {
       header: 'Ações',
       align: 'right',
       render: (s) => (
-        <div className="flex items-center justify-end gap-2">
+        <div className="flex items-center justify-end gap-1.5">
           <button
             type="button"
             onClick={() => openEdit(s, 'anexos')}
-            className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-stone-200 px-2.5 py-1 text-xs font-medium text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:text-stone-200"
+            className="inline-flex min-h-[32px] items-center gap-1 rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
             title="Documentos e anexos"
           >
             <Paperclip className="h-3.5 w-3.5" aria-hidden="true" />
@@ -469,7 +469,7 @@ export function SuppliersTab() {
           <button
             type="button"
             onClick={() => openEdit(s, 'dados')}
-            className="min-h-[36px] rounded-lg bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-800 hover:bg-amber-500/25 dark:text-amber-300"
+            className="min-h-[32px] rounded-lg bg-[#0099E5]/10 px-3 py-1 text-xs font-semibold text-[#0099E5] hover:bg-[#0099E5]/20 dark:text-[#00D2FF]"
           >
             Abrir
           </button>
@@ -479,10 +479,10 @@ export function SuppliersTab() {
   ];
 
   return (
-    <div className="space-y-6">
-      <InlineHelp text="Cadastro completo de fornecedores do ZiNC Buffet (hortifrúti, açougue, bebidas, descartáveis, doces terceirizados e parceiros). Na Etapa 8 esta aba também receberá os pedidos de compra e a lista de compras agrupada." />
+    <div className="space-y-4">
+      <InlineHelp text="Cadastro completo de fornecedores do ZiNC Buffet (hortifrúti, açougue, bebidas, descartáveis, doces terceirizados e parceiros)." />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <StatCard
           label="Fornecedores ativos"
           value={String(stats.activeCount)}
@@ -501,7 +501,7 @@ export function SuppliersTab() {
           value={String(stats.itemsTotal)}
           helper="Itens vinculados aos fornecedores"
           icon={Package}
-          tone="amber"
+          tone="primary"
         />
       </div>
 
@@ -515,15 +515,15 @@ export function SuppliersTab() {
                 <button
                   type="button"
                   onClick={() => setImportOpen(true)}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100"
+                  className="inline-flex min-h-[36px] items-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                 >
-                  <FileSpreadsheet className="h-4 w-4 text-amber-600" aria-hidden="true" />
+                  <FileSpreadsheet className="h-4 w-4 text-[#0099E5]" aria-hidden="true" />
                   <span>Importar CSV / Excel</span>
                 </button>
                 <button
                   type="button"
                   onClick={openNew}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-stone-950 shadow-xs hover:bg-amber-400"
+                  className="inline-flex min-h-[36px] items-center gap-2 rounded-lg bg-[#0099E5] px-4 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-[#007AB8]"
                 >
                   <Plus className="h-4 w-4" aria-hidden="true" />
                   <span>Novo fornecedor</span>
@@ -535,8 +535,8 @@ export function SuppliersTab() {
       >
         {loading ? (
           <div className="space-y-3">
-            <Skeleton className="h-12 w-full rounded-xl" />
-            <Skeleton className="h-64 w-full rounded-xl" />
+            <Skeleton className="h-12 w-full rounded-[10px]" />
+            <Skeleton className="h-64 w-full rounded-[10px]" />
           </div>
         ) : (
           <DataTable
@@ -572,18 +572,18 @@ export function SuppliersTab() {
 
       {editorOpen && (
         <div
-          className="fixed inset-0 z-40 flex items-center justify-center bg-stone-950/65 p-3 sm:p-6 backdrop-blur-xs"
+          className="fixed inset-0 z-40 flex items-center justify-center bg-[#0B1E38]/65 p-3 sm:p-6 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-label={selected ? selected.companyName : 'Novo fornecedor'}
         >
-          <div className="flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-2xl dark:border-stone-800 dark:bg-stone-900">
-            <div className="flex items-center justify-between border-b border-stone-200 px-6 py-4 dark:border-stone-800">
+          <div className="flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-[12px] border border-[#E2E8F0] bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] px-5 py-3.5 dark:border-slate-800">
               <div>
-                <h3 className="text-lg font-bold text-stone-900 dark:text-stone-50">
+                <h3 className="text-base font-bold text-[#0B1E38] dark:text-slate-50">
                   {selected ? selected.tradeName || selected.companyName : 'Novo Fornecedor'}
                 </h3>
-                <p className="text-xs text-stone-500 dark:text-stone-400">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   Dados fiscais, condições de pagamento, avaliação e insumos fornecidos ao ZiNC Buffet.
                 </p>
               </div>
@@ -592,7 +592,7 @@ export function SuppliersTab() {
                   <button
                     type="button"
                     onClick={() => setDeleteTarget(selected)}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"
+                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-3 py-1 text-xs font-semibold text-[#EF4444] hover:bg-red-100 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"
                   >
                     <Trash2 className="h-4 w-4" aria-hidden="true" />
                     <span>Inativar</span>
@@ -602,14 +602,14 @@ export function SuppliersTab() {
                   type="button"
                   onClick={() => setEditorOpen(false)}
                   aria-label="Fechar janela"
-                  className="rounded-lg p-2 text-stone-400 hover:bg-stone-100 hover:text-stone-700 dark:hover:bg-stone-800"
+                  className="rounded-lg p-1.5 text-slate-400 hover:bg-[#F4F7FA] hover:text-[#0B1E38] dark:hover:bg-slate-800"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-6">
+            <div className="flex-1 overflow-y-auto p-5">
               <Tabs
                 activeId={detailTab}
                 onChange={setDetailTab}
@@ -618,8 +618,8 @@ export function SuppliersTab() {
                     id: 'dados',
                     label: 'Dados, Categorias e Insumos',
                     content: (
-                      <form onSubmit={handleSave} className="space-y-6">
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                      <form onSubmit={handleSave} className="space-y-5">
+                        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
                           <FormField label="Tipo" htmlFor="sup-type">
                             <div className="grid grid-cols-2 gap-2">
                               {CLIENT_TYPES.map((t) => (
@@ -627,10 +627,10 @@ export function SuppliersTab() {
                                   key={t}
                                   type="button"
                                   onClick={() => setPersonType(t)}
-                                  className={`min-h-[44px] rounded-xl border px-3 text-sm font-semibold ${
+                                  className={`min-h-[38px] rounded-lg border px-3 text-sm font-semibold ${
                                     personType === t
-                                      ? 'border-amber-500 bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200'
-                                      : 'border-stone-300 bg-white text-stone-700 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-300'
+                                      ? 'border-[#0099E5] bg-[#0099E5]/10 text-[#0B1E38] dark:bg-sky-950/50 dark:text-[#00D2FF]'
+                                      : 'border-[#CBD5E1] bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300'
                                   }`}
                                 >
                                   {t}
@@ -640,25 +640,25 @@ export function SuppliersTab() {
                           </FormField>
 
                           <FormField label="Avaliação (1 a 5)" htmlFor="sup-rating">
-                            <div className="flex min-h-[44px] items-center gap-2 rounded-xl border border-stone-300 px-3 dark:border-stone-700">
+                            <div className="flex min-h-[38px] items-center gap-2 rounded-lg border border-[#CBD5E1] px-3 dark:border-slate-700">
                               {[1, 2, 3, 4, 5].map((star) => (
                                 <button
                                   key={star}
                                   type="button"
                                   onClick={() => setRating(star)}
                                   aria-label={`Nota ${star}`}
-                                  className="p-1"
+                                  className="p-0.5"
                                 >
                                   <Star
-                                    className={`h-5 w-5 ${
+                                    className={`h-4 w-4 ${
                                       star <= rating
-                                        ? 'fill-amber-500 text-amber-500'
-                                        : 'text-stone-300 dark:text-stone-700'
+                                        ? 'fill-[#F59E0B] text-[#F59E0B]'
+                                        : 'text-slate-300 dark:text-slate-700'
                                     }`}
                                   />
                                 </button>
                               ))}
-                              <span className="ml-auto text-xs font-semibold tabular-nums text-stone-600 dark:text-stone-300">
+                              <span className="ml-auto text-xs font-semibold tabular-nums text-slate-600 dark:text-slate-300">
                                 {rating}/5
                               </span>
                             </div>
@@ -669,7 +669,7 @@ export function SuppliersTab() {
                               id="sup-active"
                               value={activeFlag ? 'true' : 'false'}
                               onChange={(e) => setActiveFlag(e.target.value === 'true')}
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             >
                               <option value="true">Ativo</option>
                               <option value="false">Inativo</option>
@@ -677,7 +677,7 @@ export function SuppliersTab() {
                           </FormField>
                         </div>
 
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
                           <FormField
                             label={personType === 'PJ' ? 'Razão social *' : 'Nome completo *'}
                             htmlFor="sup-name"
@@ -688,7 +688,7 @@ export function SuppliersTab() {
                               type="text"
                               value={companyName}
                               onChange={(e) => setCompanyName(e.target.value)}
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             />
                           </FormField>
 
@@ -698,7 +698,7 @@ export function SuppliersTab() {
                               type="text"
                               value={tradeName}
                               onChange={(e) => setTradeName(e.target.value)}
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             />
                           </FormField>
 
@@ -712,7 +712,7 @@ export function SuppliersTab() {
                               type="text"
                               value={document}
                               onChange={(e) => setDocument(e.target.value)}
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 font-mono text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 font-mono text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             />
                           </FormField>
 
@@ -722,7 +722,7 @@ export function SuppliersTab() {
                               type="text"
                               value={stateRegistration}
                               onChange={(e) => setStateRegistration(e.target.value)}
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             />
                           </FormField>
 
@@ -732,7 +732,7 @@ export function SuppliersTab() {
                               type="text"
                               value={contactName}
                               onChange={(e) => setContactName(e.target.value)}
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             />
                           </FormField>
 
@@ -743,7 +743,7 @@ export function SuppliersTab() {
                               value={paymentTerms}
                               onChange={(e) => setPaymentTerms(e.target.value)}
                               placeholder="Ex.: 28 dias boleto, Pix na entrega..."
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             />
                           </FormField>
 
@@ -753,7 +753,7 @@ export function SuppliersTab() {
                               type="text"
                               value={phone}
                               onChange={(e) => setPhone(e.target.value)}
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             />
                           </FormField>
 
@@ -763,7 +763,7 @@ export function SuppliersTab() {
                               type="text"
                               value={whatsapp}
                               onChange={(e) => setWhatsapp(e.target.value)}
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             />
                           </FormField>
 
@@ -773,14 +773,14 @@ export function SuppliersTab() {
                               type="email"
                               value={email}
                               onChange={(e) => setEmail(e.target.value)}
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             />
                           </FormField>
                         </div>
 
                         {/* Categorias */}
                         <div className="space-y-2">
-                          <label className="block text-sm font-semibold text-stone-800 dark:text-stone-200">
+                          <label className="block text-sm font-semibold text-[#0B1E38] dark:text-slate-200">
                             Categorias atendidas *
                           </label>
                           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -789,17 +789,17 @@ export function SuppliersTab() {
                               return (
                                 <label
                                   key={cat}
-                                  className={`flex min-h-[40px] cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium ${
+                                  className={`flex min-h-[36px] cursor-pointer items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium ${
                                     checked
-                                      ? 'border-amber-500 bg-amber-50/70 text-amber-950 dark:bg-amber-950/40 dark:text-amber-200'
-                                      : 'border-stone-200 bg-white text-stone-700 dark:border-stone-800 dark:bg-stone-950 dark:text-stone-300'
+                                      ? 'border-[#0099E5] bg-[#0099E5]/10 text-[#0B1E38] dark:bg-sky-950/40 dark:text-[#00D2FF]'
+                                      : 'border-[#E2E8F0] bg-white text-slate-700 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300'
                                   }`}
                                 >
                                   <input
                                     type="checkbox"
                                     checked={checked}
                                     onChange={() => toggleCategory(cat)}
-                                    className="h-4 w-4 accent-amber-500"
+                                    className="h-4 w-4 accent-[#0099E5]"
                                   />
                                   <span>{cat}</span>
                                 </label>
@@ -809,9 +809,9 @@ export function SuppliersTab() {
                         </div>
 
                         {/* Endereço */}
-                        <div className="grid grid-cols-1 gap-3 rounded-2xl border border-stone-200 p-4 sm:grid-cols-12 dark:border-stone-800">
+                        <div className="grid grid-cols-1 gap-3 rounded-[10px] border border-[#E2E8F0] p-4 sm:grid-cols-12 dark:border-slate-800">
                           <div className="sm:col-span-12">
-                            <p className="text-xs font-bold text-stone-700 dark:text-stone-300">
+                            <p className="text-xs font-bold text-[#0B1E38] dark:text-slate-300">
                               Endereço
                             </p>
                           </div>
@@ -821,13 +821,13 @@ export function SuppliersTab() {
                               value={zipCode}
                               onChange={(e) => setZipCode(e.target.value)}
                               placeholder="CEP"
-                              className="min-h-[42px] w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             />
                             <button
                               type="button"
                               onClick={handleCepLookup}
                               disabled={cepLoading}
-                              className="min-h-[42px] rounded-xl border border-stone-300 bg-white px-3 text-xs font-semibold dark:border-stone-700 dark:bg-stone-900"
+                              className="min-h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-3 text-xs font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                               title="Buscar CEP"
                             >
                               <Search className="h-4 w-4" />
@@ -838,35 +838,35 @@ export function SuppliersTab() {
                             value={street}
                             onChange={(e) => setStreet(e.target.value)}
                             placeholder="Rua / Avenida"
-                            className="sm:col-span-6 min-h-[42px] rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                            className="sm:col-span-6 min-h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                           />
                           <input
                             type="text"
                             value={number}
                             onChange={(e) => setNumber(e.target.value)}
                             placeholder="Nº"
-                            className="sm:col-span-3 min-h-[42px] rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                            className="sm:col-span-3 min-h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                           />
                           <input
                             type="text"
                             value={complement}
                             onChange={(e) => setComplement(e.target.value)}
                             placeholder="Complemento"
-                            className="sm:col-span-3 min-h-[42px] rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                            className="sm:col-span-3 min-h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                           />
                           <input
                             type="text"
                             value={neighborhood}
                             onChange={(e) => setNeighborhood(e.target.value)}
                             placeholder="Bairro"
-                            className="sm:col-span-4 min-h-[42px] rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                            className="sm:col-span-4 min-h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                           />
                           <input
                             type="text"
                             value={city}
                             onChange={(e) => setCity(e.target.value)}
                             placeholder="Cidade"
-                            className="sm:col-span-3 min-h-[42px] rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                            className="sm:col-span-3 min-h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                           />
                           <input
                             type="text"
@@ -874,14 +874,14 @@ export function SuppliersTab() {
                             value={stateUf}
                             onChange={(e) => setStateUf(e.target.value.toUpperCase())}
                             placeholder="UF"
-                            className="sm:col-span-2 min-h-[42px] rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm uppercase dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                            className="sm:col-span-2 min-h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm uppercase text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                           />
                         </div>
 
                         {/* Insumos fornecidos */}
-                        <div className="space-y-3 rounded-2xl border border-stone-200 p-4 dark:border-stone-800">
+                        <div className="space-y-3 rounded-[10px] border border-[#E2E8F0] p-4 dark:border-slate-800">
                           <div className="flex items-center justify-between">
-                            <h4 className="text-sm font-bold text-stone-900 dark:text-stone-100">
+                            <h4 className="text-sm font-bold text-[#0B1E38] dark:text-slate-100">
                               Insumos e serviços fornecidos
                             </h4>
                             <button
@@ -889,18 +889,18 @@ export function SuppliersTab() {
                               onClick={() =>
                                 setSuppliedItems((prev) => [...prev, EMPTY_ITEM()])
                               }
-                              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-stone-300 px-3 py-1 text-xs font-semibold text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:text-stone-200"
+                              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1 text-xs font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                             >
-                              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                              <Plus className="h-3.5 w-3.5 text-[#0099E5]" aria-hidden="true" />
                               <span>Adicionar insumo</span>
                             </button>
                           </div>
 
-                          <div className="space-y-2.5">
+                          <div className="space-y-2">
                             {suppliedItems.map((item, idx) => (
                               <div
                                 key={idx}
-                                className="grid grid-cols-1 gap-2.5 sm:grid-cols-12 sm:items-center"
+                                className="grid grid-cols-1 gap-2 sm:grid-cols-12 sm:items-center"
                               >
                                 <input
                                   type="text"
@@ -913,7 +913,7 @@ export function SuppliersTab() {
                                     )
                                   }
                                   placeholder="Ex.: Filé mignon limpo, Refrigerante 2L, Guardanapo..."
-                                  className="sm:col-span-6 min-h-[42px] rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                                  className="sm:col-span-6 min-h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                                 />
                                 <input
                                   type="text"
@@ -926,7 +926,7 @@ export function SuppliersTab() {
                                     )
                                   }
                                   placeholder="Unidade (kg, cx, un)"
-                                  className="sm:col-span-2 min-h-[42px] rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                                  className="sm:col-span-2 min-h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                                 />
                                 <div className="sm:col-span-3">
                                   <MoneyInput
@@ -952,7 +952,7 @@ export function SuppliersTab() {
                                           prev.filter((_, i) => i !== idx),
                                         )
                                       }
-                                      className="rounded-lg p-2 text-stone-400 hover:bg-red-50 hover:text-red-600"
+                                      className="rounded-lg p-1.5 text-slate-400 hover:bg-red-50 hover:text-[#EF4444]"
                                       title="Remover insumo"
                                     >
                                       <Trash2 className="h-4 w-4" />
@@ -971,16 +971,16 @@ export function SuppliersTab() {
                             value={notes}
                             onChange={(e) => setNotes(e.target.value)}
                             placeholder="Dias de entrega, pedido mínimo, chave Pix para pagamento..."
-                            className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                            className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                           />
                         </FormField>
 
                         {(selected ? canEdit : canCreate) && (
-                          <div className="flex justify-end border-t border-stone-200 pt-4 dark:border-stone-800">
+                          <div className="flex justify-end border-t border-[#E2E8F0] pt-4 dark:border-slate-800">
                             <button
                               type="submit"
                               disabled={saving}
-                              className="min-h-[44px] rounded-xl bg-amber-500 px-6 py-2.5 text-sm font-semibold text-stone-950 shadow-xs hover:bg-amber-400 disabled:opacity-60"
+                              className="min-h-[38px] rounded-lg bg-[#0099E5] px-5 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-[#007AB8] disabled:opacity-60"
                             >
                               {saving
                                 ? 'Salvando...'

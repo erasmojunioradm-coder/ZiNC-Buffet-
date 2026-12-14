@@ -11,7 +11,7 @@ datasource db {
 model SystemMetadata {
   id            String   @id @default("singleton")
   appName       String   @default("ZiNC Buffet")
-  schemaVersion String   @default("4")
+  schemaVersion String   @default("7")
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 }
@@ -432,4 +432,615 @@ model Attachment {
   @@index([entityType, entityId])
   @@index([createdAt])
 }
+
+model SupplyItem {
+  id                   String             @id @default(cuid())
+  companyId            String             @default("singleton")
+  code                 String             @default("")
+  name                 String
+  supplyGroup          String             @default("alimento")
+  categoryLabel        String             @default("")
+  purchaseUnit         String             @default("kg")
+  consumptionUnit      String             @default("g")
+  conversionFactor     Float              @default(1000)
+  yieldPercent         Float              @default(100)
+  purchaseCostCents    Int                @default(0)
+  defaultShelfLifeDays Int                @default(30)
+  minStockConsumption  Float              @default(0)
+  storageLocation      String             @default("despensa_seca")
+  supplierName         String             @default("")
+  barcode              String             @default("")
+  allergenInfo         String             @default("")
+  notes                String             @default("")
+  active               Boolean            @default(true)
+  deletedAt            DateTime?
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+  recipeIngredients    RecipeIngredient[]
+  supplyLots           SupplyLot[]
+  stockMovements       StockMovement[]
+  priceHistory         SupplyPriceHistory[]
+  requisitionItems     EventStockRequisitionItem[]
+  purchaseOrderItems   PurchaseOrderItem[]
+
+  @@index([companyId, name])
+  @@index([supplyGroup])
+  @@index([code])
+}
+
+model Recipe {
+  id                  String              @id @default(cuid())
+  companyId           String              @default("singleton")
+  code                String              @default("")
+  name                String
+  category            String              @default("pratos_principais")
+  serviceFormat       String              @default("Almoço ou Jantar")
+  prepSummary         String              @default("")
+  yieldPortions       Float               @default(10)
+  yieldUnit           String              @default("porções")
+  adultAvgConsumption Float               @default(1)
+  childAvgConsumption Float               @default(0.5)
+  cakeMass            String              @default("")
+  cakeFilling         String              @default("")
+  totalCostCents      Int                 @default(0)
+  costPerPortionCents Int                 @default(0)
+  costPerAdultCents   Int                 @default(0)
+  costPerChildCents   Int                 @default(0)
+  notes               String              @default("")
+  active              Boolean             @default(true)
+  deletedAt           DateTime?
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime            @updatedAt
+  ingredients         RecipeIngredient[]
+  packageItems        BuffetPackageItem[]
+
+  @@index([companyId, name])
+  @@index([category])
+  @@index([code])
+}
+
+model RecipeIngredient {
+  id            String     @id @default(cuid())
+  recipeId      String
+  supplyItemId  String
+  grossQuantity Float
+  netQuantity   Float
+  unit          String     @default("g")
+  notes         String     @default("")
+  sortOrder     Int        @default(0)
+  recipe        Recipe     @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  supplyItem    SupplyItem @relation(fields: [supplyItemId], references: [id], onDelete: Restrict)
+
+  @@index([recipeId])
+  @@index([supplyItemId])
+}
+
+model BuffetPackage {
+  id                         String              @id @default(cuid())
+  companyId                  String              @default("singleton")
+  code                       String              @default("")
+  name                       String
+  eventProfile               String              @default("Almoço/Jantar Completo")
+  serviceFormat              String              @default("Almoço ou Jantar")
+  description                String              @default("")
+  customizable               Boolean             @default(true)
+  basePricePerGuestCents     Int                 @default(0)
+  childPriceCents            Int                 @default(0)
+  minGuests                  Int                 @default(30)
+  estimatedCostPerGuestCents Int                 @default(0)
+  notes                      String              @default("")
+  active                     Boolean             @default(true)
+  deletedAt                  DateTime?
+  createdAt                  DateTime            @default(now())
+  updatedAt                  DateTime            @updatedAt
+  items                      BuffetPackageItem[]
+
+  @@index([companyId, name])
+  @@index([code])
+}
+
+model BuffetPackageItem {
+  id                 String        @id @default(cuid())
+  packageId          String
+  recipeId           String
+  category           String        @default("pratos_principais")
+  servingsMultiplier Float         @default(1)
+  notes              String        @default("")
+  sortOrder          Int           @default(0)
+  buffetPackage      BuffetPackage @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  recipe             Recipe        @relation(fields: [recipeId], references: [id], onDelete: Restrict)
+
+  @@index([packageId])
+  @@index([recipeId])
+}
+
+model ExtraService {
+  id                 String    @id @default(cuid())
+  companyId          String    @default("singleton")
+  code               String    @default("")
+  name               String
+  category           String    @default("outros")
+  pricingMode        String    @default("fixo")
+  salePriceCents     Int       @default(0)
+  estimatedCostCents Int       @default(0)
+  minQuantity        Int       @default(1)
+  description        String    @default("")
+  notes              String    @default("")
+  active             Boolean   @default(true)
+  deletedAt          DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@index([companyId, name])
+  @@index([category])
+  @@index([code])
+}
+
+model ChartAccount {
+  id          String         @id @default(cuid())
+  companyId   String         @default("singleton")
+  code        String         @default("")
+  name        String
+  type        String         @default("despesa")
+  parentGroup String         @default("Operacional")
+  isSystem    Boolean        @default(false)
+  active      Boolean        @default(true)
+  deletedAt   DateTime?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  entries     FinanceEntry[]
+
+  @@index([companyId, type])
+  @@index([code])
+}
+
+model CostCenter {
+  id                  String         @id @default(cuid())
+  companyId           String         @default("singleton")
+  code                String         @default("")
+  name                String
+  type                String         @default("administrativo")
+  clientEventRecordId String?
+  eventDate           String         @default("")
+  notes               String         @default("")
+  active              Boolean        @default(true)
+  deletedAt           DateTime?
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+  entries             FinanceEntry[]
+
+  @@index([companyId, type])
+  @@index([clientEventRecordId])
+}
+
+model BankAccount {
+  id                  String              @id @default(cuid())
+  companyId           String              @default("singleton")
+  name                String
+  accountType         String              @default("conta_corrente")
+  bankName            String              @default("")
+  branch              String              @default("")
+  accountNumber       String              @default("")
+  initialBalanceCents Int                 @default(0)
+  initialBalanceDate  String              @default("")
+  currentBalanceCents Int                 @default(0)
+  isDefault           Boolean             @default(false)
+  active              Boolean             @default(true)
+  deletedAt           DateTime?
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime            @updatedAt
+  settlements         FinanceSettlement[]
+  transfersOut        BankTransfer[]      @relation("BankTransferSource")
+  transfersIn         BankTransfer[]      @relation("BankTransferTarget")
+
+  @@index([companyId, active])
+}
+
+model BankTransfer {
+  id              String      @id @default(cuid())
+  companyId       String      @default("singleton")
+  code            String      @default("")
+  sourceAccountId String
+  targetAccountId String
+  amountCents     Int
+  transferDate    String
+  paymentMethod   String      @default("transferencia")
+  description     String
+  notes           String      @default("")
+  createdByUserId String?
+  createdByName   String      @default("")
+  reversedAt      DateTime?
+  reversedByUserId String?
+  reversedByName  String      @default("")
+  reverseReason   String      @default("")
+  createdAt       DateTime    @default(now())
+  sourceAccount   BankAccount @relation("BankTransferSource", fields: [sourceAccountId], references: [id], onDelete: Restrict)
+  targetAccount   BankAccount @relation("BankTransferTarget", fields: [targetAccountId], references: [id], onDelete: Restrict)
+
+  @@index([companyId, transferDate])
+  @@index([sourceAccountId])
+  @@index([targetAccountId])
+}
+
+model FinanceEntry {
+  id                      String               @id @default(cuid())
+  companyId               String               @default("singleton")
+  code                    String               @default("")
+  entryType               String
+  origin                  String               @default("manual")
+  title                   String
+  description             String               @default("")
+  counterpartyType        String               @default("outro")
+  counterpartyName        String               @default("")
+  clientId                String?
+  supplierId              String?
+  employeeId              String?
+  clientEventRecordId     String?
+  chartAccountId          String
+  costCenterId            String?
+  defaultPaymentMethod    String               @default("pix")
+  issueDate               String
+  totalAmountCents        Int
+  installmentsCount       Int                  @default(1)
+  installmentInterval     String               @default("unico")
+  finePercentBps          Int                  @default(200)
+  dailyInterestPercentBps Int                  @default(33)
+  isOpeningBalance        Boolean              @default(false)
+  notes                   String               @default("")
+  createdByUserId         String?
+  createdByName           String               @default("")
+  deletedAt               DateTime?
+  createdAt               DateTime             @default(now())
+  updatedAt               DateTime             @updatedAt
+  chartAccount            ChartAccount         @relation(fields: [chartAccountId], references: [id], onDelete: Restrict)
+  costCenter              CostCenter?          @relation(fields: [costCenterId], references: [id], onDelete: SetNull)
+  installments            FinanceInstallment[]
+  settlements             FinanceSettlement[]
+
+  @@index([companyId, entryType])
+  @@index([origin])
+  @@index([chartAccountId])
+  @@index([costCenterId])
+  @@index([clientId])
+  @@index([supplierId])
+}
+
+model FinanceInstallment {
+  id                String              @id @default(cuid())
+  companyId         String              @default("singleton")
+  entryId           String
+  installmentNumber Int                 @default(1)
+  totalInstallments Int                 @default(1)
+  dueDate           String
+  amountCents       Int
+  paidAmountCents   Int                 @default(0)
+  finePaidCents     Int                 @default(0)
+  interestPaidCents Int                 @default(0)
+  discountCents     Int                 @default(0)
+  status            String              @default("aberta")
+  notes             String              @default("")
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  entry             FinanceEntry        @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  settlements       FinanceSettlement[]
+
+  @@index([companyId, dueDate])
+  @@index([entryId])
+  @@index([status])
+}
+
+model FinanceSettlement {
+  id               String             @id @default(cuid())
+  companyId        String             @default("singleton")
+  installmentId    String
+  entryId          String
+  bankAccountId    String
+  settledDate      String
+  amountCents      Int
+  principalCents   Int
+  fineCents        Int                @default(0)
+  interestCents    Int                @default(0)
+  discountCents    Int                @default(0)
+  paymentMethod    String             @default("pix")
+  notes            String             @default("")
+  createdByUserId  String?
+  createdByName    String             @default("")
+  reversedAt       DateTime?
+  reversedByUserId String?
+  reversedByName   String             @default("")
+  reverseReason    String             @default("")
+  createdAt        DateTime           @default(now())
+  installment      FinanceInstallment @relation(fields: [installmentId], references: [id], onDelete: Cascade)
+  entry            FinanceEntry       @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  bankAccount      BankAccount        @relation(fields: [bankAccountId], references: [id], onDelete: Restrict)
+
+  @@index([companyId, settledDate])
+  @@index([installmentId])
+  @@index([entryId])
+  @@index([bankAccountId])
+}
+
+model SupplyLot {
+  id                      String          @id @default(cuid())
+  companyId               String          @default("singleton")
+  supplyItemId            String
+  lotNumber               String          @default("")
+  manufactureDate         String          @default("")
+  expiryDate              String          @default("")
+  storageLocation         String          @default("despensa_seca")
+  conservationCondition   String          @default("")
+  supplierId              String?
+  supplierName            String          @default("")
+  unitCostCents           Int             @default(0)
+  initialQtyConsumption   Float           @default(0)
+  remainingQtyConsumption Float           @default(0)
+  reservedQtyConsumption  Float           @default(0)
+  status                  String          @default("ativo")
+  notes                   String          @default("")
+  createdAt               DateTime        @default(now())
+  updatedAt               DateTime        @updatedAt
+  supplyItem              SupplyItem      @relation(fields: [supplyItemId], references: [id], onDelete: Cascade)
+  movements               StockMovement[]
+
+  @@index([companyId, supplyItemId])
+  @@index([expiryDate])
+  @@index([storageLocation])
+  @@index([status])
+}
+
+model StockMovement {
+  id                  String     @id @default(cuid())
+  companyId           String     @default("singleton")
+  code                String     @default("")
+  supplyItemId        String
+  lotId               String?
+  movementType        String
+  storageLocation     String     @default("despensa_seca")
+  targetLocation      String?
+  quantityConsumption Float
+  unitCostCents       Int        @default(0)
+  totalCostCents      Int        @default(0)
+  reason              String     @default("")
+  documentRef         String     @default("")
+  supplierName        String     @default("")
+  eventRequisitionId  String?
+  eventTitle          String     @default("")
+  inventorySessionId  String?
+  purchaseOrderId     String?
+  actorUserId         String?
+  actorName           String     @default("")
+  createdAt           DateTime   @default(now())
+  supplyItem          SupplyItem @relation(fields: [supplyItemId], references: [id], onDelete: Restrict)
+  lot                 SupplyLot? @relation(fields: [lotId], references: [id], onDelete: SetNull)
+
+  @@index([companyId, supplyItemId])
+  @@index([movementType])
+  @@index([createdAt])
+  @@index([eventRequisitionId])
+  @@index([purchaseOrderId])
+}
+
+model SupplyPriceHistory {
+  id                    String     @id @default(cuid())
+  companyId             String     @default("singleton")
+  supplyItemId          String
+  supplierId            String?
+  supplierName          String     @default("")
+  purchaseOrderId       String?
+  unitPurchaseCostCents Int        @default(0)
+  purchaseUnit          String     @default("un")
+  recordedDate          String
+  notes                 String     @default("")
+  createdAt             DateTime   @default(now())
+  supplyItem            SupplyItem @relation(fields: [supplyItemId], references: [id], onDelete: Cascade)
+
+  @@index([companyId, supplyItemId])
+  @@index([recordedDate])
+}
+
+model OperationalAsset {
+  id                        String          @id @default(cuid())
+  companyId                 String          @default("singleton")
+  code                      String          @default("")
+  name                      String
+  category                  String          @default("panelas_rechauds")
+  controlMode               String          @default("lote_quantidade")
+  serialNumber              String          @default("")
+  barcodeOrQr               String          @default("")
+  quantity                  Int             @default(1)
+  location                  String          @default("cozinha")
+  condition                 String          @default("bom")
+  responsibleName           String          @default("")
+  acquisitionDate           String          @default("")
+  acquisitionCostCents      Int             @default(0)
+  isPatrimonial             Boolean         @default(false)
+  annualDepreciationRateBps Int             @default(1000)
+  residualValueCents        Int             @default(0)
+  usefulLifeMonths          Int             @default(60)
+  notes                     String          @default("")
+  active                    Boolean         @default(true)
+  deletedAt                 DateTime?
+  createdAt                 DateTime        @default(now())
+  updatedAt                 DateTime        @updatedAt
+  movements                 AssetMovement[]
+
+  @@index([companyId, category])
+  @@index([location])
+  @@index([code])
+}
+
+model AssetMovement {
+  id              String           @id @default(cuid())
+  companyId       String           @default("singleton")
+  assetId         String
+  movementType    String
+  fromLocation    String           @default("")
+  toLocation      String           @default("")
+  quantity        Int              @default(1)
+  conditionAfter  String           @default("")
+  reason          String           @default("")
+  documentRef     String           @default("")
+  eventTitle      String           @default("")
+  responsibleName String           @default("")
+  actorUserId     String?
+  actorName       String           @default("")
+  createdAt       DateTime         @default(now())
+  asset           OperationalAsset @relation(fields: [assetId], references: [id], onDelete: Cascade)
+
+  @@index([assetId])
+  @@index([createdAt])
+}
+
+model InventorySession {
+  id               String               @id @default(cuid())
+  companyId        String               @default("singleton")
+  code             String               @default("")
+  scope            String               @default("insumos")
+  location         String               @default("geral")
+  title            String
+  isInitialBalance Boolean              @default(false)
+  status           String               @default("em_andamento")
+  createdByUserId  String?
+  createdByName    String               @default("")
+  approvedByUserId String?
+  approvedByName   String               @default("")
+  approvedAt       DateTime?
+  notes            String               @default("")
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+  counts           InventoryItemCount[]
+
+  @@index([companyId, status])
+  @@index([createdAt])
+}
+
+model InventoryItemCount {
+  id             String           @id @default(cuid())
+  sessionId      String
+  supplyItemId   String?
+  lotId          String?
+  assetId        String?
+  itemCode       String           @default("")
+  itemName       String
+  unitLabel      String           @default("un")
+  lotNumber      String           @default("")
+  expiryDate     String           @default("")
+  systemQty      Float            @default(0)
+  countedQty     Float?
+  recountedQty   Float?
+  differenceQty  Float            @default(0)
+  assetFinding   String?
+  countedByName  String           @default("")
+  countedAt      DateTime?
+  justification  String           @default("")
+  approvalStatus String           @default("pendente")
+  notes          String           @default("")
+  session        InventorySession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+  @@index([supplyItemId])
+  @@index([assetId])
+}
+
+model EventStockRequisition {
+  id                  String                      @id @default(cuid())
+  companyId           String                      @default("singleton")
+  code                String                      @default("")
+  clientEventRecordId String?
+  eventTitle          String
+  eventDate           String
+  guestCount          Int                         @default(100)
+  adultsCount         Int                         @default(100)
+  childrenCount       Int                         @default(0)
+  recipeId            String?
+  packageId           String?
+  status              String                      @default("aberta")
+  responsibleName     String                      @default("")
+  notes               String                      @default("")
+  createdByUserId     String?
+  createdByName       String                      @default("")
+  createdAt           DateTime                    @default(now())
+  updatedAt           DateTime                    @updatedAt
+  items               EventStockRequisitionItem[]
+
+  @@index([companyId, eventDate])
+  @@index([status])
+}
+
+model EventStockRequisitionItem {
+  id                      String                @id @default(cuid())
+  requisitionId           String
+  supplyItemId            String
+  preferredLotId          String?
+  requestedQtyConsumption Float                 @default(0)
+  reservedQtyConsumption  Float                 @default(0)
+  withdrawnQtyConsumption Float                 @default(0)
+  usedQtyConsumption      Float                 @default(0)
+  usableLeftoverQty       Float                 @default(0)
+  discardedLeftoverQty    Float                 @default(0)
+  lostQty                 Float                 @default(0)
+  reservedSlicesJson      String                @default("[]")
+  unit                    String                @default("g")
+  notes                   String                @default("")
+  requisition             EventStockRequisition @relation(fields: [requisitionId], references: [id], onDelete: Cascade)
+  supplyItem              SupplyItem            @relation(fields: [supplyItemId], references: [id], onDelete: Restrict)
+
+  @@index([requisitionId])
+  @@index([supplyItemId])
+}
+
+model PurchaseOrder {
+  id                String              @id @default(cuid())
+  companyId         String              @default("singleton")
+  code              String              @default("")
+  supplierId        String?
+  supplierName      String
+  classification    String              @default("insumo_alimenticio")
+  status            String              @default("enviado")
+  orderDate         String
+  expectedDate      String              @default("")
+  paymentTerms      String              @default("À vista no Pix")
+  paymentMethod     String              @default("pix")
+  installmentsCount Int                 @default(1)
+  firstDueDate      String              @default("")
+  totalCents        Int                 @default(0)
+  nfeNumber         String              @default("")
+  nfeKey            String              @default("")
+  financeEntryId    String?
+  notes             String              @default("")
+  createdByUserId   String?
+  createdByName     String              @default("")
+  deletedAt         DateTime?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  items             PurchaseOrderItem[]
+
+  @@index([companyId, orderDate])
+  @@index([status])
+  @@index([supplierId])
+}
+
+model PurchaseOrderItem {
+  id               String        @id @default(cuid())
+  purchaseOrderId  String
+  supplyItemId     String?
+  itemName         String
+  classification   String        @default("insumo_alimenticio")
+  purchaseUnit     String        @default("un")
+  conversionFactor Float         @default(1)
+  quantityOrdered  Float
+  quantityReceived Float         @default(0)
+  unitCostCents    Int           @default(0)
+  totalCostCents   Int           @default(0)
+  storageLocation  String        @default("despensa_seca")
+  notes            String        @default("")
+  purchaseOrder    PurchaseOrder @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
+  supplyItem       SupplyItem?   @relation(fields: [supplyItemId], references: [id], onDelete: SetNull)
+
+  @@index([purchaseOrderId])
+  @@index([supplyItemId])
+}
+
+
+
 

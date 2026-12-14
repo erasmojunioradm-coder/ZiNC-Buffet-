@@ -27,31 +27,31 @@ export function Stepper({
               type="button"
               disabled={!onSelectStep}
               onClick={() => onSelectStep?.(index)}
-              className={`flex w-full items-center gap-3 rounded-xl border p-3.5 text-left transition-colors ${
+              className={`flex w-full items-center gap-3 rounded-[10px] border p-3 text-left transition-colors ${
                 isCurrent
-                  ? 'border-amber-500 bg-amber-50/70 dark:border-amber-600 dark:bg-amber-950/30'
+                  ? 'border-[#0099E5] bg-[#0099E5]/8 dark:border-[#0099E5] dark:bg-[#0099E5]/15'
                   : isDone
-                    ? 'border-emerald-300 bg-emerald-50/40 dark:border-emerald-900 dark:bg-emerald-950/20'
-                    : 'border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900'
+                    ? 'border-[#10B981]/40 bg-[#10B981]/8 dark:border-emerald-900 dark:bg-emerald-950/20'
+                    : 'border-[#E2E8F0] bg-white dark:border-slate-800 dark:bg-slate-900'
               }`}
             >
               <span
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold tabular-nums ${
+                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold tabular-nums ${
                   isDone
-                    ? 'bg-emerald-600 text-white'
+                    ? 'bg-[#10B981] text-white'
                     : isCurrent
-                      ? 'bg-amber-500 text-stone-950'
-                      : 'bg-stone-100 text-stone-600 dark:bg-stone-800 dark:text-stone-400'
+                      ? 'bg-[#0099E5] text-white'
+                      : 'bg-[#F1F5F9] text-[#64748B] dark:bg-slate-800 dark:text-slate-400'
                 }`}
               >
                 {isDone ? <Check className="h-4 w-4" aria-hidden="true" /> : index + 1}
               </span>
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-stone-900 dark:text-stone-100">
+                <p className="truncate text-sm font-semibold text-[#0B1E38] dark:text-slate-100">
                   {step.title}
                 </p>
                 {step.subtitle && (
-                  <p className="truncate text-xs text-stone-500 dark:text-stone-400">
+                  <p className="truncate text-xs text-[#64748B] dark:text-slate-400">
                     {step.subtitle}
                   </p>
                 )}
@@ -89,7 +89,7 @@ export function Wizard({
   const canProceed = activeStep?.canProceed ? activeStep.canProceed() : true;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <Stepper
         steps={steps}
         currentIndex={currentIndex}
@@ -100,7 +100,7 @@ export function Wizard({
         }}
       />
 
-      <div className="rounded-2xl border border-stone-200 bg-white p-6 dark:border-stone-800 dark:bg-stone-900">
+      <div className="rounded-[12px] border border-[#E2E8F0] bg-white p-5 shadow-[0_1px_3px_rgba(11,30,56,0.04)] dark:border-slate-800 dark:bg-slate-900">
         {activeStep?.content}
       </div>
 
@@ -109,7 +109,7 @@ export function Wizard({
           type="button"
           disabled={currentIndex === 0}
           onClick={() => onStepChange(Math.max(0, currentIndex - 1))}
-          className="min-h-[44px] rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-700 hover:bg-stone-50 disabled:opacity-45 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200"
+          className="min-h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-4 py-1.5 text-sm font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] disabled:opacity-45 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
         >
           Voltar
         </button>
@@ -119,7 +119,7 @@ export function Wizard({
             type="button"
             disabled={!canProceed}
             onClick={onFinish}
-            className="min-h-[44px] rounded-xl bg-amber-500 px-5 py-2 text-sm font-semibold text-stone-950 hover:bg-amber-400 disabled:opacity-50"
+            className="min-h-[38px] rounded-lg bg-[#0099E5] px-5 py-1.5 text-sm font-semibold text-white hover:bg-[#007AB8] disabled:opacity-50"
           >
             {finishLabel}
           </button>
@@ -128,7 +128,7 @@ export function Wizard({
             type="button"
             disabled={!canProceed}
             onClick={() => onStepChange(Math.min(steps.length - 1, currentIndex + 1))}
-            className="min-h-[44px] rounded-xl bg-amber-500 px-5 py-2 text-sm font-semibold text-stone-950 hover:bg-amber-400 disabled:opacity-50"
+            className="min-h-[38px] rounded-lg bg-[#0099E5] px-5 py-1.5 text-sm font-semibold text-white hover:bg-[#007AB8] disabled:opacity-50"
           >
             Continuar
           </button>

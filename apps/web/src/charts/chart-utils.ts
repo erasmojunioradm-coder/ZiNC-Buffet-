@@ -1,10 +1,10 @@
 export const CHART_PALETTE = [
-  '#f59e0b', // Âmbar ZiNC
-  '#ea580c', // Laranja apoio
-  '#059669', // Esmeralda
-  '#0284c7', // Azul técnico
-  '#7c3aed', // Violeta
-  '#57534e', // Pedra neutra
+  '#0099e5', // Azul Elétrico Omie
+  '#0b1e38', // Azul Marinho Profundo
+  '#10b981', // Verde Esmeralda
+  '#00d2ff', // Ciano Vibrante
+  '#f59e0b', // Âmbar
+  '#64748b', // Ardósia Neutra
 ] as const;
 
 export interface ChartDatum {
@@ -38,7 +38,7 @@ export function exportSvgElementToPng(svgElement: SVGSVGElement | null, filename
   const bgRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
   bgRect.setAttribute('width', '100%');
   bgRect.setAttribute('height', '100%');
-  bgRect.setAttribute('fill', isDark ? '#1c1917' : '#ffffff');
+  bgRect.setAttribute('fill', isDark ? '#0d1b2e' : '#ffffff');
   clone.insertBefore(bgRect, clone.firstChild);
 
   const serializer = new XMLSerializer();

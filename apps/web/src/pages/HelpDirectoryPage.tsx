@@ -153,7 +153,7 @@ export function HelpDirectoryPage({ embedded = false }: { embedded?: boolean }) 
   const activeSteps = TOUR_STEPS[tourProfile];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-4">
       {!embedded && (
         <PageHeader
           breadcrumbs={[{ label: 'Início', to: '/' }, { label: 'Onde fica cada função?' }]}
@@ -169,7 +169,7 @@ export function HelpDirectoryPage({ embedded = false }: { embedded?: boolean }) 
         title="Tour de primeiros passos por perfil"
         description="Escolha uma função da equipe para ver o caminho recomendado no dia a dia."
       >
-        <div className="flex flex-wrap gap-2 pb-5">
+        <div className="flex flex-wrap gap-2 pb-4">
           {Object.values(BUFFET_PROFILES).map((prof) => {
             const active = prof.id === tourProfile;
             return (
@@ -177,10 +177,10 @@ export function HelpDirectoryPage({ embedded = false }: { embedded?: boolean }) 
                 key={prof.id}
                 type="button"
                 onClick={() => setTourProfile(prof.id)}
-                className={`min-h-[40px] rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
+                className={`min-h-[36px] rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                   active
-                    ? 'border-amber-500 bg-amber-500 text-stone-950'
-                    : 'border-stone-200 bg-stone-50 text-stone-700 hover:bg-stone-100 dark:border-stone-800 dark:bg-stone-950 dark:text-stone-300'
+                    ? 'border-[#0099E5] bg-[#0099E5] text-white'
+                    : 'border-[#CBD5E1] bg-white text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
                 }`}
               >
                 {prof.label}
@@ -189,26 +189,26 @@ export function HelpDirectoryPage({ embedded = false }: { embedded?: boolean }) 
           })}
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
           {activeSteps.map((item) => (
             <div
               key={item.step}
-              className="flex flex-col justify-between rounded-2xl border border-stone-200 bg-stone-50/70 p-4 dark:border-stone-800 dark:bg-stone-950/60"
+              className="flex flex-col justify-between rounded-[10px] border border-[#E2E8F0] bg-[#F4F7FA] p-3.5 dark:border-slate-800 dark:bg-slate-950/70"
             >
               <div>
-                <div className="flex items-center gap-2 text-amber-700 dark:text-amber-400">
+                <div className="flex items-center gap-2 text-[#0099E5] dark:text-[#00D2FF]">
                   <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span className="text-sm font-bold text-stone-900 dark:text-stone-100">
+                  <span className="text-sm font-bold text-[#0B1E38] dark:text-slate-100">
                     {item.step}
                   </span>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-stone-600 dark:text-stone-400">
+                <p className="mt-1.5 text-xs leading-relaxed text-[#64748B] dark:text-slate-400">
                   {item.detail}
                 </p>
               </div>
               <Link
                 to={item.route}
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-amber-700 hover:text-orange-600 dark:text-amber-400"
+                className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0099E5] hover:text-[#007AB8] dark:text-[#00D2FF]"
               >
                 <span>Abrir módulo</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -223,9 +223,9 @@ export function HelpDirectoryPage({ embedded = false }: { embedded?: boolean }) 
         title="Índice completo de funções e abas do ZiNC Buffet"
         description="Todas as funções organizadas dentro das 8 seções principais do menu lateral."
       >
-        <div className="mb-6 max-w-lg relative">
+        <div className="mb-4 max-w-lg relative">
           <Search
-            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400"
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]"
             aria-hidden="true"
           />
           <input
@@ -234,7 +234,7 @@ export function HelpDirectoryPage({ embedded = false }: { embedded?: boolean }) 
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Digite o que procura (ex.: bolo, contrato, maquininha, 30%, estoque)..."
             aria-label="Pesquisar funções do sistema"
-            className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white pl-10 pr-4 py-2 text-sm text-stone-900 focus:border-amber-500 focus:outline-2 focus:outline-amber-500/30 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+            className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white pl-10 pr-4 py-1.5 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
           />
         </div>
 
@@ -247,13 +247,13 @@ export function HelpDirectoryPage({ embedded = false }: { embedded?: boolean }) 
             onAction={() => setQuery('')}
           />
         ) : (
-          <div className="space-y-8">
+          <div className="space-y-5">
             {grouped.map((group) => (
-              <div key={group.id} className="space-y-3">
-                <h3 className="text-sm font-bold text-stone-800 dark:text-stone-200">
+              <div key={group.id} className="space-y-2.5">
+                <h3 className="text-sm font-bold text-[#0B1E38] dark:text-slate-200">
                   {group.label}
                 </h3>
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
                   {group.items.map((item) => (
                     <MenuCard
                       key={item.id}

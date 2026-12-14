@@ -34,3 +34,21 @@ Este documento registra tudo o que foi implementado em código/estrutura, mas **
 
 1. **Consulta automática de CEP via ViaCEP e importação de planilhas reais do cliente:**
    - A busca de CEP na ficha de clientes e fornecedores utiliza `https://viacep.com.br` quando há internet (e permite preenchimento manual quando offline); validar em máquina local com os arquivos `.csv`/`.xlsx` reais da empresa e testar visualização de PDFs no aplicativo Electron instalado.
+
+## ETAPA 6 — Pendente de teste real externo
+
+1. **Impressão física das etiquetas de identificação de cozinha e importação de cardápios reais:**
+   - Validar a formatação de impressão das etiquetas de cozinha na impressora física/térmica ou A4 utilizada pelo ZiNC Buffet (no aplicativo desktop Electron e navegador) e testar a importação de planilhas `.xlsx`/`.csv` reais de insumos e receitas da empresa.
+
+## ETAPA 7 — Pendente de teste real externo
+
+1. **Implantação real de saldos iniciais e conciliação na data de corte:**
+   - Testar a importação da planilha real de títulos em aberto (sinais/parcelas de festas fechadas e contas a pagar anteriores) com a data de corte oficial da empresa e conferir os extratos das contas bancárias/caixas físicas do ZiNC Buffet no primeiro fechamento semanal.
+
+## ETAPA 8 — Pendente de teste real externo
+
+1. **Impressão física das etiquetas QR de patrimônio/utensílios:**
+   - Validar a impressão das etiquetas patrimoniais (`PAT-xxxx`) em impressora térmica ou folha de etiquetas real utilizada pelo ZiNC Buffet e confirmar a leitura dos códigos por leitor USB/câmera.
+2. **Importação de arquivos XML de NF-e reais de fornecedores:**
+   - Testar o importador de XML de NF-e com arquivos reais emitidos pelos principais fornecedores de alimentos, bebidas e descartáveis do ZiNC Buffet, validando associação automática por EAN/nome, conversão de unidades e geração do título no Contas a Pagar.
+

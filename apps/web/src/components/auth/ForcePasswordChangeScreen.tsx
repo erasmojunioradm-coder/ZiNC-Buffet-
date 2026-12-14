@@ -40,73 +40,75 @@ export function ForcePasswordChangeScreen() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-stone-50 px-4 py-10 dark:bg-stone-950">
-      <div className="w-full max-w-md rounded-2xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900 space-y-5">
-        <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
-            <KeyRound className="h-5 w-5" />
+    <div className="flex h-screen w-screen flex-col overflow-hidden bg-[#F4F7FA] text-[#0B1E38] dark:bg-slate-950 dark:text-slate-100">
+      <div className="flex flex-1 items-center justify-center overflow-y-auto px-4 py-6">
+        <div className="w-full max-w-md space-y-5 rounded-[12px] border border-[#E2E8F0] bg-white p-6 shadow-[0_1px_3px_rgba(11,30,56,0.04)] dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0099E5]/12 text-[#0099E5] dark:bg-[#0099E5]/20 dark:text-[#00D2FF]">
+              <KeyRound className="h-5 w-5" strokeWidth={1.75} />
+            </div>
+            <div>
+              <h1 className="text-lg font-bold text-[#0B1E38] dark:text-slate-50">
+                Defina sua nova senha
+              </h1>
+              <p className="text-xs text-[#64748B] dark:text-slate-400">
+                Olá, {user?.name}. Você entrou com uma senha provisória.
+              </p>
+            </div>
           </div>
-          <div>
-            <h1 className="text-lg font-bold text-stone-950 dark:text-stone-50">
-              Defina sua nova senha
-            </h1>
-            <p className="text-xs text-stone-600 dark:text-stone-400">
-              Olá, {user?.name}. Você entrou com uma senha provisória.
-            </p>
-          </div>
+
+          <InlineHelp text="Por segurança, crie uma senha pessoal definitiva antes de continuar usando o ZiNC Buffet." />
+
+          {errorMsg && (
+            <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-xs font-medium text-red-800 dark:border-red-900 dark:bg-red-950/60 dark:text-red-200">
+              {errorMsg}
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <FormField label="Nova senha (mín. 8 caracteres)" htmlFor="force-new-pass" required>
+              <input
+                id="force-new-pass"
+                type="password"
+                required
+                minLength={8}
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              />
+            </FormField>
+
+            <FormField label="Confirmar nova senha" htmlFor="force-confirm-pass" required>
+              <input
+                id="force-confirm-pass"
+                type="password"
+                required
+                minLength={8}
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              />
+            </FormField>
+
+            <div className="flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={() => void logout()}
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-4 py-1.5 text-sm font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              >
+                <LogOut className="h-4 w-4" />
+                <span>Sair</span>
+              </button>
+              <button
+                type="submit"
+                disabled={loading}
+                className="min-h-[38px] flex-1 rounded-lg bg-[#0099E5] px-4 py-1.5 text-sm font-semibold text-white hover:bg-[#007AB8] disabled:opacity-60"
+              >
+                {loading ? 'Salvando...' : 'Salvar e acessar'}
+              </button>
+            </div>
+          </form>
         </div>
-
-        <InlineHelp text="Por segurança, crie uma senha pessoal definitiva antes de continuar usando o ZiNC Buffet." />
-
-        {errorMsg && (
-          <div className="rounded-xl border border-rose-300 bg-rose-50 p-3 text-xs font-medium text-rose-900 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-200">
-            {errorMsg}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <FormField label="Nova senha (mín. 8 caracteres)" htmlFor="force-new-pass" required>
-            <input
-              id="force-new-pass"
-              type="password"
-              required
-              minLength={8}
-              value={newPassword}
-              onChange={(e) => setNewPassword(e.target.value)}
-              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
-            />
-          </FormField>
-
-          <FormField label="Confirmar nova senha" htmlFor="force-confirm-pass" required>
-            <input
-              id="force-confirm-pass"
-              type="password"
-              required
-              minLength={8}
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
-            />
-          </FormField>
-
-          <div className="flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={() => void logout()}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-stone-300 px-4 py-2 text-sm font-semibold text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:text-stone-200"
-            >
-              <LogOut className="h-4 w-4" />
-              <span>Sair</span>
-            </button>
-            <button
-              type="submit"
-              disabled={loading}
-              className="flex-1 min-h-[44px] rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-stone-950 hover:bg-amber-400 disabled:opacity-60"
-            >
-              {loading ? 'Salvando...' : 'Salvar e acessar'}
-            </button>
-          </div>
-        </form>
       </div>
     </div>
   );

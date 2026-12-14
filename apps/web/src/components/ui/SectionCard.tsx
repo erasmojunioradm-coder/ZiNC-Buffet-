@@ -17,21 +17,21 @@ export function SectionCard({
 }: SectionCardProps) {
   return (
     <section
-      className={`rounded-2xl border border-stone-200 bg-white p-6 shadow-xs dark:border-stone-800 dark:bg-stone-900 ${className}`}
+      className={`rounded-[12px] border border-[#E2E8F0] bg-white p-4 shadow-[0_1px_3px_rgba(11,30,56,0.04)] dark:border-slate-800 dark:bg-slate-900 ${className}`}
     >
       {(title || description || actions) && (
-        <div className="mb-5 flex flex-col gap-3 border-b border-stone-200 pb-4 dark:border-stone-800 sm:flex-row sm:items-center sm:justify-between">
-          <div className="space-y-1">
+        <div className="mb-3 flex flex-col gap-2 border-b border-[#E2E8F0] pb-2.5 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0 space-y-0.5">
             {title && (
-              <h2 className="text-base font-semibold text-stone-900 dark:text-stone-100">
+              <h2 className="text-sm font-bold text-[#0B1E38] dark:text-slate-100">
                 {title}
               </h2>
             )}
             {description && (
-              <p className="text-sm text-stone-600 dark:text-stone-400">{description}</p>
+              <p className="text-xs text-[#64748B] dark:text-slate-400">{description}</p>
             )}
           </div>
-          {actions && <div className="flex flex-wrap items-center gap-2 shrink-0">{actions}</div>}
+          {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
         </div>
       )}
       {children}

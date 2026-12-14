@@ -98,7 +98,7 @@ const COLUMNS: DataTableColumn<ShowcaseEventRow>[] = [
     sortable: true,
     sortValue: (r) => r.title,
     csvValue: (r) => r.title,
-    render: (r) => <span className="font-semibold text-stone-900 dark:text-stone-100">{r.title}</span>,
+    render: (r) => <span className="font-semibold text-[#0B1E38] dark:text-slate-100">{r.title}</span>,
   },
   {
     key: 'eventType',
@@ -158,7 +158,7 @@ export function DesignSystemPage({ embedded = false }: { embedded?: boolean }) {
   const [confirmOpen, setConfirmOpen] = useState(false);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-4">
       {!embedded && (
         <PageHeader
           breadcrumbs={[
@@ -178,7 +178,7 @@ export function DesignSystemPage({ embedded = false }: { embedded?: boolean }) {
                     'Os avisos de confirmação do ZiNC Buffet aparecem no canto inferior direito.',
                 })
               }
-              className="min-h-[44px] rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-stone-950 hover:bg-amber-400"
+              className="min-h-[38px] rounded-lg bg-[#0099E5] px-4 py-1.5 text-sm font-semibold text-white hover:bg-[#007AB8]"
             >
               Testar aviso (Toast)
             </button>
@@ -194,15 +194,49 @@ export function DesignSystemPage({ embedded = false }: { embedded?: boolean }) {
             id: 'componentes',
             label: 'Componentes e Formulários',
             content: (
-              <div className="space-y-8">
+              <div className="space-y-4">
+                <SectionCard
+                  title="Paleta Oficial Estilo Omie (ERP Corporativo)"
+                  description="Tokens oficiais aplicados em toda a interface clara e escura com contraste validado."
+                >
+                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 xl:grid-cols-8">
+                    {[
+                      { name: 'Menu Lateral', hex: '#0B1E38' },
+                      { name: 'Item Ativo', hex: '#15345E' },
+                      { name: 'Ciano Ativo', hex: '#00D2FF' },
+                      { name: 'Ação Primária', hex: '#0099E5' },
+                      { name: 'Fundo Painel', hex: '#F4F7FA' },
+                      { name: 'Receita', hex: '#10B981' },
+                      { name: 'Pendência', hex: '#F59E0B' },
+                      { name: 'Alerta', hex: '#EF4444' },
+                    ].map((swatch) => (
+                      <div
+                        key={swatch.hex}
+                        className="rounded-lg border border-[#E2E8F0] bg-white p-2 dark:border-slate-800 dark:bg-slate-950"
+                      >
+                        <div
+                          className="h-7 w-full rounded border border-black/10"
+                          style={{ backgroundColor: swatch.hex }}
+                        />
+                        <p className="mt-1.5 text-[11px] font-semibold text-[#0B1E38] dark:text-slate-100">
+                          {swatch.name}
+                        </p>
+                        <p className="font-mono text-[10px] text-[#64748B] dark:text-slate-400">
+                          {swatch.hex}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </SectionCard>
+
                 {/* StatCards + Sparkline */}
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
                   <StatCard
                     label="Festas no mês (exemplo)"
                     value={14}
                     helper="Crescimento de 16% sobre o mês anterior"
                     icon={PartyPopper}
-                    tone="amber"
+                    tone="primary"
                   />
                   <StatCard
                     label="Valor médio por convidado"
@@ -218,12 +252,12 @@ export function DesignSystemPage({ embedded = false }: { embedded?: boolean }) {
                     icon={CalendarDays}
                     tone="default"
                   />
-                  <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs dark:border-stone-800 dark:bg-stone-900">
-                    <p className="text-xs font-medium text-stone-500 dark:text-stone-400">
+                  <div className="rounded-[12px] border border-[#E2E8F0] bg-white p-3.5 shadow-[0_1px_3px_rgba(11,30,56,0.04)] dark:border-slate-800 dark:bg-slate-900">
+                    <p className="text-xs font-medium text-[#64748B] dark:text-slate-400">
                       Mini-gráfico de atendimentos
                     </p>
-                    <div className="mt-2 flex items-center justify-between gap-2">
-                      <span className="text-2xl font-bold tabular-nums text-stone-900 dark:text-stone-50">
+                    <div className="mt-1.5 flex items-center justify-between gap-2">
+                      <span className="text-xl font-bold tabular-nums text-[#0B1E38] dark:text-slate-50">
                         +24%
                       </span>
                       <SparklineChart
@@ -237,15 +271,15 @@ export function DesignSystemPage({ embedded = false }: { embedded?: boolean }) {
                 {/* QuickActionTile e MenuCard */}
                 <SectionCard
                   title="Atalhos coloridos e Cartões de módulo"
-                  description="Botões amplos para mouse e toque em tablet (mínimo 44 px)."
+                  description="Cartões corporativos limpos com bordas de 12 px e destaque azul Omie."
                 >
-                  <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
                     <QuickActionTile
                       title="Criar proposta"
                       subtitle="Orçamento rápido por pacote e convidados"
                       icon={Sparkles}
                       to="/clientes?aba=propostas"
-                      tone="amber"
+                      tone="primary"
                     />
                     <MenuCard
                       title="Produção e Cozinha"
@@ -320,28 +354,28 @@ export function DesignSystemPage({ embedded = false }: { embedded?: boolean }) {
                       </div>
 
                       <div className="flex flex-wrap items-center gap-3">
-                        <span className="text-xs text-stone-600 dark:text-stone-400">
+                        <span className="text-xs text-[#64748B] dark:text-slate-400">
                           Atalho de busca:
                         </span>
                         <KeyboardHint keys={['Ctrl', 'K']} />
-                        <span className="text-xs text-stone-600 dark:text-stone-400">
+                        <span className="text-xs text-[#64748B] dark:text-slate-400">
                           Início:
                         </span>
                         <KeyboardHint keys={['Alt', 'H']} />
                       </div>
 
-                      <div className="flex flex-wrap gap-3 pt-2">
+                      <div className="flex flex-wrap gap-3 pt-1">
                         <button
                           type="button"
                           onClick={() => setConfirmOpen(true)}
-                          className="min-h-[44px] rounded-xl border border-red-300 bg-red-50 px-4 py-2 text-sm font-semibold text-red-800 hover:bg-red-100 dark:border-red-900 dark:bg-red-950/50 dark:text-red-200"
+                          className="min-h-[38px] rounded-lg border border-red-300 bg-red-50 px-3.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100 dark:border-red-900 dark:bg-red-950/50 dark:text-red-200"
                         >
                           Abrir diálogo de confirmação
                         </button>
                       </div>
 
-                      <div className="space-y-2 pt-2">
-                        <p className="text-xs font-medium text-stone-500">
+                      <div className="space-y-2 pt-1">
+                        <p className="text-xs font-medium text-[#64748B]">
                           Exemplo de carregamento (Skeleton):
                         </p>
                         <Skeleton className="h-4 w-3/4" />
@@ -400,7 +434,7 @@ export function DesignSystemPage({ embedded = false }: { embedded?: boolean }) {
                             title: 'Dados da festa',
                             subtitle: 'Data e convidados',
                             content: (
-                              <p className="text-sm text-stone-600 dark:text-stone-300">
+                              <p className="text-sm text-[#64748B] dark:text-slate-300">
                                 Passo 1: defina o tipo de evento, local e quantidade estimada de
                                 adultos e crianças.
                               </p>
@@ -411,7 +445,7 @@ export function DesignSystemPage({ embedded = false }: { embedded?: boolean }) {
                             title: 'Cardápio',
                             subtitle: 'Pratos e extras',
                             content: (
-                              <p className="text-sm text-stone-600 dark:text-stone-300">
+                              <p className="text-sm text-[#64748B] dark:text-slate-300">
                                 Passo 2: selecione o pacote do ZiNC Buffet e ajuste bolo, doces e
                                 bebidas.
                               </p>
@@ -422,7 +456,7 @@ export function DesignSystemPage({ embedded = false }: { embedded?: boolean }) {
                             title: 'Revisão',
                             subtitle: 'Gerar proposta',
                             content: (
-                              <p className="text-sm text-stone-600 dark:text-stone-300">
+                              <p className="text-sm text-[#64748B] dark:text-slate-300">
                                 Passo 3: confira os valores em reais e gere o PDF para o cliente.
                               </p>
                             ),
@@ -496,10 +530,10 @@ export function DesignSystemPage({ embedded = false }: { embedded?: boolean }) {
                   </div>
                 }
               >
-                <div className="space-y-6">
+                <div className="space-y-4">
                   <InlineHelp text="Todos os gráficos funcionam 100% offline, são carregados sob demanda e possuem os botões Ver como tabela e Baixar imagem (PNG)." />
 
-                  <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                     <LazyBarChart
                       title="1. Festas por mês (Barras)"
                       subtitle="Exemplo de sazonalidade do Buffet"

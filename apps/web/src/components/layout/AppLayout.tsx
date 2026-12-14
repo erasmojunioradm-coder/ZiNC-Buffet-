@@ -32,14 +32,14 @@ export function AppLayout({ children, hasCompanyConfigured }: AppLayoutProps) {
   }, [navigate]);
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100 flex flex-col">
+    <div className="flex h-screen w-screen flex-col overflow-hidden bg-[#F4F7FA] text-[#0B1E38] dark:bg-slate-950 dark:text-slate-100">
       <TopBar
         onOpenMobileMenu={() => setMobileMenuOpen(true)}
         onOpenSearch={() => setSearchOpen(true)}
         hasCompanyConfigured={hasCompanyConfigured}
       />
 
-      <div className="flex w-full flex-1 min-h-0">
+      <div className="flex min-h-0 w-full flex-1 overflow-hidden">
         <Sidebar
           mobileOpen={mobileMenuOpen}
           onCloseMobile={() => setMobileMenuOpen(false)}
@@ -50,8 +50,8 @@ export function AppLayout({ children, hasCompanyConfigured }: AppLayoutProps) {
           }}
         />
 
-        <main className="w-full min-w-0 flex-1 overflow-x-hidden">
-          <div className="w-full px-5 py-6">{children}</div>
+        <main className="flex min-h-0 min-w-0 flex-1 flex-col gap-3 overflow-hidden p-4">
+          {children}
         </main>
       </div>
 

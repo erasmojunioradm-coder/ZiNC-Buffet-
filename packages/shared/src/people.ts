@@ -147,6 +147,14 @@ export const ATTACHMENT_ENTITY_TYPES = [
   'Contract',
   'Payment',
   'Expense',
+  'FinanceEntry',
+  'FinanceInstallment',
+  'FinanceSettlement',
+  'BankTransfer',
+  'OperationalAsset',
+  'InventorySession',
+  'PurchaseOrder',
+  'EventStockRequisition',
 ] as const;
 export type AttachmentEntityType = (typeof ATTACHMENT_ENTITY_TYPES)[number];
 

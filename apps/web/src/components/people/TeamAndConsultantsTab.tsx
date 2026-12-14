@@ -641,11 +641,11 @@ export function TeamAndConsultantsTab() {
           <button
             type="button"
             onClick={() => openTeamEditor(m, 'dados')}
-            className="text-left font-semibold text-stone-900 hover:text-amber-700 dark:text-stone-100 dark:hover:text-amber-400"
+            className="text-left font-semibold text-[#0B1E38] hover:text-[#0099E5] dark:text-slate-100 dark:hover:text-[#00D2FF]"
           >
             {m.fullName}
           </button>
-          <p className="text-xs text-stone-500 dark:text-stone-400">
+          <p className="text-xs text-[#64748B] dark:text-slate-400">
             {m.phone || m.email || 'Sem contato'}
             {m.user ? ` · Acesso vinculado (${m.user.email})` : ''}
           </p>
@@ -661,8 +661,8 @@ export function TeamAndConsultantsTab() {
         `${m.jobTitle} (${EMPLOYMENT_TYPE_LABELS[m.employmentType] || m.employmentType})`,
       render: (m) => (
         <div className="text-xs">
-          <p className="font-semibold text-stone-800 dark:text-stone-200">{m.jobTitle}</p>
-          <p className="text-stone-500 dark:text-stone-400">
+          <p className="font-semibold text-[#0B1E38] dark:text-slate-200">{m.jobTitle}</p>
+          <p className="text-[#64748B] dark:text-slate-400">
             {EMPLOYMENT_TYPE_LABELS[m.employmentType] || m.employmentType}
           </p>
         </div>
@@ -676,7 +676,7 @@ export function TeamAndConsultantsTab() {
       sortValue: (m) => m.dailyRateCents,
       csvValue: (m) => formatBRL(m.dailyRateCents),
       render: (m) => (
-        <span className="font-semibold tabular-nums text-stone-900 dark:text-stone-100">
+        <span className="font-semibold tabular-nums text-[#0B1E38] dark:text-slate-100">
           {formatBRL(m.dailyRateCents)}
         </span>
       ),
@@ -687,14 +687,14 @@ export function TeamAndConsultantsTab() {
       csvValue: (m) =>
         m.availability.weekdays.map((d) => WEEKDAY_LABELS[d]).join(', '),
       render: (m) => (
-        <div className="text-xs text-stone-600 dark:text-stone-400">
+        <div className="text-xs text-[#64748B] dark:text-slate-400">
           <p>
             {m.availability.weekdays.length === 7
               ? 'Todos os dias'
               : m.availability.weekdays.map((d) => WEEKDAY_LABELS[d]).join(', ') || 'Sob consulta'}
           </p>
           {m.availability.blockedDates.length > 0 && (
-            <p className="text-amber-700 dark:text-amber-400">
+            <p className="text-[#D97706] dark:text-amber-400">
               {m.availability.blockedDates.length} bloqueio(s)
             </p>
           )}
@@ -720,7 +720,7 @@ export function TeamAndConsultantsTab() {
           <button
             type="button"
             onClick={() => openTeamEditor(m, 'anexos')}
-            className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-stone-200 px-2.5 py-1 text-xs font-medium text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:text-stone-200"
+            className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
             title="Documentos"
           >
             <Paperclip className="h-3.5 w-3.5" aria-hidden="true" />
@@ -729,7 +729,7 @@ export function TeamAndConsultantsTab() {
           <button
             type="button"
             onClick={() => openTeamEditor(m, 'dados')}
-            className="min-h-[36px] rounded-lg bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-800 hover:bg-amber-500/25 dark:text-amber-300"
+            className="min-h-[34px] rounded-lg bg-[#0099E5]/12 px-3 py-1 text-xs font-semibold text-[#007AB8] hover:bg-[#0099E5]/20 dark:bg-[#0099E5]/20 dark:text-[#00D2FF]"
           >
             Editar
           </button>
@@ -747,8 +747,8 @@ export function TeamAndConsultantsTab() {
       csvValue: (c) => `${c.consultant.name} — ${c.eventTitle}`,
       render: (c) => (
         <div>
-          <p className="font-semibold text-stone-900 dark:text-stone-100">{c.eventTitle}</p>
-          <p className="text-xs text-stone-500 dark:text-stone-400">
+          <p className="font-semibold text-[#0B1E38] dark:text-slate-100">{c.eventTitle}</p>
+          <p className="text-xs text-[#64748B] dark:text-slate-400">
             Consultor: {c.consultant.name}
             {c.client ? ` · Cliente: ${c.client.fullName}` : ''}
           </p>
@@ -764,7 +764,7 @@ export function TeamAndConsultantsTab() {
           <p className="font-mono">
             {c.proposalCode || '-'} / {c.contractCode || '-'}
           </p>
-          <p className="text-stone-500">
+          <p className="text-[#64748B]">
             {c.eventDate ? formatDateBR(c.eventDate) : 'Data a definir'}
           </p>
         </div>
@@ -789,10 +789,10 @@ export function TeamAndConsultantsTab() {
         `${formatBRL(c.commissionAmountCents)} (${formatCommissionPercent(c.commissionPercentBps)})`,
       render: (c) => (
         <div className="text-right tabular-nums">
-          <p className="font-bold text-stone-900 dark:text-stone-100">
+          <p className="font-bold text-[#0B1E38] dark:text-slate-100">
             {formatBRL(c.commissionAmountCents)}
           </p>
-          <p className="text-xs text-stone-500">
+          <p className="text-xs text-[#64748B]">
             {formatCommissionPercent(c.commissionPercentBps)}
           </p>
         </div>
@@ -819,7 +819,7 @@ export function TeamAndConsultantsTab() {
         <button
           type="button"
           onClick={() => openCommissionModal(c)}
-          className="min-h-[36px] rounded-lg bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-800 hover:bg-amber-500/25 dark:text-amber-300"
+          className="min-h-[34px] rounded-lg bg-[#0099E5]/12 px-3 py-1 text-xs font-semibold text-[#007AB8] hover:bg-[#0099E5]/20 dark:bg-[#0099E5]/20 dark:text-[#00D2FF]"
         >
           Gerenciar
         </button>
@@ -828,7 +828,7 @@ export function TeamAndConsultantsTab() {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <InlineHelp text="Cadastre toda a equipe operacional do ZiNC Buffet (garçons, copeiros, cozinheiros, churrasqueiros, bartenders, recepção, recreação, motoristas e limpeza) e os consultores comerciais com suas comissões. As escalas automáticas por festa entram na Etapa 12." />
 
       <Tabs
@@ -839,8 +839,8 @@ export function TeamAndConsultantsTab() {
             id: 'equipe',
             label: `Equipe e Freelancers (${team.length})`,
             content: (
-              <div className="space-y-6">
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="space-y-4">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                   <StatCard
                     label="Profissionais ativos"
                     value={String(teamStats.total)}
@@ -852,7 +852,7 @@ export function TeamAndConsultantsTab() {
                     value={String(teamStats.freelancers)}
                     helper="Equipe flexível por evento"
                     icon={Users}
-                    tone="amber"
+                    tone="primary"
                   />
                   <StatCard
                     label="Diária / cachê médio"
@@ -869,8 +869,8 @@ export function TeamAndConsultantsTab() {
                   actions={
                     <div className="flex flex-wrap items-center gap-3">
                       <div className="flex items-center gap-2">
-                        <Calendar className="h-4 w-4 text-stone-500" aria-hidden="true" />
-                        <span className="text-xs font-medium text-stone-600 dark:text-stone-400">
+                        <Calendar className="h-4 w-4 text-[#64748B]" aria-hidden="true" />
+                        <span className="text-xs font-medium text-[#64748B] dark:text-slate-400">
                           Disponíveis em:
                         </span>
                         <div className="w-40">
@@ -884,7 +884,7 @@ export function TeamAndConsultantsTab() {
                           <button
                             type="button"
                             onClick={() => setFilterDate('')}
-                            className="text-xs font-semibold text-amber-700 hover:underline dark:text-amber-300"
+                            className="text-xs font-semibold text-[#0099E5] hover:underline dark:text-[#00D2FF]"
                           >
                             Limpar
                           </button>
@@ -895,7 +895,7 @@ export function TeamAndConsultantsTab() {
                         <button
                           type="button"
                           onClick={() => openTeamEditor(null, 'dados')}
-                          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-stone-950 shadow-xs hover:bg-amber-400"
+                          className="inline-flex min-h-[36px] items-center gap-2 rounded-lg bg-[#0099E5] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-[#007AB8]"
                         >
                           <Plus className="h-4 w-4" aria-hidden="true" />
                           <span>Novo profissional</span>
@@ -906,8 +906,8 @@ export function TeamAndConsultantsTab() {
                 >
                   {loading ? (
                     <div className="space-y-3">
-                      <Skeleton className="h-12 w-full rounded-xl" />
-                      <Skeleton className="h-56 w-full rounded-xl" />
+                      <Skeleton className="h-12 w-full rounded-lg" />
+                      <Skeleton className="h-56 w-full rounded-lg" />
                     </div>
                   ) : (
                     <DataTable
@@ -945,8 +945,8 @@ export function TeamAndConsultantsTab() {
             id: 'consultores',
             label: `Consultores e Comissões (${consultants.length})`,
             content: (
-              <div className="space-y-6">
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="space-y-4">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                   <StatCard
                     label="Comissões previstas"
                     value={formatBRL(commissionStats.predicted)}
@@ -959,7 +959,7 @@ export function TeamAndConsultantsTab() {
                     value={formatBRL(commissionStats.closed)}
                     helper="Prontas para acerto financeiro"
                     icon={BadgeCheck}
-                    tone="amber"
+                    tone="primary"
                   />
                   <StatCard
                     label="Comissões pagas"
@@ -978,7 +978,7 @@ export function TeamAndConsultantsTab() {
                       <button
                         type="button"
                         onClick={() => openConsultantModal(null)}
-                        className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-stone-950 hover:bg-amber-400"
+                        className="inline-flex min-h-[36px] items-center gap-2 rounded-lg bg-[#0099E5] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#007AB8]"
                       >
                         <Plus className="h-4 w-4" aria-hidden="true" />
                         <span>Novo consultor</span>
@@ -987,23 +987,23 @@ export function TeamAndConsultantsTab() {
                   }
                 >
                   {consultants.length === 0 ? (
-                    <p className="text-sm text-stone-500 dark:text-stone-400">
+                    <p className="text-sm text-[#64748B] dark:text-slate-400">
                       Nenhum consultor comercial cadastrado ainda.
                     </p>
                   ) : (
-                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
                       {consultants.map((co) => (
                         <div
                           key={co.id}
-                          className="flex flex-col justify-between gap-4 rounded-2xl border border-stone-200 bg-stone-50/50 p-4 dark:border-stone-800 dark:bg-stone-950/60"
+                          className="flex flex-col justify-between gap-3 rounded-[10px] border border-[#E2E8F0] bg-[#F4F7FA]/60 p-4 dark:border-slate-800 dark:bg-slate-950/60"
                         >
                           <div className="space-y-1">
                             <div className="flex items-start justify-between gap-2">
                               <div>
-                                <h4 className="font-bold text-stone-900 dark:text-stone-100">
+                                <h4 className="font-bold text-[#0B1E38] dark:text-slate-100">
                                   {co.name}
                                 </h4>
-                                <p className="text-xs text-stone-500">
+                                <p className="text-xs text-[#64748B]">
                                   Comissão padrão: {formatCommissionPercent(co.commissionPercentBps)}
                                 </p>
                               </div>
@@ -1012,42 +1012,42 @@ export function TeamAndConsultantsTab() {
                                 variant={co.active ? 'success' : 'neutral'}
                               />
                             </div>
-                            <div className="pt-2 grid grid-cols-3 gap-2 text-xs tabular-nums">
+                            <div className="grid grid-cols-3 gap-2 pt-2 text-xs tabular-nums">
                               <div>
-                                <p className="text-stone-500">Prevista</p>
-                                <p className="font-semibold text-amber-700 dark:text-amber-300">
+                                <p className="text-[#64748B]">Prevista</p>
+                                <p className="font-semibold text-[#D97706] dark:text-amber-300">
                                   {formatBRL(co.totalPredictedCents)}
                                 </p>
                               </div>
                               <div>
-                                <p className="text-stone-500">Fechada</p>
-                                <p className="font-semibold text-sky-700 dark:text-sky-300">
+                                <p className="text-[#64748B]">Fechada</p>
+                                <p className="font-semibold text-[#007AB8] dark:text-[#00D2FF]">
                                   {formatBRL(co.totalClosedCents)}
                                 </p>
                               </div>
                               <div>
-                                <p className="text-stone-500">Paga</p>
-                                <p className="font-semibold text-emerald-700 dark:text-emerald-300">
+                                <p className="text-[#64748B]">Paga</p>
+                                <p className="font-semibold text-[#059669] dark:text-emerald-300">
                                   {formatBRL(co.totalPaidCents)}
                                 </p>
                               </div>
                             </div>
                           </div>
 
-                          <div className="flex flex-wrap items-center gap-2 border-t border-stone-200 pt-3 dark:border-stone-800">
+                          <div className="flex flex-wrap items-center gap-2 border-t border-[#E2E8F0] pt-3 dark:border-slate-800">
                             {canManageConsultants && (
                               <>
                                 <button
                                   type="button"
                                   onClick={() => openCommissionModal(null, co.id)}
-                                  className="min-h-[36px] rounded-lg bg-amber-500 px-3 py-1 text-xs font-semibold text-stone-950 hover:bg-amber-400"
+                                  className="min-h-[34px] rounded-lg bg-[#0099E5] px-3 py-1 text-xs font-semibold text-white hover:bg-[#007AB8]"
                                 >
                                   + Lançar comissão
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => openConsultantModal(co)}
-                                  className="min-h-[36px] rounded-lg border border-stone-300 bg-white px-3 py-1 text-xs font-semibold text-stone-700 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200"
+                                  className="min-h-[34px] rounded-lg border border-[#CBD5E1] bg-white px-3 py-1 text-xs font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                                 >
                                   Editar
                                 </button>
@@ -1057,7 +1057,7 @@ export function TeamAndConsultantsTab() {
                               <button
                                 type="button"
                                 onClick={() => handleBatchCloseCommissions(co, 'fechada')}
-                                className="min-h-[36px] rounded-lg border border-sky-300 bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-800 hover:bg-sky-100 dark:border-sky-900 dark:bg-sky-950/40 dark:text-sky-300"
+                                className="min-h-[34px] rounded-lg border border-[#0099E5]/30 bg-[#0099E5]/10 px-3 py-1 text-xs font-semibold text-[#007AB8] hover:bg-[#0099E5]/20 dark:border-[#0099E5]/40 dark:bg-[#0099E5]/15 dark:text-[#00D2FF]"
                               >
                                 Fechar previstas
                               </button>
@@ -1066,7 +1066,7 @@ export function TeamAndConsultantsTab() {
                               <button
                                 type="button"
                                 onClick={() => handleBatchCloseCommissions(co, 'paga')}
-                                className="min-h-[36px] rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300"
+                                className="min-h-[34px] rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300"
                               >
                                 Pagar fechadas
                               </button>
@@ -1087,9 +1087,9 @@ export function TeamAndConsultantsTab() {
                       <button
                         type="button"
                         onClick={() => openCommissionModal(null)}
-                        className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100"
+                        className="inline-flex min-h-[36px] items-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                       >
-                        <Plus className="h-4 w-4 text-amber-600" aria-hidden="true" />
+                        <Plus className="h-4 w-4 text-[#0099E5]" aria-hidden="true" />
                         <span>Lançar comissão</span>
                       </button>
                     )
@@ -1126,18 +1126,18 @@ export function TeamAndConsultantsTab() {
       {/* Modal Equipe / Freelancer */}
       {teamEditorOpen && (
         <div
-          className="fixed inset-0 z-40 flex items-center justify-center bg-stone-950/65 p-3 sm:p-6 backdrop-blur-xs"
+          className="fixed inset-0 z-40 flex items-center justify-center bg-[#0B1E38]/65 p-4 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-label={selectedMember ? selectedMember.fullName : 'Novo profissional'}
         >
-          <div className="flex max-h-[94vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-2xl dark:border-stone-800 dark:bg-stone-900">
-            <div className="flex items-center justify-between border-b border-stone-200 px-6 py-4 dark:border-stone-800">
+          <div className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-[12px] border border-[#E2E8F0] bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] px-5 py-3.5 dark:border-slate-800">
               <div>
-                <h3 className="text-lg font-bold text-stone-900 dark:text-stone-50">
+                <h3 className="text-base font-bold text-[#0B1E38] dark:text-slate-50">
                   {selectedMember ? selectedMember.fullName : 'Novo Profissional / Freelancer'}
                 </h3>
-                <p className="text-xs text-stone-500 dark:text-stone-400">
+                <p className="text-xs text-[#64748B] dark:text-slate-400">
                   Integrado à tabela de funcionários — o vínculo a login é opcional e nunca cria acesso automaticamente.
                 </p>
               </div>
@@ -1146,7 +1146,7 @@ export function TeamAndConsultantsTab() {
                   <button
                     type="button"
                     onClick={() => setDeleteMemberTarget(selectedMember)}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"
+                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"
                   >
                     <Trash2 className="h-4 w-4" aria-hidden="true" />
                     <span>Inativar</span>
@@ -1156,14 +1156,14 @@ export function TeamAndConsultantsTab() {
                   type="button"
                   onClick={() => setTeamEditorOpen(false)}
                   aria-label="Fechar"
-                  className="rounded-lg p-2 text-stone-400 hover:bg-stone-100 hover:text-stone-700 dark:hover:bg-stone-800"
+                  className="rounded-lg p-1.5 text-slate-400 hover:bg-[#F1F5F9] hover:text-[#0B1E38] dark:hover:bg-slate-800"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-6">
+            <div className="flex-1 overflow-y-auto p-5">
               <Tabs
                 activeId={memberModalTab}
                 onChange={setMemberModalTab}
@@ -1172,8 +1172,8 @@ export function TeamAndConsultantsTab() {
                     id: 'dados',
                     label: 'Dados, Cachê e Disponibilidade',
                     content: (
-                      <form onSubmit={handleSaveTeamMember} className="space-y-5">
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                      <form onSubmit={handleSaveTeamMember} className="space-y-4">
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                           <FormField label="Nome completo *" htmlFor="tm-name">
                             <input
                               id="tm-name"
@@ -1181,7 +1181,7 @@ export function TeamAndConsultantsTab() {
                               type="text"
                               value={tmName}
                               onChange={(e) => setTmName(e.target.value)}
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             />
                           </FormField>
 
@@ -1194,7 +1194,7 @@ export function TeamAndConsultantsTab() {
                                 setTmRole(next);
                                 setTmJobTitle(STAFF_ROLE_LABELS[next]);
                               }}
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             >
                               {STAFF_ROLES.map((r) => (
                                 <option key={r} value={r}>
@@ -1209,7 +1209,7 @@ export function TeamAndConsultantsTab() {
                               id="tm-emp"
                               value={tmEmployment}
                               onChange={(e) => setTmEmployment(e.target.value as EmploymentType)}
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             >
                               {EMPLOYMENT_TYPES.map((t) => (
                                 <option key={t} value={t}>
@@ -1233,7 +1233,7 @@ export function TeamAndConsultantsTab() {
                               type="text"
                               value={tmCpf}
                               onChange={(e) => setTmCpf(e.target.value)}
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 font-mono text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 font-mono text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             />
                           </FormField>
 
@@ -1243,7 +1243,7 @@ export function TeamAndConsultantsTab() {
                               type="text"
                               value={tmPhone}
                               onChange={(e) => setTmPhone(e.target.value)}
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             />
                           </FormField>
 
@@ -1253,7 +1253,7 @@ export function TeamAndConsultantsTab() {
                               type="email"
                               value={tmEmail}
                               onChange={(e) => setTmEmail(e.target.value)}
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             />
                           </FormField>
 
@@ -1263,7 +1263,7 @@ export function TeamAndConsultantsTab() {
                               type="text"
                               value={tmPixKey}
                               onChange={(e) => setTmPixKey(e.target.value)}
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             />
                           </FormField>
 
@@ -1274,14 +1274,14 @@ export function TeamAndConsultantsTab() {
                               value={tmJobTitle}
                               onChange={(e) => setTmJobTitle(e.target.value)}
                               placeholder={STAFF_ROLE_LABELS[tmRole]}
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             />
                           </FormField>
                         </div>
 
                         {/* Disponibilidade por dia da semana e datas */}
-                        <div className="space-y-3 rounded-2xl border border-stone-200 p-4 dark:border-stone-800">
-                          <h4 className="text-sm font-bold text-stone-900 dark:text-stone-100">
+                        <div className="space-y-3 rounded-[10px] border border-[#E2E8F0] p-3.5 dark:border-slate-800">
+                          <h4 className="text-sm font-bold text-[#0B1E38] dark:text-slate-100">
                             Disponibilidade semanal e datas específicas
                           </h4>
                           <div className="flex flex-wrap gap-2">
@@ -1292,10 +1292,10 @@ export function TeamAndConsultantsTab() {
                                   key={label}
                                   type="button"
                                   onClick={() => toggleWeekday(idx)}
-                                  className={`min-h-[40px] rounded-xl border px-3.5 text-xs font-semibold ${
+                                  className={`min-h-[36px] rounded-lg border px-3.5 text-xs font-semibold transition-colors ${
                                     activeDay
-                                      ? 'border-amber-500 bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200'
-                                      : 'border-stone-300 bg-white text-stone-600 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-400'
+                                      ? 'border-[#0099E5] bg-[#0099E5]/10 text-[#007AB8] dark:bg-[#0099E5]/20 dark:text-[#00D2FF]'
+                                      : 'border-[#CBD5E1] bg-white text-[#64748B] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-400'
                                   }`}
                                 >
                                   {label}
@@ -1314,7 +1314,7 @@ export function TeamAndConsultantsTab() {
                                 value={tmBlockedDatesText}
                                 onChange={(e) => setTmBlockedDatesText(e.target.value)}
                                 placeholder="2026-12-24, 2026-12-31"
-                                className="min-h-[42px] w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                                className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                               />
                             </FormField>
                             <FormField
@@ -1327,24 +1327,24 @@ export function TeamAndConsultantsTab() {
                                 value={tmAvailableDatesText}
                                 onChange={(e) => setTmAvailableDatesText(e.target.value)}
                                 placeholder="2026-12-20"
-                                className="min-h-[42px] w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                                className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                               />
                             </FormField>
                           </div>
                         </div>
 
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                           <FormField
                             label="Vínculo opcional a usuário de login"
                             htmlFor="tm-userid"
                           >
                             <div className="flex items-center gap-2">
-                              <UserCheck className="h-4 w-4 text-stone-400 shrink-0" />
+                              <UserCheck className="h-4 w-4 shrink-0 text-slate-400" />
                               <select
                                 id="tm-userid"
                                 value={tmUserId}
                                 onChange={(e) => setTmUserId(e.target.value)}
-                                className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                                className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                               >
                                 <option value="">Sem conta de login vinculada</option>
                                 {userOptions
@@ -1365,7 +1365,7 @@ export function TeamAndConsultantsTab() {
                               id="tm-active"
                               value={tmActive ? 'true' : 'false'}
                               onChange={(e) => setTmActive(e.target.value === 'true')}
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             >
                               <option value="true">Ativo</option>
                               <option value="false">Inativo</option>
@@ -1382,7 +1382,7 @@ export function TeamAndConsultantsTab() {
                               value={tmDocumentsNotes}
                               onChange={(e) => setTmDocumentsNotes(e.target.value)}
                               placeholder="Ex.: CNH B válida até 2028; certificado manipulação de alimentos"
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             />
                           </FormField>
 
@@ -1393,17 +1393,17 @@ export function TeamAndConsultantsTab() {
                               value={tmNotes}
                               onChange={(e) => setTmNotes(e.target.value)}
                               placeholder="Tamanho do uniforme, preferências..."
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             />
                           </FormField>
                         </div>
 
                         {(selectedMember ? canEditTeam : canCreateTeam) && (
-                          <div className="flex justify-end border-t border-stone-200 pt-4 dark:border-stone-800">
+                          <div className="flex justify-end border-t border-[#E2E8F0] pt-4 dark:border-slate-800">
                             <button
                               type="submit"
                               disabled={savingMember}
-                              className="min-h-[44px] rounded-xl bg-amber-500 px-6 py-2.5 text-sm font-semibold text-stone-950 hover:bg-amber-400 disabled:opacity-60"
+                              className="min-h-[38px] rounded-lg bg-[#0099E5] px-5 py-1.5 text-sm font-semibold text-white hover:bg-[#007AB8] disabled:opacity-60"
                             >
                               {savingMember
                                 ? 'Salvando...'
@@ -1445,20 +1445,20 @@ export function TeamAndConsultantsTab() {
       {/* Modal Consultor Comercial */}
       {consultantModalOpen && (
         <div
-          className="fixed inset-0 z-40 flex items-center justify-center bg-stone-950/65 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-40 flex items-center justify-center bg-[#0B1E38]/65 p-4 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-label="Consultor Comercial"
         >
-          <div className="w-full max-w-xl rounded-2xl border border-stone-200 bg-white p-6 shadow-2xl dark:border-stone-800 dark:bg-stone-900">
-            <div className="flex items-center justify-between border-b border-stone-200 pb-3 dark:border-stone-800">
-              <h3 className="text-base font-bold text-stone-900 dark:text-stone-50">
+          <div className="w-full max-w-xl rounded-[12px] border border-[#E2E8F0] bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3 dark:border-slate-800">
+              <h3 className="text-base font-bold text-[#0B1E38] dark:text-slate-50">
                 {editingConsultant ? 'Editar Consultor Comercial' : 'Novo Consultor Comercial'}
               </h3>
               <button
                 type="button"
                 onClick={() => setConsultantModalOpen(false)}
-                className="rounded-lg p-1.5 text-stone-400 hover:bg-stone-100"
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-[#F1F5F9] dark:hover:bg-slate-800"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -1472,7 +1472,7 @@ export function TeamAndConsultantsTab() {
                     type="text"
                     value={coName}
                     onChange={(e) => setCoName(e.target.value)}
-                    className="min-h-[42px] w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                    className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                   />
                 </FormField>
                 <FormField label="Comissão padrão (%)" htmlFor="co-pct">
@@ -1483,7 +1483,7 @@ export function TeamAndConsultantsTab() {
                     value={coPercentStr}
                     onChange={(e) => setCoPercentStr(e.target.value)}
                     placeholder="3,50"
-                    className="min-h-[42px] w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm tabular-nums dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                    className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm tabular-nums text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                   />
                 </FormField>
                 <FormField label="CPF" htmlFor="co-cpf">
@@ -1492,7 +1492,7 @@ export function TeamAndConsultantsTab() {
                     type="text"
                     value={coCpf}
                     onChange={(e) => setCoCpf(e.target.value)}
-                    className="min-h-[42px] w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 font-mono text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                    className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 font-mono text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                   />
                 </FormField>
                 <FormField label="Telefone / WhatsApp" htmlFor="co-phone">
@@ -1501,7 +1501,7 @@ export function TeamAndConsultantsTab() {
                     type="text"
                     value={coPhone}
                     onChange={(e) => setCoPhone(e.target.value)}
-                    className="min-h-[42px] w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                    className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                   />
                 </FormField>
                 <FormField label="E-mail" htmlFor="co-email">
@@ -1510,7 +1510,7 @@ export function TeamAndConsultantsTab() {
                     type="email"
                     value={coEmail}
                     onChange={(e) => setCoEmail(e.target.value)}
-                    className="min-h-[42px] w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                    className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                   />
                 </FormField>
                 <FormField label="Usuário vinculado (opcional)" htmlFor="co-user">
@@ -1518,7 +1518,7 @@ export function TeamAndConsultantsTab() {
                     id="co-user"
                     value={coUserId}
                     onChange={(e) => setCoUserId(e.target.value)}
-                    className="min-h-[42px] w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                    className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                   >
                     <option value="">Sem vínculo</option>
                     {userOptions.map((u) => (
@@ -1535,21 +1535,21 @@ export function TeamAndConsultantsTab() {
                   type="text"
                   value={coNotes}
                   onChange={(e) => setCoNotes(e.target.value)}
-                  className="min-h-[42px] w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                  className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                 />
               </FormField>
               <div className="flex justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setConsultantModalOpen(false)}
-                  className="min-h-[42px] rounded-xl border border-stone-300 px-4 py-2 text-sm font-semibold text-stone-700 dark:border-stone-700 dark:text-stone-200"
+                  className="min-h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-4 py-1.5 text-sm font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={savingConsultant}
-                  className="min-h-[42px] rounded-xl bg-amber-500 px-5 py-2 text-sm font-semibold text-stone-950 hover:bg-amber-400"
+                  className="min-h-[38px] rounded-lg bg-[#0099E5] px-5 py-1.5 text-sm font-semibold text-white hover:bg-[#007AB8] disabled:opacity-60"
                 >
                   {savingConsultant ? 'Salvando...' : 'Salvar consultor'}
                 </button>
@@ -1562,20 +1562,20 @@ export function TeamAndConsultantsTab() {
       {/* Modal Comissão */}
       {commissionModalOpen && (
         <div
-          className="fixed inset-0 z-40 flex items-center justify-center bg-stone-950/65 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-40 flex items-center justify-center bg-[#0B1E38]/65 p-4 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-label="Lançamento de Comissão"
         >
-          <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-stone-200 bg-white p-6 shadow-2xl dark:border-stone-800 dark:bg-stone-900">
-            <div className="flex items-center justify-between border-b border-stone-200 pb-3 dark:border-stone-800">
-              <h3 className="text-base font-bold text-stone-900 dark:text-stone-50">
+          <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-[12px] border border-[#E2E8F0] bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3 dark:border-slate-800">
+              <h3 className="text-base font-bold text-[#0B1E38] dark:text-slate-50">
                 {editingCommission ? 'Gerenciar Comissão' : 'Lançar Comissão de Proposta / Contrato'}
               </h3>
               <button
                 type="button"
                 onClick={() => setCommissionModalOpen(false)}
-                className="rounded-lg p-1.5 text-stone-400 hover:bg-stone-100"
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-[#F1F5F9] dark:hover:bg-slate-800"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -1588,7 +1588,7 @@ export function TeamAndConsultantsTab() {
                     required
                     value={cmConsultantId}
                     onChange={(e) => setCmConsultantId(e.target.value)}
-                    className="min-h-[42px] w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                    className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                   >
                     {consultants.map((co) => (
                       <option key={co.id} value={co.id}>
@@ -1603,7 +1603,7 @@ export function TeamAndConsultantsTab() {
                     id="cm-client"
                     value={cmClientId}
                     onChange={(e) => setCmClientId(e.target.value)}
-                    className="min-h-[42px] w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                    className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                   >
                     <option value="">Sem vínculo direto</option>
                     {clientOptions.map((cl) => (
@@ -1622,7 +1622,7 @@ export function TeamAndConsultantsTab() {
                     value={cmEventTitle}
                     onChange={(e) => setCmEventTitle(e.target.value)}
                     placeholder="Ex.: Casamento Júlia e Rafael"
-                    className="min-h-[42px] w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                    className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                   />
                 </FormField>
 
@@ -1637,7 +1637,7 @@ export function TeamAndConsultantsTab() {
                     value={cmProposalCode}
                     onChange={(e) => setCmProposalCode(e.target.value)}
                     placeholder="PROP-0001"
-                    className="min-h-[42px] w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                    className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                   />
                 </FormField>
 
@@ -1648,7 +1648,7 @@ export function TeamAndConsultantsTab() {
                     value={cmContractCode}
                     onChange={(e) => setCmContractCode(e.target.value)}
                     placeholder="CONT-0001"
-                    className="min-h-[42px] w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                    className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                   />
                 </FormField>
 
@@ -1666,7 +1666,7 @@ export function TeamAndConsultantsTab() {
                     type="text"
                     value={cmPercentStr}
                     onChange={(e) => setCmPercentStr(e.target.value)}
-                    className="min-h-[42px] w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm tabular-nums dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                    className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm tabular-nums text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                   />
                 </FormField>
 
@@ -1675,7 +1675,7 @@ export function TeamAndConsultantsTab() {
                     id="cm-status"
                     value={cmStatus}
                     onChange={(e) => setCmStatus(e.target.value as CommissionStatus)}
-                    className="min-h-[42px] w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                    className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                   >
                     {COMMISSION_STATUSES.map((s) => (
                       <option key={s} value={s}>
@@ -1691,14 +1691,14 @@ export function TeamAndConsultantsTab() {
                     type="text"
                     value={cmPaymentMethod}
                     onChange={(e) => setCmPaymentMethod(e.target.value)}
-                    className="min-h-[42px] w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                    className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                   />
                 </FormField>
               </div>
 
-              <div className="rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-sm dark:border-amber-900 dark:bg-amber-950/30">
+              <div className="rounded-[10px] border border-[#0099E5]/25 bg-[#0099E5]/6 px-4 py-3 text-sm dark:border-slate-800 dark:bg-slate-950/60">
                 Valor calculado da comissão:{' '}
-                <strong className="tabular-nums text-amber-900 dark:text-amber-200">
+                <strong className="tabular-nums text-[#007AB8] dark:text-[#00D2FF]">
                   {formatBRL(previewCommissionCents)}
                 </strong>
               </div>
@@ -1709,13 +1709,13 @@ export function TeamAndConsultantsTab() {
                   type="text"
                   value={cmNotes}
                   onChange={(e) => setCmNotes(e.target.value)}
-                  className="min-h-[42px] w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                  className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                 />
               </FormField>
 
               {editingCommission && (
-                <div className="border-t border-stone-200 pt-4 dark:border-stone-800">
-                  <p className="mb-2 text-xs font-bold uppercase tracking-wide text-stone-500">
+                <div className="border-t border-[#E2E8F0] pt-4 dark:border-slate-800">
+                  <p className="mb-2 text-xs font-bold uppercase tracking-wide text-[#64748B]">
                     Comprovante de pagamento da comissão
                   </p>
                   <AttachmentManager
@@ -1731,14 +1731,14 @@ export function TeamAndConsultantsTab() {
                 <button
                   type="button"
                   onClick={() => setCommissionModalOpen(false)}
-                  className="min-h-[42px] rounded-xl border border-stone-300 px-4 py-2 text-sm font-semibold text-stone-700 dark:border-stone-700 dark:text-stone-200"
+                  className="min-h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-4 py-1.5 text-sm font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={savingCommission}
-                  className="min-h-[42px] rounded-xl bg-amber-500 px-5 py-2 text-sm font-semibold text-stone-950 hover:bg-amber-400"
+                  className="min-h-[38px] rounded-lg bg-[#0099E5] px-5 py-1.5 text-sm font-semibold text-white hover:bg-[#007AB8] disabled:opacity-60"
                 >
                   {savingCommission ? 'Salvando...' : 'Salvar comissão'}
                 </button>

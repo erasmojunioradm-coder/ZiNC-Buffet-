@@ -33,28 +33,28 @@ export function ChartFrame({
   };
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs dark:border-stone-800 dark:bg-stone-900">
-      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+    <div className="rounded-[12px] border border-[#E2E8F0] bg-white p-4 shadow-[0_1px_3px_rgba(11,30,56,0.04)] dark:border-slate-800 dark:bg-slate-900">
+      <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h3 className="text-base font-semibold text-stone-900 dark:text-stone-100">{title}</h3>
+          <h3 className="text-sm font-bold text-[#0B1E38] dark:text-slate-100">{title}</h3>
           {subtitle && (
-            <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">{subtitle}</p>
+            <p className="mt-0.5 text-xs text-[#64748B] dark:text-slate-400">{subtitle}</p>
           )}
         </div>
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={() => setViewMode((prev) => (prev === 'chart' ? 'table' : 'chart'))}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-200 dark:hover:bg-stone-800 whitespace-nowrap"
+            className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:bg-slate-800 whitespace-nowrap"
           >
             {viewMode === 'chart' ? (
               <>
-                <Table2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <Table2 className="h-3.5 w-3.5 text-[#0099E5]" aria-hidden="true" />
                 <span>Ver como tabela</span>
               </>
             ) : (
               <>
-                <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
+                <BarChart3 className="h-3.5 w-3.5 text-[#0099E5]" aria-hidden="true" />
                 <span>Ver como gráfico</span>
               </>
             )}
@@ -64,9 +64,9 @@ export function ChartFrame({
             <button
               type="button"
               onClick={handleDownloadPng}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-200 dark:hover:bg-stone-800 whitespace-nowrap"
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:bg-slate-800 whitespace-nowrap"
             >
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              <Download className="h-3.5 w-3.5 text-[#0099E5]" aria-hidden="true" />
               <span>Baixar imagem</span>
             </button>
           )}
@@ -76,30 +76,30 @@ export function ChartFrame({
       {viewMode === 'chart' ? (
         <div ref={containerRef}>{children}</div>
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-stone-200 dark:border-stone-800">
+        <div className="overflow-x-auto rounded-lg border border-[#E2E8F0] dark:border-slate-800">
           <table className="w-full border-collapse text-left text-xs">
-            <thead className="border-b border-stone-200 bg-stone-50 font-semibold text-stone-700 dark:border-stone-800 dark:bg-stone-950 dark:text-stone-300">
+            <thead className="border-b border-[#E2E8F0] bg-[#F4F7FA] font-semibold text-[#0B1E38] dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
               <tr>
                 {tableHeaders.map((header, idx) => (
                   <th
                     key={header}
-                    className={`px-3 py-2.5 ${idx === 0 ? 'text-left' : 'text-right'}`}
+                    className={`px-3 py-2 ${idx === 0 ? 'text-left' : 'text-right'}`}
                   >
                     {header}
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-200 dark:divide-stone-800">
+            <tbody className="divide-y divide-[#E2E8F0] dark:divide-slate-800">
               {tableRows.map((row) => (
                 <tr key={row.label}>
-                  <td className="px-3 py-2 font-medium text-stone-900 dark:text-stone-100">
+                  <td className="px-3 py-2 font-medium text-[#0B1E38] dark:text-slate-100">
                     {row.label}
                   </td>
                   {row.values.map((val, vIdx) => (
                     <td
                       key={`${row.label}-${vIdx}`}
-                      className="px-3 py-2 text-right tabular-nums text-stone-700 dark:text-stone-300"
+                      className="px-3 py-2 text-right tabular-nums text-[#64748B] dark:text-slate-300"
                     >
                       {val}
                     </td>

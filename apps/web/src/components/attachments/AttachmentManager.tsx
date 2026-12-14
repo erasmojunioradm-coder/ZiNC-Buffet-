@@ -293,16 +293,16 @@ export function AttachmentManager({
   return (
     <div className="space-y-4">
       {canCreate && (
-        <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4 dark:border-stone-800 dark:bg-stone-900/50">
+        <div className="rounded-[12px] border border-[#E2E8F0] bg-[#F4F7FA] p-4 dark:border-slate-800 dark:bg-slate-900/50">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-12 sm:items-end">
             <div className="sm:col-span-3">
-              <label className="mb-1 block text-xs font-semibold text-stone-700 dark:text-stone-300">
+              <label className="mb-1 block text-xs font-semibold text-[#0B1E38] dark:text-slate-300">
                 Tipo do anexo
               </label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as AttachmentCategory)}
-                className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 focus:border-amber-500 focus:outline-2 focus:outline-amber-500/30 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               >
                 {ATTACHMENT_CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -313,7 +313,7 @@ export function AttachmentManager({
             </div>
 
             <div className="sm:col-span-5">
-              <label className="mb-1 block text-xs font-semibold text-stone-700 dark:text-stone-300">
+              <label className="mb-1 block text-xs font-semibold text-[#0B1E38] dark:text-slate-300">
                 Descrição rápida (opcional)
               </label>
               <input
@@ -321,12 +321,12 @@ export function AttachmentManager({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Ex.: RG frente e verso, comprovante de sinal, layout..."
-                className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm text-stone-900 focus:border-amber-500 focus:outline-2 focus:outline-amber-500/30 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               />
             </div>
 
             <div className="sm:col-span-4">
-              <label className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-stone-950 shadow-xs transition-colors hover:bg-amber-400">
+              <label className="inline-flex min-h-[38px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#0099E5] px-4 py-1.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#007AB8]">
                 <Upload className="h-4 w-4" aria-hidden="true" />
                 <span>{uploading ? 'Enviando...' : 'Anexar foto ou PDF'}</span>
                 <input
@@ -339,7 +339,7 @@ export function AttachmentManager({
               </label>
             </div>
           </div>
-          <p className="mt-2 text-xs text-stone-500 dark:text-stone-400">
+          <p className="mt-2 text-xs text-[#64748B] dark:text-slate-400">
             Formatos aceitos: JPG, PNG, WebP (com compressão automática) e PDF até 5 MB.
           </p>
         </div>
@@ -347,8 +347,8 @@ export function AttachmentManager({
 
       {loading ? (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <Skeleton className="h-28 w-full rounded-2xl" />
-          <Skeleton className="h-28 w-full rounded-2xl" />
+          <Skeleton className="h-28 w-full rounded-[12px]" />
+          <Skeleton className="h-28 w-full rounded-[12px]" />
         </div>
       ) : items.length === 0 ? (
         <EmptyState
@@ -363,14 +363,14 @@ export function AttachmentManager({
             return (
               <div
                 key={item.id}
-                className="flex flex-col justify-between gap-3 rounded-2xl border border-stone-200 bg-white p-3.5 shadow-xs dark:border-stone-800 dark:bg-stone-950"
+                className="flex flex-col justify-between gap-3 rounded-[12px] border border-[#E2E8F0] bg-white p-3.5 shadow-[0_1px_3px_rgba(11,30,56,0.04)] dark:border-slate-800 dark:bg-slate-950"
               >
                 <div className="flex items-start gap-3">
                   {item.isImage ? (
                     <button
                       type="button"
                       onClick={() => setPreviewItem(item)}
-                      className="h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-stone-200 bg-stone-100 dark:border-stone-800 dark:bg-stone-900"
+                      className="h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#F4F7FA] dark:border-slate-800 dark:bg-slate-900"
                       title="Ampliar imagem"
                     >
                       <img
@@ -383,7 +383,7 @@ export function AttachmentManager({
                     <button
                       type="button"
                       onClick={() => setPreviewItem(item)}
-                      className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-stone-200 bg-amber-50 text-amber-700 dark:border-stone-800 dark:bg-amber-950/50 dark:text-amber-300"
+                      className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#0099E5]/10 text-[#0099E5] dark:border-slate-800 dark:bg-[#0099E5]/20 dark:text-[#00D2FF]"
                       title="Visualizar PDF"
                     >
                       <FileText className="h-7 w-7" aria-hidden="true" />
@@ -398,19 +398,19 @@ export function AttachmentManager({
                       />
                     </div>
                     <p
-                      className="truncate text-sm font-semibold text-stone-900 dark:text-stone-100"
+                      className="truncate text-sm font-semibold text-[#0B1E38] dark:text-slate-100"
                       title={item.title || item.fileName}
                     >
                       {item.title || item.fileName}
                     </p>
-                    <p className="text-xs text-stone-500 tabular-nums dark:text-stone-400">
+                    <p className="text-xs text-[#64748B] tabular-nums dark:text-slate-400">
                       {formatBytes(item.sizeBytes)} · {formatDateTimeBR(item.createdAt)}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between border-t border-stone-100 pt-2.5 dark:border-stone-800">
-                  <span className="inline-flex items-center gap-1 text-xs text-stone-500 dark:text-stone-400">
+                <div className="flex items-center justify-between border-t border-[#E2E8F0] pt-2.5 dark:border-slate-800">
+                  <span className="inline-flex items-center gap-1 text-xs text-[#64748B] dark:text-slate-400">
                     {item.isImage ? (
                       <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
                     ) : (
@@ -423,7 +423,7 @@ export function AttachmentManager({
                     <button
                       type="button"
                       onClick={() => setPreviewItem(item)}
-                      className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-stone-200 px-2.5 py-1 text-xs font-medium text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:text-stone-200 dark:hover:bg-stone-800"
+                      className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
                     >
                       <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Ver</span>
@@ -431,7 +431,7 @@ export function AttachmentManager({
                     <a
                       href={`${fullUrl}?download=1`}
                       download={item.fileName}
-                      className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-stone-200 px-2.5 py-1 text-xs font-medium text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:text-stone-200 dark:hover:bg-stone-800"
+                      className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
                       title="Baixar arquivo"
                     >
                       <Download className="h-3.5 w-3.5" aria-hidden="true" />
@@ -440,7 +440,7 @@ export function AttachmentManager({
                       <button
                         type="button"
                         onClick={() => setDeleteTarget(item)}
-                        className="inline-flex min-h-[36px] items-center rounded-lg border border-red-200 px-2 py-1 text-xs font-medium text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-300 dark:hover:bg-red-950/60"
+                        className="inline-flex min-h-[34px] items-center rounded-lg border border-red-200 px-2 py-1 text-xs font-medium text-[#EF4444] hover:bg-red-50 dark:border-red-900 dark:text-red-300 dark:hover:bg-red-950/60"
                         title="Excluir anexo"
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -456,18 +456,18 @@ export function AttachmentManager({
 
       {previewItem && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/75 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1E38]/70 p-4 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-label="Visualização do anexo"
         >
-          <div className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-2xl dark:border-stone-800 dark:bg-stone-900">
-            <div className="flex items-center justify-between border-b border-stone-200 px-5 py-3.5 dark:border-stone-800">
+          <div className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-[12px] border border-[#E2E8F0] bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] px-5 py-3.5 dark:border-slate-800">
               <div className="min-w-0">
-                <h4 className="truncate text-sm font-bold text-stone-900 dark:text-stone-50">
+                <h4 className="truncate text-sm font-bold text-[#0B1E38] dark:text-slate-50">
                   {previewItem.title || previewItem.fileName}
                 </h4>
-                <p className="text-xs text-stone-500 dark:text-stone-400">
+                <p className="text-xs text-[#64748B] dark:text-slate-400">
                   {ATTACHMENT_CATEGORY_LABELS[previewItem.category]} ·{' '}
                   {formatBytes(previewItem.sizeBytes)}
                 </p>
@@ -476,7 +476,7 @@ export function AttachmentManager({
                 <a
                   href={`${apiBase}${previewItem.fileUrl}?download=1`}
                   download={previewItem.fileName}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1 text-xs font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
                   <span>Baixar</span>
@@ -484,7 +484,7 @@ export function AttachmentManager({
                 <button
                   type="button"
                   onClick={() => setPreviewItem(null)}
-                  className="rounded-lg p-2 text-stone-500 hover:bg-stone-100 hover:text-stone-800 dark:hover:bg-stone-800"
+                  className="rounded-lg p-2 text-[#64748B] hover:bg-[#F4F7FA] hover:text-[#0B1E38] dark:hover:bg-slate-800"
                   aria-label="Fechar visualização"
                 >
                   <X className="h-5 w-5" />
@@ -492,20 +492,20 @@ export function AttachmentManager({
               </div>
             </div>
 
-            <div className="flex-1 overflow-auto bg-stone-100 p-4 dark:bg-stone-950">
+            <div className="flex-1 overflow-auto bg-[#F4F7FA] p-4 dark:bg-slate-950">
               {previewItem.isImage ? (
                 <div className="flex min-h-[320px] items-center justify-center">
                   <img
                     src={`${apiBase}${previewItem.fileUrl}`}
                     alt={previewItem.title || previewItem.fileName}
-                    className="max-h-[72vh] rounded-xl object-contain shadow-md"
+                    className="max-h-[72vh] rounded-lg object-contain shadow-md"
                   />
                 </div>
               ) : (
                 <iframe
                   src={`${apiBase}${previewItem.fileUrl}`}
                   title={previewItem.fileName}
-                  className="h-[72vh] w-full rounded-xl border border-stone-200 bg-white dark:border-stone-800"
+                  className="h-[72vh] w-full rounded-lg border border-[#E2E8F0] bg-white dark:border-slate-800"
                 />
               )}
             </div>

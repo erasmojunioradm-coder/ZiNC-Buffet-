@@ -20,27 +20,27 @@ const VARIANT_STYLES: Record<
   { text: string; icon: LucideIcon }
 > = {
   neutral: {
-    text: 'text-stone-700 dark:text-stone-300',
+    text: 'text-[#64748B] dark:text-slate-300',
     icon: Clock,
   },
   amber: {
-    text: 'text-amber-700 dark:text-amber-400',
+    text: 'text-[#B45309] dark:text-[#FBBF24]',
     icon: Clock,
   },
   success: {
-    text: 'text-emerald-700 dark:text-emerald-400',
+    text: 'text-[#059669] dark:text-[#34D399]',
     icon: CheckCircle2,
   },
   warning: {
-    text: 'text-orange-700 dark:text-orange-400',
+    text: 'text-[#D97706] dark:text-[#FBBF24]',
     icon: AlertCircle,
   },
   danger: {
-    text: 'text-red-700 dark:text-red-400',
+    text: 'text-[#DC2626] dark:text-[#F87171]',
     icon: XCircle,
   },
   info: {
-    text: 'text-sky-700 dark:text-sky-400',
+    text: 'text-[#007AB8] dark:text-[#00D2FF]',
     icon: Info,
   },
 };

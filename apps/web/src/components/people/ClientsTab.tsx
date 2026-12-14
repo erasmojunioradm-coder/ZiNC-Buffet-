@@ -684,11 +684,11 @@ export function ClientsTab() {
           <button
             type="button"
             onClick={() => openClientEditor(c, 'dados')}
-            className="text-left font-semibold text-stone-900 hover:text-amber-700 dark:text-stone-100 dark:hover:text-amber-400"
+            className="text-left font-semibold text-[#0B1E38] hover:text-[#0099E5] dark:text-slate-100 dark:hover:text-[#00D2FF]"
           >
             {c.fullName}
           </button>
-          <p className="text-xs text-stone-500 dark:text-stone-400">
+          <p className="text-xs text-[#64748B] dark:text-slate-400">
             {c.personType === 'PJ' ? 'Pessoa Jurídica' : 'Pessoa Física'}
             {c.tradeName ? ` · ${c.tradeName}` : ''}
             {c.origin ? ` · ${c.origin}` : ''}
@@ -703,7 +703,7 @@ export function ClientsTab() {
       sortValue: (c) => c.document,
       csvValue: (c) => (c.document ? formatCpfOrCnpj(c.document) : ''),
       render: (c) => (
-        <span className="font-mono text-xs text-stone-700 dark:text-stone-300">
+        <span className="font-mono text-xs text-slate-700 dark:text-slate-300">
           {c.document ? formatCpfOrCnpj(c.document) : 'Não informado'}
         </span>
       ),
@@ -718,16 +718,16 @@ export function ClientsTab() {
         return (
           <div className="text-xs">
             {primaryPhone ? (
-              <p className="font-medium text-stone-800 dark:text-stone-200">
+              <p className="font-medium text-[#0B1E38] dark:text-slate-200">
                 {primaryPhone.number}
                 {primaryPhone.isWhatsapp ? ' (WhatsApp)' : ''}
                 {c.phones.length > 1 ? ` +${c.phones.length - 1}` : ''}
               </p>
             ) : (
-              <p className="text-stone-400">Sem telefone</p>
+              <p className="text-slate-400">Sem telefone</p>
             )}
             {c.email && (
-              <p className="text-stone-500 dark:text-stone-400">{c.email}</p>
+              <p className="text-[#64748B] dark:text-slate-400">{c.email}</p>
             )}
           </div>
         );
@@ -747,10 +747,10 @@ export function ClientsTab() {
           onClick={() => openClientEditor(c, 'eventos')}
           className="text-right hover:underline"
         >
-          <p className="font-semibold tabular-nums text-stone-900 dark:text-stone-100">
+          <p className="font-semibold tabular-nums text-[#0B1E38] dark:text-slate-100">
             {formatBRL(c.eventStats.totalContractedCents)}
           </p>
-          <p className="text-xs text-stone-500 dark:text-stone-400">
+          <p className="text-xs text-[#64748B] dark:text-slate-400">
             {c.eventStats.totalEventsCount} festa(s)
             {c.eventStats.totalPendingCents > 0
               ? ` · Pend.: ${formatBRL(c.eventStats.totalPendingCents)}`
@@ -781,14 +781,14 @@ export function ClientsTab() {
           <button
             type="button"
             onClick={() => openClientEditor(c, 'eventos')}
-            className="min-h-[36px] rounded-lg border border-stone-200 px-2.5 py-1 text-xs font-medium text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:text-stone-200 dark:hover:bg-stone-800"
+            className="min-h-[34px] rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
           >
             Eventos ({c.eventStats.totalEventsCount})
           </button>
           <button
             type="button"
             onClick={() => openClientEditor(c, 'anexos')}
-            className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-stone-200 px-2.5 py-1 text-xs font-medium text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:text-stone-200 dark:hover:bg-stone-800"
+            className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
             title="Documentos e anexos"
           >
             <Paperclip className="h-3.5 w-3.5" aria-hidden="true" />
@@ -797,7 +797,7 @@ export function ClientsTab() {
           <button
             type="button"
             onClick={() => openClientEditor(c, 'dados')}
-            className="min-h-[36px] rounded-lg bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-800 hover:bg-amber-500/25 dark:text-amber-300"
+            className="min-h-[34px] rounded-lg bg-[#0099E5]/12 px-3 py-1 text-xs font-semibold text-[#007AB8] hover:bg-[#0099E5]/20 dark:bg-[#0099E5]/20 dark:text-[#00D2FF]"
           >
             Abrir
           </button>
@@ -807,8 +807,8 @@ export function ClientsTab() {
   ];
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="space-y-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label="Clientes cadastrados"
           value={String(clients.length)}
@@ -820,7 +820,7 @@ export function ClientsTab() {
           value={String(metrics.totalScheduled)}
           helper="Vínculos ativos por cliente"
           icon={CalendarPlus}
-          tone="amber"
+          tone="primary"
         />
         <StatCard
           label="Total contratado"
@@ -848,15 +848,15 @@ export function ClientsTab() {
                 <button
                   type="button"
                   onClick={() => setImportOpen(true)}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100"
+                  className="inline-flex min-h-[36px] items-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                 >
-                  <FileSpreadsheet className="h-4 w-4 text-amber-600" aria-hidden="true" />
+                  <FileSpreadsheet className="h-4 w-4 text-[#0099E5]" aria-hidden="true" />
                   <span>Importar CSV / Excel</span>
                 </button>
                 <button
                   type="button"
                   onClick={openNewClient}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-stone-950 shadow-xs hover:bg-amber-400"
+                  className="inline-flex min-h-[36px] items-center gap-2 rounded-lg bg-[#0099E5] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-[#007AB8]"
                 >
                   <UserPlus className="h-4 w-4" aria-hidden="true" />
                   <span>Novo cliente</span>
@@ -868,8 +868,8 @@ export function ClientsTab() {
       >
         {loading ? (
           <div className="space-y-3">
-            <Skeleton className="h-12 w-full rounded-xl" />
-            <Skeleton className="h-64 w-full rounded-xl" />
+            <Skeleton className="h-12 w-full rounded-lg" />
+            <Skeleton className="h-64 w-full rounded-lg" />
           </div>
         ) : (
           <DataTable
@@ -909,18 +909,18 @@ export function ClientsTab() {
       {/* Modal / Painel completo de Cliente */}
       {editorOpen && (
         <div
-          className="fixed inset-0 z-40 flex items-center justify-center bg-stone-950/65 p-3 sm:p-6 backdrop-blur-xs"
+          className="fixed inset-0 z-40 flex items-center justify-center bg-[#0B1E38]/65 p-4 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-label={selectedClient ? `Cliente ${selectedClient.fullName}` : 'Novo cliente'}
         >
-          <div className="flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-2xl dark:border-stone-800 dark:bg-stone-900">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 px-6 py-4 dark:border-stone-800">
+          <div className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-[12px] border border-[#E2E8F0] bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] px-5 py-3.5 dark:border-slate-800">
               <div>
-                <h3 className="text-lg font-bold text-stone-900 dark:text-stone-50">
+                <h3 className="text-base font-bold text-[#0B1E38] dark:text-slate-50">
                   {selectedClient ? selectedClient.fullName : 'Novo Cliente — ZiNC Buffet'}
                 </h3>
-                <p className="text-xs text-stone-500 dark:text-stone-400">
+                <p className="text-xs text-[#64748B] dark:text-slate-400">
                   {selectedClient
                     ? `${selectedClient.personType === 'PJ' ? 'Pessoa Jurídica' : 'Pessoa Física'} · ${selectedClient.eventStats.totalEventsCount} festa(s) vinculada(s)`
                     : 'Preencha os dados cadastrais, contatos, endereços e limite de crédito.'}
@@ -931,7 +931,7 @@ export function ClientsTab() {
                   <button
                     type="button"
                     onClick={() => setDeleteTarget(selectedClient)}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"
+                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"
                   >
                     <Trash2 className="h-4 w-4" aria-hidden="true" />
                     <span>Inativar</span>
@@ -941,14 +941,14 @@ export function ClientsTab() {
                   type="button"
                   onClick={() => setEditorOpen(false)}
                   aria-label="Fechar janela"
-                  className="rounded-lg p-2 text-stone-400 hover:bg-stone-100 hover:text-stone-700 dark:hover:bg-stone-800"
+                  className="rounded-lg p-1.5 text-slate-400 hover:bg-[#F1F5F9] hover:text-[#0B1E38] dark:hover:bg-slate-800"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-6">
+            <div className="flex-1 overflow-y-auto p-5">
               <Tabs
                 activeId={detailTab}
                 onChange={setDetailTab}
@@ -957,12 +957,12 @@ export function ClientsTab() {
                     id: 'dados',
                     label: 'Dados e Contatos',
                     content: (
-                      <form onSubmit={handleSaveClient} className="space-y-6">
+                      <form onSubmit={handleSaveClient} className="space-y-4">
                         {activeDuplicates.length > 0 && (
-                          <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+                          <div className="rounded-[10px] border border-amber-300 bg-amber-50 p-3.5 text-sm text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
                             <div className="flex items-start gap-3">
                               <AlertTriangle
-                                className="mt-0.5 h-5 w-5 shrink-0 text-amber-600"
+                                className="mt-0.5 h-5 w-5 shrink-0 text-[#F59E0B]"
                                 aria-hidden="true"
                               />
                               <div className="space-y-1">
@@ -985,7 +985,7 @@ export function ClientsTab() {
                         )}
 
                         {/* Tipo PF/PJ e Situação */}
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                           <FormField label="Tipo de pessoa" htmlFor="client-person-type">
                             <div className="grid grid-cols-2 gap-2">
                               {CLIENT_TYPES.map((typeOpt) => (
@@ -993,10 +993,10 @@ export function ClientsTab() {
                                   key={typeOpt}
                                   type="button"
                                   onClick={() => setPersonType(typeOpt)}
-                                  className={`min-h-[44px] rounded-xl border px-3 text-sm font-semibold transition-colors ${
+                                  className={`min-h-[38px] rounded-lg border px-3 text-xs font-semibold transition-colors ${
                                     personType === typeOpt
-                                      ? 'border-amber-500 bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200'
-                                      : 'border-stone-300 bg-white text-stone-700 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-300'
+                                      ? 'border-[#0099E5] bg-[#0099E5]/10 text-[#007AB8] dark:bg-[#0099E5]/20 dark:text-[#00D2FF]'
+                                      : 'border-[#CBD5E1] bg-white text-[#0B1E38] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300'
                                   }`}
                                 >
                                   {typeOpt === 'PF' ? 'Pessoa Física (PF)' : 'Pessoa Jurídica (PJ)'}
@@ -1010,7 +1010,7 @@ export function ClientsTab() {
                               id="client-status"
                               value={status}
                               onChange={(e) => setStatus(e.target.value as ClientStatus)}
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             >
                               {CLIENT_STATUSES.map((s) => (
                                 <option key={s} value={s}>
@@ -1025,7 +1025,7 @@ export function ClientsTab() {
                               id="client-origin"
                               value={origin}
                               onChange={(e) => setOrigin(e.target.value)}
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             >
                               {CLIENT_ORIGINS.map((orig) => (
                                 <option key={orig} value={orig}>
@@ -1038,7 +1038,7 @@ export function ClientsTab() {
                           </FormField>
                         </div>
 
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                           <FormField
                             label={personType === 'PJ' ? 'Razão social *' : 'Nome completo *'}
                             htmlFor="client-fullname"
@@ -1049,7 +1049,7 @@ export function ClientsTab() {
                               type="text"
                               value={fullName}
                               onChange={(e) => setFullName(e.target.value)}
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             />
                           </FormField>
 
@@ -1066,7 +1066,7 @@ export function ClientsTab() {
                               type="text"
                               value={tradeName}
                               onChange={(e) => setTradeName(e.target.value)}
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             />
                           </FormField>
 
@@ -1083,7 +1083,7 @@ export function ClientsTab() {
                               placeholder={
                                 personType === 'PJ' ? '00.000.000/0001-00' : '000.000.000-00'
                               }
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 font-mono text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 font-mono text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             />
                           </FormField>
 
@@ -1096,7 +1096,7 @@ export function ClientsTab() {
                               type="text"
                               value={rgIe}
                               onChange={(e) => setRgIe(e.target.value)}
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             />
                           </FormField>
 
@@ -1119,7 +1119,7 @@ export function ClientsTab() {
                           </FormField>
                         </div>
 
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                           <FormField label="E-mail principal" htmlFor="client-email">
                             <input
                               id="client-email"
@@ -1127,7 +1127,7 @@ export function ClientsTab() {
                               value={email}
                               onChange={(e) => setEmail(e.target.value)}
                               placeholder="cliente@exemplo.com.br"
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             />
                           </FormField>
 
@@ -1141,17 +1141,17 @@ export function ClientsTab() {
                               value={additionalEmailsText}
                               onChange={(e) => setAdditionalEmailsText(e.target.value)}
                               placeholder="financeiro@empresa.com, conjuge@exemplo.com"
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             />
                           </FormField>
                         </div>
 
                         {/* Vários telefones */}
-                        <div className="space-y-3 rounded-2xl border border-stone-200 p-4 dark:border-stone-800">
+                        <div className="space-y-3 rounded-[10px] border border-[#E2E8F0] p-3.5 dark:border-slate-800">
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
-                              <Phone className="h-4 w-4 text-amber-600" aria-hidden="true" />
-                              <h4 className="text-sm font-bold text-stone-900 dark:text-stone-100">
+                              <Phone className="h-4 w-4 text-[#0099E5]" aria-hidden="true" />
+                              <h4 className="text-sm font-bold text-[#0B1E38] dark:text-slate-100">
                                 Telefones e WhatsApp
                               </h4>
                             </div>
@@ -1168,7 +1168,7 @@ export function ClientsTab() {
                                   },
                                 ])
                               }
-                              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-stone-300 px-3 py-1 text-xs font-semibold text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:text-stone-200"
+                              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1 text-xs font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                             >
                               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                               <span>Adicionar telefone</span>
@@ -1192,7 +1192,7 @@ export function ClientsTab() {
                                     )
                                   }
                                   placeholder="Etiqueta (ex.: Noiva, Financeiro)"
-                                  className="sm:col-span-3 min-h-[42px] rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                                  className="sm:col-span-3 min-h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                                 />
                                 <input
                                   type="text"
@@ -1205,9 +1205,9 @@ export function ClientsTab() {
                                     )
                                   }
                                   placeholder="(11) 99999-9999"
-                                  className="sm:col-span-4 min-h-[42px] rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                                  className="sm:col-span-4 min-h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                                 />
-                                <label className="sm:col-span-2 flex items-center gap-2 text-xs font-medium text-stone-700 dark:text-stone-300">
+                                <label className="sm:col-span-2 flex items-center gap-2 text-xs font-medium text-[#0B1E38] dark:text-slate-300">
                                   <input
                                     type="checkbox"
                                     checked={phone.isWhatsapp}
@@ -1218,11 +1218,11 @@ export function ClientsTab() {
                                         ),
                                       )
                                     }
-                                    className="h-4 w-4 accent-amber-500"
+                                    className="h-4 w-4 accent-[#0099E5]"
                                   />
                                   <span>WhatsApp</span>
                                 </label>
-                                <label className="sm:col-span-2 flex items-center gap-2 text-xs font-medium text-stone-700 dark:text-stone-300">
+                                <label className="sm:col-span-2 flex items-center gap-2 text-xs font-medium text-[#0B1E38] dark:text-slate-300">
                                   <input
                                     type="radio"
                                     name="client-primary-phone"
@@ -1232,7 +1232,7 @@ export function ClientsTab() {
                                         prev.map((p, i) => ({ ...p, isPrimary: i === idx })),
                                       )
                                     }
-                                    className="h-4 w-4 accent-amber-500"
+                                    className="h-4 w-4 accent-[#0099E5]"
                                   />
                                   <span>Principal</span>
                                 </label>
@@ -1243,7 +1243,7 @@ export function ClientsTab() {
                                       onClick={() =>
                                         setPhones((prev) => prev.filter((_, i) => i !== idx))
                                       }
-                                      className="rounded-lg p-2 text-stone-400 hover:bg-red-50 hover:text-red-600"
+                                      className="rounded-lg p-2 text-slate-400 hover:bg-red-50 hover:text-red-600"
                                       title="Remover telefone"
                                     >
                                       <Trash2 className="h-4 w-4" />
@@ -1256,11 +1256,11 @@ export function ClientsTab() {
                         </div>
 
                         {/* Vários endereços */}
-                        <div className="space-y-3 rounded-2xl border border-stone-200 p-4 dark:border-stone-800">
+                        <div className="space-y-3 rounded-[10px] border border-[#E2E8F0] p-3.5 dark:border-slate-800">
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
-                              <MapPin className="h-4 w-4 text-amber-600" aria-hidden="true" />
-                              <h4 className="text-sm font-bold text-stone-900 dark:text-stone-100">
+                              <MapPin className="h-4 w-4 text-[#0099E5]" aria-hidden="true" />
+                              <h4 className="text-sm font-bold text-[#0B1E38] dark:text-slate-100">
                                 Endereços (residencial, cobrança e salão/local do evento)
                               </h4>
                             </div>
@@ -1277,18 +1277,18 @@ export function ClientsTab() {
                                   },
                                 ])
                               }
-                              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-stone-300 px-3 py-1 text-xs font-semibold text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:text-stone-200"
+                              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1 text-xs font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                             >
                               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                               <span>Adicionar endereço</span>
                             </button>
                           </div>
 
-                          <div className="space-y-4">
+                          <div className="space-y-3">
                             {addresses.map((addr, idx) => (
                               <div
                                 key={idx}
-                                className="space-y-3 rounded-xl border border-stone-200 bg-stone-50/50 p-3.5 dark:border-stone-800 dark:bg-stone-950/40"
+                                className="space-y-3 rounded-[10px] border border-[#E2E8F0] bg-[#F4F7FA]/60 p-3 dark:border-slate-800 dark:bg-slate-950/40"
                               >
                                 <div className="flex flex-wrap items-center justify-between gap-2">
                                   <div className="flex flex-wrap items-center gap-2">
@@ -1303,7 +1303,7 @@ export function ClientsTab() {
                                           ),
                                         )
                                       }
-                                      className="min-h-[38px] rounded-xl border border-stone-300 bg-white px-3 py-1 text-xs font-semibold dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100"
+                                      className="min-h-[36px] rounded-lg border border-[#CBD5E1] bg-white px-3 text-xs font-semibold text-[#0B1E38] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                                     >
                                       {ADDRESS_TYPES.map((t) => (
                                         <option key={t} value={t}>
@@ -1322,7 +1322,7 @@ export function ClientsTab() {
                                         )
                                       }
                                       placeholder="Identificação (ex.: Chácara Bela Vista)"
-                                      className="min-h-[38px] rounded-xl border border-stone-300 bg-white px-3 py-1 text-xs dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100"
+                                      className="min-h-[36px] rounded-lg border border-[#CBD5E1] bg-white px-3 text-xs text-[#0B1E38] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                                     />
                                   </div>
                                   {addresses.length > 1 && (
@@ -1338,7 +1338,7 @@ export function ClientsTab() {
                                   )}
                                 </div>
 
-                                <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
+                                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-12">
                                   <div className="sm:col-span-3 flex gap-1.5">
                                     <input
                                       type="text"
@@ -1351,13 +1351,13 @@ export function ClientsTab() {
                                         )
                                       }
                                       placeholder="CEP"
-                                      className="min-h-[42px] w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                                      className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                                     />
                                     <button
                                       type="button"
                                       onClick={() => handleCepLookup(idx)}
                                       disabled={cepLoadingIdx === idx}
-                                      className="min-h-[42px] shrink-0 rounded-xl border border-stone-300 bg-white px-3 text-xs font-semibold text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200"
+                                      className="min-h-[38px] shrink-0 rounded-lg border border-[#CBD5E1] bg-white px-3 text-xs font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                                       title="Buscar CEP via internet (ViaCEP)"
                                     >
                                       <Search className="h-4 w-4" />
@@ -1374,7 +1374,7 @@ export function ClientsTab() {
                                       )
                                     }
                                     placeholder="Rua / Logradouro"
-                                    className="sm:col-span-6 min-h-[42px] rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                                    className="sm:col-span-6 min-h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                                   />
                                   <input
                                     type="text"
@@ -1387,7 +1387,7 @@ export function ClientsTab() {
                                       )
                                     }
                                     placeholder="Nº"
-                                    className="sm:col-span-3 min-h-[42px] rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                                    className="sm:col-span-3 min-h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                                   />
                                   <input
                                     type="text"
@@ -1400,7 +1400,7 @@ export function ClientsTab() {
                                       )
                                     }
                                     placeholder="Complemento"
-                                    className="sm:col-span-3 min-h-[42px] rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                                    className="sm:col-span-3 min-h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                                   />
                                   <input
                                     type="text"
@@ -1413,7 +1413,7 @@ export function ClientsTab() {
                                       )
                                     }
                                     placeholder="Bairro"
-                                    className="sm:col-span-4 min-h-[42px] rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                                    className="sm:col-span-4 min-h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                                   />
                                   <input
                                     type="text"
@@ -1426,7 +1426,7 @@ export function ClientsTab() {
                                       )
                                     }
                                     placeholder="Cidade"
-                                    className="sm:col-span-3 min-h-[42px] rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                                    className="sm:col-span-3 min-h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                                   />
                                   <input
                                     type="text"
@@ -1442,7 +1442,7 @@ export function ClientsTab() {
                                       )
                                     }
                                     placeholder="UF"
-                                    className="sm:col-span-2 min-h-[42px] rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm uppercase dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                                    className="sm:col-span-2 min-h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm uppercase text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                                   />
                                 </div>
                               </div>
@@ -1450,7 +1450,7 @@ export function ClientsTab() {
                           </div>
                         </div>
 
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                           <FormField label="Tags (separadas por vírgula)" htmlFor="client-tags">
                             <input
                               id="client-tags"
@@ -1458,7 +1458,7 @@ export function ClientsTab() {
                               value={tagsText}
                               onChange={(e) => setTagsText(e.target.value)}
                               placeholder="VIP, Casamento 2026, Sem glúten"
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             />
                           </FormField>
                           <FormField label="Observações internas" htmlFor="client-notes">
@@ -1468,17 +1468,17 @@ export function ClientsTab() {
                               value={notes}
                               onChange={(e) => setNotes(e.target.value)}
                               placeholder="Restrições alimentares da família, preferências de horário, histórico..."
-                              className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                              className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             />
                           </FormField>
                         </div>
 
                         {(selectedClient ? canEdit : canCreate) && (
-                          <div className="flex justify-end gap-3 border-t border-stone-200 pt-4 dark:border-stone-800">
+                          <div className="flex justify-end gap-3 border-t border-[#E2E8F0] pt-4 dark:border-slate-800">
                             <button
                               type="submit"
                               disabled={savingClient}
-                              className="min-h-[44px] rounded-xl bg-amber-500 px-6 py-2.5 text-sm font-semibold text-stone-950 shadow-xs hover:bg-amber-400 disabled:opacity-60"
+                              className="min-h-[38px] rounded-lg bg-[#0099E5] px-5 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-[#007AB8] disabled:opacity-60"
                             >
                               {savingClient
                                 ? 'Salvando...'
@@ -1497,7 +1497,7 @@ export function ClientsTab() {
                           id: 'eventos',
                           label: `Eventos e Histórico (${selectedClient.eventStats.totalEventsCount})`,
                           content: (
-                            <div className="space-y-5">
+                            <div className="space-y-4">
                               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                                 <StatCard
                                   label="Orçamentos / Contratos"
@@ -1507,7 +1507,7 @@ export function ClientsTab() {
                                 <StatCard
                                   label="Valor total contratado"
                                   value={formatBRL(selectedClient.eventStats.totalContractedCents)}
-                                  tone="amber"
+                                  tone="primary"
                                 />
                                 <StatCard
                                   label="Pagamentos recebidos"
@@ -1531,7 +1531,7 @@ export function ClientsTab() {
                                   <button
                                     type="button"
                                     onClick={() => openEventForm(null)}
-                                    className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-stone-950 hover:bg-amber-400"
+                                    className="inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-[#0099E5] px-4 py-1.5 text-sm font-semibold text-white hover:bg-[#007AB8]"
                                   >
                                     <CalendarPlus className="h-4 w-4" aria-hidden="true" />
                                     <span>Vincular evento / festa</span>
@@ -1542,9 +1542,9 @@ export function ClientsTab() {
                               {eventFormOpen && (
                                 <form
                                   onSubmit={handleSaveClientEvent}
-                                  className="space-y-4 rounded-2xl border border-amber-200 bg-amber-50/40 p-4 dark:border-amber-900 dark:bg-amber-950/20"
+                                  className="space-y-4 rounded-[10px] border border-[#0099E5]/25 bg-[#0099E5]/6 p-4 dark:border-slate-800 dark:bg-slate-950/60"
                                 >
-                                  <h4 className="text-sm font-bold text-stone-900 dark:text-stone-100">
+                                  <h4 className="text-sm font-bold text-[#0B1E38] dark:text-slate-100">
                                     {editingEvent
                                       ? 'Editar evento vinculado'
                                       : 'Novo evento vinculado a este cliente'}
@@ -1558,7 +1558,7 @@ export function ClientsTab() {
                                         value={evTitle}
                                         onChange={(e) => setEvTitle(e.target.value)}
                                         placeholder="Ex.: Casamento Ana e Lucas"
-                                        className="min-h-[42px] w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                                        className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                                       />
                                     </FormField>
                                     <FormField label="Tipo de evento" htmlFor="ev-type">
@@ -1566,7 +1566,7 @@ export function ClientsTab() {
                                         id="ev-type"
                                         value={evType}
                                         onChange={(e) => setEvType(e.target.value)}
-                                        className="min-h-[42px] w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                                        className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                                       >
                                         {EVENT_TYPES_BUFFET.map((t) => (
                                           <option key={t} value={t}>
@@ -1582,7 +1582,7 @@ export function ClientsTab() {
                                         onChange={(e) =>
                                           setEvStatus(e.target.value as ClientEventRecordStatus)
                                         }
-                                        className="min-h-[42px] w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                                        className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                                       >
                                         {CLIENT_EVENT_RECORD_STATUSES.map((s) => (
                                           <option key={s} value={s}>
@@ -1605,7 +1605,7 @@ export function ClientsTab() {
                                         min={0}
                                         value={evGuests}
                                         onChange={(e) => setEvGuests(e.target.value)}
-                                        className="min-h-[42px] w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm tabular-nums dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                                        className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm tabular-nums text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                                       />
                                     </FormField>
                                     <FormField label="Salão / Local" htmlFor="ev-venue">
@@ -1615,7 +1615,7 @@ export function ClientsTab() {
                                         value={evVenue}
                                         onChange={(e) => setEvVenue(e.target.value)}
                                         placeholder="Espaço ZiNC ou local externo"
-                                        className="min-h-[42px] w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                                        className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                                       />
                                     </FormField>
                                     <FormField label="Código do orçamento" htmlFor="ev-prop">
@@ -1625,7 +1625,7 @@ export function ClientsTab() {
                                         value={evProposalCode}
                                         onChange={(e) => setEvProposalCode(e.target.value)}
                                         placeholder="PROP-0012"
-                                        className="min-h-[42px] w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                                        className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                                       />
                                     </FormField>
                                     <FormField label="Código do contrato" htmlFor="ev-cont">
@@ -1635,7 +1635,7 @@ export function ClientsTab() {
                                         value={evContractCode}
                                         onChange={(e) => setEvContractCode(e.target.value)}
                                         placeholder="CONT-0008"
-                                        className="min-h-[42px] w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                                        className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                                       />
                                     </FormField>
                                     <FormField label="Valor contratado" htmlFor="ev-total">
@@ -1659,7 +1659,7 @@ export function ClientsTab() {
                                           type="text"
                                           value={evNotes}
                                           onChange={(e) => setEvNotes(e.target.value)}
-                                          className="min-h-[42px] w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                                          className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                                         />
                                       </FormField>
                                     </div>
@@ -1668,14 +1668,14 @@ export function ClientsTab() {
                                     <button
                                       type="button"
                                       onClick={() => setEventFormOpen(false)}
-                                      className="min-h-[40px] rounded-xl border border-stone-300 bg-white px-4 py-1.5 text-xs font-semibold text-stone-700 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200"
+                                      className="min-h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-4 py-1.5 text-xs font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                                     >
                                       Cancelar
                                     </button>
                                     <button
                                       type="submit"
                                       disabled={savingEvent}
-                                      className="min-h-[40px] rounded-xl bg-amber-500 px-4 py-1.5 text-xs font-semibold text-stone-950 hover:bg-amber-400"
+                                      className="min-h-[38px] rounded-lg bg-[#0099E5] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#007AB8] disabled:opacity-60"
                                     >
                                       {savingEvent ? 'Salvando...' : 'Salvar vínculo'}
                                     </button>
@@ -1690,62 +1690,62 @@ export function ClientsTab() {
                                   description="Clique em 'Vincular evento / festa' para adicionar orçamentos, contratos ou festas realizadas."
                                 />
                               ) : (
-                                <div className="overflow-x-auto rounded-2xl border border-stone-200 dark:border-stone-800">
+                                <div className="overflow-x-auto rounded-[10px] border border-[#E2E8F0] dark:border-slate-800">
                                   <table className="w-full border-collapse text-left text-sm">
-                                    <thead className="border-b border-stone-200 bg-stone-50 text-xs font-semibold text-stone-600 dark:border-stone-800 dark:bg-stone-950 dark:text-stone-300">
+                                    <thead className="border-b border-[#E2E8F0] bg-[#F1F5F9] text-xs font-semibold text-[#0B1E38] dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
                                       <tr>
-                                        <th className="px-4 py-3">Festa / Evento</th>
-                                        <th className="px-4 py-3">Data</th>
-                                        <th className="px-4 py-3">Proposta / Contrato</th>
-                                        <th className="px-4 py-3 text-right">Contratado</th>
-                                        <th className="px-4 py-3 text-right">Pago / Pendente</th>
-                                        <th className="px-4 py-3">Situação</th>
-                                        <th className="px-4 py-3 text-right">Ações</th>
+                                        <th className="px-4 py-2.5">Festa / Evento</th>
+                                        <th className="px-4 py-2.5">Data</th>
+                                        <th className="px-4 py-2.5">Proposta / Contrato</th>
+                                        <th className="px-4 py-2.5 text-right">Contratado</th>
+                                        <th className="px-4 py-2.5 text-right">Pago / Pendente</th>
+                                        <th className="px-4 py-2.5">Situação</th>
+                                        <th className="px-4 py-2.5 text-right">Ações</th>
                                       </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-stone-200 dark:divide-stone-800">
+                                    <tbody className="divide-y divide-[#E2E8F0] dark:divide-slate-800">
                                       {selectedClient.events.map((ev) => (
                                         <tr key={ev.id}>
-                                          <td className="px-4 py-3">
-                                            <p className="font-semibold text-stone-900 dark:text-stone-100">
+                                          <td className="px-4 py-2.5">
+                                            <p className="font-semibold text-[#0B1E38] dark:text-slate-100">
                                               {ev.title}
                                             </p>
-                                            <p className="text-xs text-stone-500">
+                                            <p className="text-xs text-[#64748B]">
                                               {ev.eventType} · {ev.guestCount} convidado(s)
                                               {ev.venueName ? ` · ${ev.venueName}` : ''}
                                             </p>
                                           </td>
-                                          <td className="px-4 py-3 tabular-nums text-xs">
+                                          <td className="px-4 py-2.5 tabular-nums text-xs">
                                             {ev.eventDate ? formatDateBR(ev.eventDate) : 'A definir'}
                                           </td>
-                                          <td className="px-4 py-3 font-mono text-xs">
+                                          <td className="px-4 py-2.5 font-mono text-xs">
                                             {ev.proposalCode || '-'} / {ev.contractCode || '-'}
                                           </td>
-                                          <td className="px-4 py-3 text-right font-semibold tabular-nums">
+                                          <td className="px-4 py-2.5 text-right font-semibold tabular-nums">
                                             {formatBRL(ev.contractedAmountCents)}
                                           </td>
-                                          <td className="px-4 py-3 text-right text-xs tabular-nums">
-                                            <p className="text-emerald-700 dark:text-emerald-300">
+                                          <td className="px-4 py-2.5 text-right text-xs tabular-nums">
+                                            <p className="text-[#059669] dark:text-emerald-300">
                                               Pago: {formatBRL(ev.paidAmountCents)}
                                             </p>
                                             {ev.pendingAmountCents > 0 && (
-                                              <p className="text-amber-700 dark:text-amber-300">
+                                              <p className="text-[#D97706] dark:text-amber-300">
                                                 Pend.: {formatBRL(ev.pendingAmountCents)}
                                               </p>
                                             )}
                                           </td>
-                                          <td className="px-4 py-3">
+                                          <td className="px-4 py-2.5">
                                             <StatusBadge
                                               label={CLIENT_EVENT_RECORD_STATUS_LABELS[ev.status]}
                                               variant={eventStatusBadgeVariant(ev.status)}
                                             />
                                           </td>
-                                          <td className="px-4 py-3 text-right">
+                                          <td className="px-4 py-2.5 text-right">
                                             <div className="flex justify-end gap-1.5">
                                               <button
                                                 type="button"
                                                 onClick={() => openEventForm(ev)}
-                                                className="rounded-lg border border-stone-200 px-2.5 py-1 text-xs font-medium hover:bg-stone-50 dark:border-stone-700"
+                                                className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                                               >
                                                 Editar
                                               </button>
@@ -1795,7 +1795,7 @@ export function ClientsTab() {
                                   <button
                                     type="button"
                                     onClick={() => handleExportLgpd(selectedClient)}
-                                    className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100"
+                                    className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-4 py-1.5 text-sm font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                                   >
                                     <Download className="h-4 w-4" aria-hidden="true" />
                                     <span>Exportar dados do titular (JSON)</span>
@@ -1805,7 +1805,7 @@ export function ClientsTab() {
                                   <button
                                     type="button"
                                     onClick={() => setAnonymizeTarget(selectedClient)}
-                                    className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-red-300 bg-red-50 px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-100 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"
+                                    className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-red-300 bg-red-50 px-4 py-1.5 text-sm font-semibold text-red-700 hover:bg-red-100 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"
                                   >
                                     <ShieldAlert className="h-4 w-4" aria-hidden="true" />
                                     <span>Anonimizar dados pessoais (LGPD)</span>

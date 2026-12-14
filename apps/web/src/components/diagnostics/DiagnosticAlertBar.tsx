@@ -46,14 +46,14 @@ export function DiagnosticAlertBar() {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-4 right-4 z-50 w-[min(460px,calc(100vw-2rem))] rounded-2xl border border-amber-300 bg-white p-4 shadow-xl dark:border-amber-800 dark:bg-stone-900"
+      className="fixed bottom-4 right-4 z-50 w-[min(460px,calc(100vw-2rem))] rounded-[12px] border border-[#E2E8F0] bg-white p-4 shadow-xl dark:border-slate-700 dark:bg-slate-900"
     >
       <div className="flex items-start gap-3">
         <div
-          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
+          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
             issue.isConnectionError
-              ? 'bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300'
-              : 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'
+              ? 'bg-[#F59E0B]/15 text-[#B45309] dark:bg-amber-950/60 dark:text-amber-300'
+              : 'bg-[#EF4444]/12 text-[#EF4444] dark:bg-red-950/60 dark:text-red-300'
           }`}
         >
           {issue.isConnectionError ? (
@@ -64,21 +64,21 @@ export function DiagnosticAlertBar() {
         </div>
 
         <div className="min-w-0 flex-1 space-y-1">
-          <p className="text-sm font-bold text-stone-950 dark:text-stone-50">{issue.title}</p>
-          <p className="text-xs text-stone-600 dark:text-stone-400 break-words">
+          <p className="text-sm font-bold text-[#0B1E38] dark:text-slate-50">{issue.title}</p>
+          <p className="text-xs text-[#64748B] dark:text-slate-400 break-words">
             {issue.message}
           </p>
           {issue.requestId && (
-            <p className="font-mono text-[11px] text-stone-500">
+            <p className="font-mono text-[11px] text-[#64748B]">
               requestId: {issue.requestId}
             </p>
           )}
-          <div className="pt-2 flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 pt-2">
             <button
               type="button"
               onClick={() => void handleCopy()}
               disabled={copying}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-amber-500 px-3 py-1.5 text-xs font-semibold text-stone-950 hover:bg-amber-400 whitespace-nowrap"
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg bg-[#0099E5] px-3 py-1 text-xs font-semibold text-white hover:bg-[#007AB8] whitespace-nowrap"
             >
               {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
               <span>
@@ -88,7 +88,7 @@ export function DiagnosticAlertBar() {
             <button
               type="button"
               onClick={() => setIssue(null)}
-              className="inline-flex min-h-[36px] items-center rounded-xl border border-stone-300 px-3 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-100 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800"
+              className="inline-flex min-h-[34px] items-center rounded-lg border border-[#CBD5E1] bg-white px-3 py-1 text-xs font-medium text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
             >
               Fechar
             </button>
@@ -99,7 +99,7 @@ export function DiagnosticAlertBar() {
           type="button"
           onClick={() => setIssue(null)}
           aria-label="Fechar aviso"
-          className="rounded-lg p-1 text-stone-400 hover:bg-stone-100 hover:text-stone-700 dark:hover:bg-stone-800"
+          className="rounded-lg p-1 text-[#64748B] hover:bg-[#F4F7FA] hover:text-[#0B1E38] dark:hover:bg-slate-800"
         >
           <X className="h-4 w-4" />
         </button>

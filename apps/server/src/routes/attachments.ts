@@ -35,6 +35,8 @@ const CREATE_PERMISSIONS = [
   'clients:edit',
   'purchases:create',
   'purchases:edit',
+  'inventory:create',
+  'inventory:edit',
   'team:create',
   'team:edit',
   'consultants:create',
@@ -53,9 +55,13 @@ const DELETE_PERMISSIONS = [
   'clients:edit',
   'purchases:delete',
   'purchases:edit',
+  'inventory:delete',
+  'inventory:edit',
   'team:delete',
   'team:edit',
   'consultants:delete',
+  'finance:edit',
+  'finance:delete',
   'admin:users',
 ];
 

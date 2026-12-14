@@ -55,7 +55,7 @@ export function BarChart({
                 x2={width - pad.right}
                 y2={y}
                 stroke="currentColor"
-                className="text-stone-200 dark:text-stone-800"
+                className="text-slate-200 dark:text-slate-800"
                 strokeDasharray="3 3"
               />
             );
@@ -78,12 +78,12 @@ export function BarChart({
                 onMouseLeave={() => setTip(null)}
                 className="cursor-pointer"
               >
-                <rect x={x} y={y} width={barW} height={barH} rx={8} fill={color} />
+                <rect x={x} y={y} width={barW} height={barH} rx={6} fill={color} />
                 <text
                   x={x + barW / 2}
                   y={y - 8}
                   textAnchor="middle"
-                  className="fill-stone-700 dark:fill-stone-300 text-[11px] font-semibold"
+                  className="fill-[#0B1E38] dark:fill-slate-200 text-[11px] font-semibold tabular-nums"
                 >
                   {formatValue(item.value)}
                 </text>
@@ -91,7 +91,7 @@ export function BarChart({
                   x={x + barW / 2}
                   y={height - 14}
                   textAnchor="middle"
-                  className="fill-stone-600 dark:fill-stone-400 text-[11px]"
+                  className="fill-[#64748B] dark:fill-slate-400 text-[11px]"
                 >
                   {item.label}
                 </text>
@@ -100,7 +100,7 @@ export function BarChart({
           })}
         </svg>
         {tip && (
-          <div className="pointer-events-none absolute -top-2 right-2 rounded-xl border border-stone-200 bg-stone-900 px-3 py-1.5 text-xs text-white shadow-md dark:border-stone-700">
+          <div className="pointer-events-none absolute -top-2 right-2 rounded-lg border border-[#15345E] bg-[#0B1E38] px-3 py-1.5 text-xs text-white shadow-md">
             <span className="font-semibold">{tip.label}:</span>{' '}
             <span className="tabular-nums">{tip.valueText}</span>
           </div>
@@ -172,7 +172,7 @@ export function StackedColumnChart({
       })}
     >
       <div className="space-y-3 relative">
-        <div className="flex flex-wrap items-center gap-4 text-xs text-stone-600 dark:text-stone-300">
+        <div className="flex flex-wrap items-center gap-4 text-xs text-[#64748B] dark:text-slate-300">
           {legendItems.map((seg, idx) => (
             <span key={seg.key} className="inline-flex items-center gap-1.5">
               <span
@@ -217,7 +217,7 @@ export function StackedColumnChart({
                 x={col.x + barW / 2}
                 y={col.topY - 8}
                 textAnchor="middle"
-                className="fill-stone-700 dark:fill-stone-300 text-[11px] font-semibold"
+                className="fill-[#0B1E38] dark:fill-slate-200 text-[11px] font-semibold tabular-nums"
               >
                 {formatValue(col.colTotal)}
               </text>
@@ -225,7 +225,7 @@ export function StackedColumnChart({
                 x={col.x + barW / 2}
                 y={height - 14}
                 textAnchor="middle"
-                className="fill-stone-600 dark:fill-stone-400 text-[11px]"
+                className="fill-[#64748B] dark:fill-slate-400 text-[11px]"
               >
                 {col.label}
               </text>
@@ -233,7 +233,7 @@ export function StackedColumnChart({
           ))}
         </svg>
         {tip && (
-          <div className="pointer-events-none absolute top-0 right-2 rounded-xl border border-stone-200 bg-stone-900 px-3 py-1.5 text-xs text-white shadow-md dark:border-stone-700">
+          <div className="pointer-events-none absolute top-0 right-2 rounded-lg border border-[#15345E] bg-[#0B1E38] px-3 py-1.5 text-xs text-white shadow-md">
             <span className="font-semibold">{tip.label}:</span>{' '}
             <span className="tabular-nums">{tip.valueText}</span>
           </div>
@@ -295,7 +295,7 @@ export function HorizontalRankingChart({
               <text
                 x={8}
                 y={y + 18}
-                className="fill-stone-800 dark:fill-stone-200 text-xs font-medium"
+                className="fill-[#0B1E38] dark:fill-slate-200 text-xs font-medium"
               >
                 {idx + 1}. {item.label}
               </text>
@@ -305,7 +305,7 @@ export function HorizontalRankingChart({
                 width={barMaxW}
                 height={18}
                 rx={6}
-                className="fill-stone-100 dark:fill-stone-800"
+                className="fill-slate-100 dark:fill-slate-800"
               />
               <rect
                 x={195}
@@ -319,7 +319,7 @@ export function HorizontalRankingChart({
               <text
                 x={538}
                 y={y + 18}
-                className="fill-stone-700 dark:fill-stone-300 text-xs font-semibold"
+                className="fill-[#0B1E38] dark:fill-slate-200 text-xs font-semibold tabular-nums"
               >
                 {formatValue(item.value)}
               </text>

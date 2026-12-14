@@ -322,7 +322,7 @@ export function DiagnosticsTab() {
       sortValue: (row) => row.createdAt,
       csvValue: (row) => formatDateTimeBR(row.createdAt),
       render: (row) => (
-        <span className="font-mono text-xs text-stone-700 dark:text-stone-300 tabular-nums whitespace-nowrap">
+        <span className="font-mono text-xs text-[#0B1E38] dark:text-slate-300 tabular-nums whitespace-nowrap">
           {formatDateTimeBR(row.createdAt)}
         </span>
       ),
@@ -334,7 +334,7 @@ export function DiagnosticsTab() {
       sortValue: (row) => row.source,
       csvValue: (row) => renderSourceLabel(row.source),
       render: (row) => (
-        <span className="text-xs font-medium text-stone-700 dark:text-stone-300">
+        <span className="text-xs font-medium text-[#0B1E38] dark:text-slate-300">
           {renderSourceLabel(row.source)}
         </span>
       ),
@@ -347,11 +347,11 @@ export function DiagnosticsTab() {
       csvValue: (row) => `${row.code}: ${row.message}`,
       render: (row) => (
         <div className="max-w-md space-y-0.5">
-          <p className="font-mono text-xs font-semibold text-stone-900 dark:text-stone-100">
+          <p className="font-mono text-xs font-semibold text-[#0B1E38] dark:text-slate-100">
             {row.code}
             {row.statusCode ? ` · HTTP ${row.statusCode}` : ''}
           </p>
-          <p className="text-xs text-stone-600 dark:text-stone-400 line-clamp-2">{row.message}</p>
+          <p className="text-xs text-[#64748B] dark:text-slate-400 line-clamp-2">{row.message}</p>
         </div>
       ),
     },
@@ -362,10 +362,10 @@ export function DiagnosticsTab() {
       csvValue: (row) => row.requestId || row.route || row.path,
       render: (row) => (
         <div className="max-w-[220px] space-y-0.5">
-          <p className="font-mono text-[11px] text-stone-600 dark:text-stone-400 truncate">
+          <p className="font-mono text-[11px] text-[#64748B] dark:text-slate-400 truncate">
             {row.requestId || 'Sem requestId'}
           </p>
-          <p className="text-[11px] text-stone-500 truncate">{row.path || row.route || '—'}</p>
+          <p className="text-[11px] text-[#64748B] truncate">{row.path || row.route || '—'}</p>
         </div>
       ),
     },
@@ -390,7 +390,7 @@ export function DiagnosticsTab() {
           <button
             type="button"
             onClick={() => void handleCopySingleError(row)}
-            className="inline-flex min-h-[34px] items-center gap-1 rounded-lg bg-amber-500 px-2.5 py-1 text-xs font-semibold text-stone-950 hover:bg-amber-400 whitespace-nowrap"
+            className="inline-flex min-h-[32px] items-center gap-1 rounded-lg bg-[#0099E5] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#007AB8] whitespace-nowrap"
           >
             {copiedId === row.id ? (
               <Check className="h-3.5 w-3.5" />
@@ -404,7 +404,7 @@ export function DiagnosticsTab() {
             type="button"
             onClick={() => void handleViewDetail(row)}
             title="Ver detalhes técnicos"
-            className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-stone-300 px-2.5 py-1 text-xs font-medium text-stone-700 hover:bg-stone-100 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800 whitespace-nowrap"
+            className="inline-flex min-h-[32px] items-center gap-1 rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 whitespace-nowrap"
           >
             <Eye className="h-3.5 w-3.5" />
             <span>Detalhes</span>
@@ -413,7 +413,7 @@ export function DiagnosticsTab() {
           <button
             type="button"
             onClick={() => void handleToggleResolved(row)}
-            className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-stone-300 px-2.5 py-1 text-xs font-medium text-stone-700 hover:bg-stone-100 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800 whitespace-nowrap"
+            className="inline-flex min-h-[32px] items-center gap-1 rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 whitespace-nowrap"
           >
             {row.resolved ? (
               <>
@@ -422,7 +422,7 @@ export function DiagnosticsTab() {
               </>
             ) : (
               <>
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#10B981]" />
                 <span>Resolver</span>
               </>
             )}
@@ -433,10 +433,10 @@ export function DiagnosticsTab() {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <InlineHelp text="Se algo falhar no sistema, os detalhes técnicos ficam salvos aqui sem expor senhas, CPF, CNPJ, telefones ou tokens. Use 'Copiar para IA' para enviar o relatório pronto para correção." />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
           label="Erros em aberto"
           value={String(summaryCounts.open)}
@@ -459,7 +459,7 @@ export function DiagnosticsTab() {
           label="Ambiente ativo"
           value={detectRuntimeMode() === 'web-preview' ? 'Navegador / Preview' : detectRuntimeMode()}
           helper={systemSummary?.os || detectClientOs()}
-          tone="amber"
+          tone="primary"
         />
       </div>
 
@@ -472,7 +472,7 @@ export function DiagnosticsTab() {
               type="button"
               onClick={() => void handleCopyGeneralReport()}
               disabled={copyingGeneral}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-xs font-semibold text-stone-950 shadow-xs hover:bg-amber-400 whitespace-nowrap"
+              className="inline-flex min-h-[36px] items-center gap-2 rounded-lg bg-[#0099E5] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-[#007AB8] whitespace-nowrap"
             >
               <Copy className="h-4 w-4" aria-hidden="true" />
               <span>{copyingGeneral ? 'Gerando...' : 'Copiar relatório geral'}</span>
@@ -481,7 +481,7 @@ export function DiagnosticsTab() {
             <a
               href="/api/v1/diagnostics/logs/export"
               download="zinc-buffet-logs.jsonl"
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-xs font-semibold text-stone-800 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 whitespace-nowrap"
+              className="inline-flex min-h-[36px] items-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 whitespace-nowrap"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               <span>Exportar logs</span>
@@ -490,7 +490,7 @@ export function DiagnosticsTab() {
             <button
               type="button"
               onClick={() => void loadData()}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs font-semibold text-stone-800 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 whitespace-nowrap"
+              className="inline-flex min-h-[36px] items-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 whitespace-nowrap"
             >
               <RefreshCw className="h-4 w-4" aria-hidden="true" />
               <span>Atualizar</span>
@@ -501,7 +501,7 @@ export function DiagnosticsTab() {
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-1 rounded-xl border border-stone-200 bg-stone-50 p-1 dark:border-stone-800 dark:bg-stone-950">
+              <div className="flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-[#F1F5F9] p-1 dark:border-slate-800 dark:bg-slate-950">
                 {(
                   [
                     { id: 'all', label: 'Todos' },
@@ -513,10 +513,10 @@ export function DiagnosticsTab() {
                     key={opt.id}
                     type="button"
                     onClick={() => setResolvedFilter(opt.id)}
-                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
                       resolvedFilter === opt.id
-                        ? 'bg-white text-stone-900 shadow-xs dark:bg-stone-800 dark:text-stone-50'
-                        : 'text-stone-600 hover:text-stone-900 dark:text-stone-400'
+                        ? 'bg-white text-[#0B1E38] shadow-xs dark:bg-slate-800 dark:text-slate-50'
+                        : 'text-[#64748B] hover:text-[#0B1E38] dark:text-slate-400'
                     }`}
                   >
                     {opt.label}
@@ -530,7 +530,7 @@ export function DiagnosticsTab() {
                 onChange={(e) =>
                   setSourceFilter(e.target.value as 'all' | 'server' | 'client' | 'desktop')
                 }
-                className="min-h-[38px] rounded-xl border border-stone-300 bg-white px-3 text-xs font-medium dark:border-stone-700 dark:bg-stone-950"
+                className="min-h-[36px] rounded-lg border border-[#CBD5E1] bg-white px-3 text-xs font-medium text-[#0B1E38] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               >
                 <option value="all">Todas as origens</option>
                 <option value="server">Servidor</option>
@@ -543,18 +543,18 @@ export function DiagnosticsTab() {
               <button
                 type="button"
                 onClick={() => void handleTestServerError()}
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-300 whitespace-nowrap"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1 text-xs font-medium text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 whitespace-nowrap"
               >
-                <Bug className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
+                <Bug className="h-3.5 w-3.5 text-[#F59E0B]" aria-hidden="true" />
                 <span>Simular erro no servidor</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setShouldCrashRender(true)}
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-300 whitespace-nowrap"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1 text-xs font-medium text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 whitespace-nowrap"
               >
-                <AlertTriangle className="h-3.5 w-3.5 text-rose-600" aria-hidden="true" />
+                <AlertTriangle className="h-3.5 w-3.5 text-[#EF4444]" aria-hidden="true" />
                 <span>Simular tela &quot;Algo deu errado&quot;</span>
               </button>
             </div>
@@ -595,7 +595,7 @@ export function DiagnosticsTab() {
             <button
               type="button"
               onClick={() => setSelectedDetail(null)}
-              className="rounded-xl border border-stone-300 px-3 py-1.5 text-xs font-semibold hover:bg-stone-50 dark:border-stone-700"
+              className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
             >
               Fechar detalhes
             </button>
@@ -604,49 +604,49 @@ export function DiagnosticsTab() {
           <div className="space-y-4 text-xs">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div>
-                <p className="text-stone-500">Request ID</p>
-                <p className="font-mono font-semibold">
+                <p className="text-[#64748B]">Request ID</p>
+                <p className="font-mono font-semibold text-[#0B1E38] dark:text-slate-100">
                   {selectedDetail.errorRecord?.requestId || 'N/A'}
                 </p>
               </div>
               <div>
-                <p className="text-stone-500">Método / Caminho</p>
-                <p className="font-mono">
+                <p className="text-[#64748B]">Método / Caminho</p>
+                <p className="font-mono text-[#0B1E38] dark:text-slate-100">
                   {selectedDetail.errorRecord?.method || '—'} {selectedDetail.errorRecord?.path || selectedDetail.errorRecord?.route || '—'}
                 </p>
               </div>
               <div>
-                <p className="text-stone-500">Ação do usuário</p>
-                <p>{selectedDetail.errorRecord?.userAction || '—'}</p>
+                <p className="text-[#64748B]">Ação do usuário</p>
+                <p className="text-[#0B1E38] dark:text-slate-100">{selectedDetail.errorRecord?.userAction || '—'}</p>
               </div>
             </div>
 
             {selectedDetail.errorRecord?.requestBodyJson && (
               <div>
-                <p className="mb-1 font-semibold text-stone-800 dark:text-stone-200">
+                <p className="mb-1 font-semibold text-[#0B1E38] dark:text-slate-200">
                   Corpo da requisição (campos permitidos e truncado)
                 </p>
-                <pre className="overflow-x-auto rounded-xl border border-stone-200 bg-stone-50 p-3 font-mono text-[11px] dark:border-stone-800 dark:bg-stone-950">
+                <pre className="overflow-x-auto rounded-lg border border-[#E2E8F0] bg-[#F4F7FA] p-3 font-mono text-[11px] dark:border-slate-800 dark:bg-slate-950">
                   {selectedDetail.errorRecord.requestBodyJson}
                 </pre>
               </div>
             )}
 
             <div>
-              <p className="mb-1 font-semibold text-stone-800 dark:text-stone-200">
+              <p className="mb-1 font-semibold text-[#0B1E38] dark:text-slate-200">
                 Pilha técnica (stack trace)
               </p>
-              <pre className="max-h-64 overflow-auto rounded-xl border border-stone-200 bg-stone-50 p-3 font-mono text-[11px] dark:border-stone-800 dark:bg-stone-950">
+              <pre className="max-h-64 overflow-auto rounded-lg border border-[#E2E8F0] bg-[#F4F7FA] p-3 font-mono text-[11px] dark:border-slate-800 dark:bg-slate-950">
                 {selectedDetail.serverStack || 'Sem pilha técnica registrada.'}
               </pre>
             </div>
 
             {selectedDetail.recentLogLines.length > 0 && (
               <div>
-                <p className="mb-1 font-semibold text-stone-800 dark:text-stone-200">
+                <p className="mb-1 font-semibold text-[#0B1E38] dark:text-slate-200">
                   Linhas recentes de log do servidor
                 </p>
-                <pre className="max-h-56 overflow-auto rounded-xl border border-stone-200 bg-stone-50 p-3 font-mono text-[11px] dark:border-stone-800 dark:bg-stone-950">
+                <pre className="max-h-56 overflow-auto rounded-lg border border-[#E2E8F0] bg-[#F4F7FA] p-3 font-mono text-[11px] dark:border-slate-800 dark:bg-slate-950">
                   {selectedDetail.recentLogLines.join('\n')}
                 </pre>
               </div>

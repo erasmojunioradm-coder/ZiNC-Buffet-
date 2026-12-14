@@ -97,20 +97,20 @@ export function HomePage({ embedded = false }: { embedded?: boolean }) {
   const isConnected = healthQuery.isSuccess && healthQuery.data?.status === 'ok';
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-4">
       {!embedded && (
         <PageHeader
           breadcrumbs={[{ label: 'ZiNC Buffet' }, { label: 'Hoje no Buffet' }]}
           title="Hoje no Buffet — Sistema funcionando — ZiNC Buffet"
           subtitle="Painel operacional exclusivo da ZiNC Buffet para acompanhar festas, propostas, produção da cozinha e saúde do banco de dados."
           actions={
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => navigate('/?aba=onde-fica')}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100 dark:hover:bg-stone-800 whitespace-nowrap"
+                className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800 whitespace-nowrap"
               >
-                <Compass className="h-4 w-4 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+                <Compass className="h-4 w-4 text-[#0099E5]" aria-hidden="true" />
                 <span>Onde fica cada função?</span>
               </button>
               <button
@@ -119,7 +119,7 @@ export function HomePage({ embedded = false }: { embedded?: boolean }) {
                   void healthQuery.refetch();
                 }}
                 disabled={healthQuery.isFetching}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-stone-950 shadow-xs hover:bg-amber-400 disabled:opacity-60 whitespace-nowrap"
+                className="inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-[#0099E5] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-[#007AB8] disabled:opacity-60 whitespace-nowrap"
               >
                 <RefreshCw
                   className={`h-4 w-4 ${healthQuery.isFetching ? 'animate-spin' : ''}`}
@@ -133,13 +133,13 @@ export function HomePage({ embedded = false }: { embedded?: boolean }) {
       )}
 
       {/* Atalhos rápidos principais */}
-      <section aria-label="Atalhos rápidos do Buffet" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section aria-label="Atalhos rápidos do Buffet" className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <QuickActionTile
           title="Novo Evento"
           subtitle="Agendar festa, data e quantidade de convidados"
           icon={CalendarPlus}
           to="/eventos?aba=agenda"
-          tone="amber"
+          tone="primary"
         />
         <QuickActionTile
           title="Agenda de Festas"
@@ -165,7 +165,7 @@ export function HomePage({ embedded = false }: { embedded?: boolean }) {
       </section>
 
       {/* Indicadores do Buffet e saúde real do servidor */}
-      <section aria-label="Indicadores do ZiNC Buffet" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section aria-label="Indicadores do ZiNC Buffet" className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label="Status do servidor"
           value={isConnected ? 'Operacional' : healthQuery.isLoading ? 'Verificando' : 'Offline'}
@@ -178,7 +178,7 @@ export function HomePage({ embedded = false }: { embedded?: boolean }) {
           value={0}
           helper="Nenhuma festa cadastrada ainda"
           icon={CalendarDays}
-          tone="amber"
+          tone="primary"
         />
         <StatCard
           label="Contratos pendentes"
@@ -208,9 +208,9 @@ export function HomePage({ embedded = false }: { embedded?: boolean }) {
           <button
             type="button"
             onClick={() => navigate('/administracao?aba=design-system')}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-stone-200 px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:text-stone-200 dark:hover:bg-stone-800"
+            className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1 text-xs font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
           >
-            <LayoutGrid className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
+            <LayoutGrid className="h-3.5 w-3.5 text-[#0099E5]" aria-hidden="true" />
             <span>Ver Design System</span>
           </button>
         }
@@ -224,7 +224,7 @@ export function HomePage({ embedded = false }: { embedded?: boolean }) {
             onAction={() => navigate('/?aba=onde-fica')}
           />
         ) : (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {favoriteMenus.map((item) => (
               <MenuCard
                 key={item.id}
@@ -242,7 +242,7 @@ export function HomePage({ embedded = false }: { embedded?: boolean }) {
       </SectionCard>
 
       {/* Operação de hoje e Conexão Desktop */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <SectionCard
             title="Eventos e entregas de hoje"
@@ -269,24 +269,24 @@ export function HomePage({ embedded = false }: { embedded?: boolean }) {
               />
             }
           >
-            <div className="space-y-4">
-              <div className="flex items-start gap-3 rounded-xl border border-stone-200 bg-stone-50 p-4 dark:border-stone-800 dark:bg-stone-950">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+            <div className="space-y-3">
+              <div className="flex items-start gap-3 rounded-[10px] border border-[#E2E8F0] bg-[#F4F7FA] p-3.5 dark:border-slate-800 dark:bg-slate-950">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0099E5]/12 text-[#0099E5] dark:bg-[#0099E5]/20 dark:text-[#00D2FF]">
                   {desktopInfo.mode === 'server' ? (
-                    <Server className="h-5 w-5" />
+                    <Server className="h-[18px] w-[18px]" strokeWidth={1.75} />
                   ) : desktopInfo.mode === 'client' ? (
-                    <Laptop className="h-5 w-5" />
+                    <Laptop className="h-[18px] w-[18px]" strokeWidth={1.75} />
                   ) : (
-                    <HardDrive className="h-5 w-5" />
+                    <HardDrive className="h-[18px] w-[18px]" strokeWidth={1.75} />
                   )}
                 </div>
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-stone-900 dark:text-stone-100">
+                  <p className="text-sm font-semibold text-[#0B1E38] dark:text-slate-100">
                     {desktopInfo.isDesktop
                       ? `Modo Desktop: ${desktopInfo.mode === 'server' ? 'SERVIDOR' : 'CLIENTE'}`
                       : 'Modo Navegador (Desenvolvimento / Rede)'}
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-stone-600 dark:text-stone-400">
+                  <p className="mt-0.5 text-xs leading-relaxed text-[#64748B] dark:text-slate-400">
                     {desktopInfo.isDesktop
                       ? `Conectado em ${desktopInfo.serverUrl}`
                       : 'No aplicativo instalado (.exe ou .deb), o usuário escolhe na primeira execução se o computador é Servidor ou Cliente.'}
@@ -300,7 +300,7 @@ export function HomePage({ embedded = false }: { embedded?: boolean }) {
                   onClick={() => {
                     void window.zincDesktop?.switchMode();
                   }}
-                  className="min-h-[44px] w-full rounded-xl border border-amber-300 bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-900 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-200"
+                  className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-4 py-1.5 text-xs font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                 >
                   Trocar modo (Servidor / Cliente)
                 </button>

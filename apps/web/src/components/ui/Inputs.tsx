@@ -40,7 +40,7 @@ export function MoneyInput({
       placeholder={placeholder}
       value={formatBRL(valueCents)}
       onChange={(e) => handleChange(e.target.value)}
-      className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm font-medium tabular-nums text-stone-900 transition-colors focus:border-amber-500 focus:outline-2 focus:outline-amber-500/30 disabled:opacity-60 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+      className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-sm font-medium tabular-nums text-[#0B1E38] transition-colors focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
     />
   );
 }
@@ -74,7 +74,7 @@ export function DatePicker({
       disabled={disabled}
       aria-label={ariaLabel}
       onChange={(e) => onChange(e.target.value)}
-      className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm tabular-nums text-stone-900 transition-colors focus:border-amber-500 focus:outline-2 focus:outline-amber-500/30 disabled:opacity-60 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+      className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-sm tabular-nums text-[#0B1E38] transition-colors focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
     />
   );
 }
@@ -97,7 +97,7 @@ export function RangePicker({
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       <div className="space-y-1">
-        <span className="block text-xs font-medium text-stone-600 dark:text-stone-400">
+        <span className="block text-xs font-medium text-[#64748B] dark:text-slate-400">
           {startLabel}
         </span>
         <DatePicker
@@ -108,7 +108,7 @@ export function RangePicker({
         />
       </div>
       <div className="space-y-1">
-        <span className="block text-xs font-medium text-stone-600 dark:text-stone-400">
+        <span className="block text-xs font-medium text-[#64748B] dark:text-slate-400">
           {endLabel}
         </span>
         <DatePicker

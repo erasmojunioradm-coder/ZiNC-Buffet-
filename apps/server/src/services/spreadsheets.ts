@@ -6,7 +6,7 @@ import {
   onlyDigits,
 } from '@zinc/shared';
 
-export type ImportKind = 'clients' | 'suppliers';
+export type ImportKind = 'clients' | 'suppliers' | 'supplies' | 'recipes' | 'opening_balances';
 
 export interface SpreadsheetFieldDef {
   key: string;
@@ -222,6 +222,251 @@ export const SUPPLIER_IMPORT_FIELDS: SpreadsheetFieldDef[] = [
   },
 ];
 
+export const SUPPLY_IMPORT_FIELDS: SpreadsheetFieldDef[] = [
+  {
+    key: 'code',
+    label: 'Código (opcional)',
+    aliases: ['codigo', 'cod', 'sku', 'code'],
+    example: 'INS-0001',
+  },
+  {
+    key: 'name',
+    label: 'Nome do insumo / ingrediente',
+    required: true,
+    aliases: ['nome', 'insumo', 'ingrediente', 'item', 'produto', 'name'],
+    example: 'Filé mignon bovino',
+  },
+  {
+    key: 'supplyGroup',
+    label: 'Grupo (alimento, bebida, descartavel_consumo, higiene_limpeza, embalagem)',
+    aliases: ['grupo', 'tipo', 'supplygroup', 'classe'],
+    example: 'alimento',
+  },
+  {
+    key: 'categoryLabel',
+    label: 'Subcategoria',
+    aliases: ['subcategoria', 'categoria', 'categorylabel'],
+    example: 'Carnes',
+  },
+  {
+    key: 'purchaseUnit',
+    label: 'Unidade de compra (kg, cx, L, un...)',
+    required: true,
+    aliases: ['unidade compra', 'un compra', 'compra', 'purchaseunit'],
+    example: 'kg',
+  },
+  {
+    key: 'consumptionUnit',
+    label: 'Unidade de consumo (g, ml, un...)',
+    required: true,
+    aliases: ['unidade consumo', 'un consumo', 'consumo', 'consumptionunit'],
+    example: 'g',
+  },
+  {
+    key: 'conversionFactor',
+    label: 'Fator de conversão (consumo por 1 compra)',
+    required: true,
+    aliases: ['fator', 'conversao', 'fator conversao', 'conversionfactor'],
+    example: '1000',
+  },
+  {
+    key: 'yieldPercent',
+    label: 'Aproveitamento (%)',
+    aliases: ['aproveitamento', 'rendimento', 'yield', 'yieldpercent'],
+    example: '85',
+  },
+  {
+    key: 'purchaseCostBRL',
+    label: 'Custo por unidade de compra (R$)',
+    required: true,
+    aliases: ['custo', 'preco', 'valor', 'custo compra', 'purchasecost'],
+    example: '74,90',
+  },
+  {
+    key: 'defaultShelfLifeDays',
+    label: 'Validade padrão (dias)',
+    aliases: ['validade', 'dias validade', 'shelflife'],
+    example: '7',
+  },
+  {
+    key: 'minStockConsumption',
+    label: 'Estoque mínimo (na unidade de consumo)',
+    aliases: ['estoque minimo', 'minimo', 'minstock'],
+    example: '5000',
+  },
+  {
+    key: 'storageLocation',
+    label: 'Local (despensa_seca, camara_fria, freezer, adega, deposito_descartaveis)',
+    aliases: ['local', 'armazenamento', 'deposito', 'storagelocation'],
+    example: 'camara_fria',
+  },
+  {
+    key: 'supplierName',
+    label: 'Fornecedor principal',
+    aliases: ['fornecedor', 'supplier', 'suppliername'],
+    example: 'Frigorífico Central',
+  },
+  {
+    key: 'allergenInfo',
+    label: 'Alérgenos',
+    aliases: ['alergenos', 'alergenicos', 'allergen'],
+    example: 'Não contém',
+  },
+  {
+    key: 'notes',
+    label: 'Observações',
+    aliases: ['observacoes', 'obs', 'notas', 'notes'],
+    example: 'Limpar aparas antes do porcionamento.',
+  },
+];
+
+export const RECIPE_IMPORT_FIELDS: SpreadsheetFieldDef[] = [
+  {
+    key: 'code',
+    label: 'Código (opcional)',
+    aliases: ['codigo', 'cod', 'code'],
+    example: 'FIC-0001',
+  },
+  {
+    key: 'name',
+    label: 'Nome do prato / receita / bebida',
+    required: true,
+    aliases: ['nome', 'prato', 'receita', 'item', 'name'],
+    example: 'Escalope de Filé ao Molho Madeira',
+  },
+  {
+    key: 'category',
+    label: 'Categoria do cardápio',
+    aliases: ['categoria', 'category', 'secao'],
+    example: 'pratos_principais',
+  },
+  {
+    key: 'serviceFormat',
+    label: 'Formato de serviço',
+    aliases: ['formato', 'servico', 'serviceformat'],
+    example: 'Almoço ou Jantar',
+  },
+  {
+    key: 'yieldPortions',
+    label: 'Rendimento (porções)',
+    required: true,
+    aliases: ['rendimento', 'porcoes', 'yield', 'yieldportions'],
+    example: '20',
+  },
+  {
+    key: 'yieldUnit',
+    label: 'Unidade de rendimento',
+    aliases: ['unidade rendimento', 'un rendimento', 'yieldunit'],
+    example: 'porções',
+  },
+  {
+    key: 'adultAvgConsumption',
+    label: 'Consumo médio por adulto (porções)',
+    aliases: ['consumo adulto', 'adulto', 'adultavg'],
+    example: '1',
+  },
+  {
+    key: 'childAvgConsumption',
+    label: 'Consumo médio por criança (porções)',
+    aliases: ['consumo crianca', 'crianca', 'childavg'],
+    example: '0,5',
+  },
+  {
+    key: 'cakeMass',
+    label: 'Massa do bolo (se categoria bolos)',
+    aliases: ['massa', 'massa bolo', 'cakemass'],
+    example: 'Pão de ló de baunilha',
+  },
+  {
+    key: 'cakeFilling',
+    label: 'Recheio do bolo (se categoria bolos)',
+    aliases: ['recheio', 'recheio bolo', 'cakefilling'],
+    example: 'Brigadeiro belga com morango',
+  },
+  {
+    key: 'ingredientsText',
+    label: 'Ingredientes (Insumo:Bruto:Líquido; ...)',
+    required: true,
+    aliases: ['ingredientes', 'insumos', 'composicao', 'ingredientstext'],
+    example: 'Filé mignon bovino:3200:2720',
+  },
+  {
+    key: 'prepSummary',
+    label: 'Modo de preparo resumido',
+    aliases: ['preparo', 'modo preparo', 'prepsummary'],
+    example: 'Selar os medalhões em chapa quente e finalizar com redução de vinho.',
+  },
+  {
+    key: 'notes',
+    label: 'Observações',
+    aliases: ['observacoes', 'obs', 'notas', 'notes'],
+    example: 'Servir em réchaud aquecido a 65ºC.',
+  },
+];
+
+export const OPENING_BALANCE_IMPORT_FIELDS: SpreadsheetFieldDef[] = [
+  {
+    key: 'entryType',
+    label: 'Tipo (receber ou pagar)',
+    required: true,
+    aliases: ['tipo', 'natureza', 'entrytype', 'receber/pagar'],
+    example: 'receber',
+  },
+  {
+    key: 'title',
+    label: 'Descrição do título',
+    required: true,
+    aliases: ['descricao', 'titulo', 'title', 'historico', 'evento'],
+    example: 'Saldo sinal festa 15 anos Júlia',
+  },
+  {
+    key: 'counterpartyName',
+    label: 'Cliente ou Fornecedor',
+    aliases: ['cliente', 'fornecedor', 'pessoa', 'favorecido', 'counterparty'],
+    example: 'Mariana Souza Almeida',
+  },
+  {
+    key: 'chartAccountName',
+    label: 'Categoria do Plano de Contas',
+    aliases: ['categoria', 'plano de contas', 'conta', 'chartaccount'],
+    example: 'Contratos de Festas e Eventos',
+  },
+  {
+    key: 'dueDate',
+    label: 'Vencimento (AAAA-MM-DD ou DD/MM/AAAA)',
+    required: true,
+    aliases: ['vencimento', 'data vencimento', 'duedate', 'data'],
+    example: '2026-08-15',
+  },
+  {
+    key: 'amountBRL',
+    label: 'Valor em aberto (R$)',
+    required: true,
+    aliases: ['valor', 'valor em aberto', 'amount', 'total'],
+    example: '4500,00',
+  },
+  {
+    key: 'paymentMethod',
+    label: 'Forma de pagamento',
+    aliases: ['forma', 'forma de pagamento', 'pagamento', 'paymentmethod'],
+    example: 'pix',
+  },
+  {
+    key: 'notes',
+    label: 'Observações',
+    aliases: ['observacoes', 'obs', 'notas', 'notes'],
+    example: 'Parcela remanescente de contrato anterior à implantação.',
+  },
+];
+
+function getFieldsForKind(kind: ImportKind): SpreadsheetFieldDef[] {
+  if (kind === 'clients') return CLIENT_IMPORT_FIELDS;
+  if (kind === 'suppliers') return SUPPLIER_IMPORT_FIELDS;
+  if (kind === 'supplies') return SUPPLY_IMPORT_FIELDS;
+  if (kind === 'recipes') return RECIPE_IMPORT_FIELDS;
+  return OPENING_BALANCE_IMPORT_FIELDS;
+}
+
 function normalizeHeader(value: string): string {
   return value
     .normalize('NFD')
@@ -378,7 +623,7 @@ export async function parseSpreadsheetBuffer(
     );
   }
 
-  const fields = kind === 'clients' ? CLIENT_IMPORT_FIELDS : SUPPLIER_IMPORT_FIELDS;
+  const fields = getFieldsForKind(kind);
   const suggestedMapping: Record<string, string> = {};
 
   for (const field of fields) {
@@ -407,8 +652,22 @@ export async function buildTemplateSpreadsheet(
   kind: ImportKind,
   format: 'csv' | 'xlsx',
 ): Promise<{ contentType: string; fileName: string; buffer: Buffer }> {
-  const fields = kind === 'clients' ? CLIENT_IMPORT_FIELDS : SUPPLIER_IMPORT_FIELDS;
-  const baseName = kind === 'clients' ? 'modelo-importacao-clientes-zinc' : 'modelo-importacao-fornecedores-zinc';
+  const fields = getFieldsForKind(kind);
+  const baseNameMap: Record<ImportKind, string> = {
+    clients: 'modelo-importacao-clientes-zinc',
+    suppliers: 'modelo-importacao-fornecedores-zinc',
+    supplies: 'modelo-importacao-insumos-zinc',
+    recipes: 'modelo-importacao-fichas-tecnicas-zinc',
+    opening_balances: 'modelo-saldos-iniciais-financeiro-zinc',
+  };
+  const sheetTitleMap: Record<ImportKind, string> = {
+    clients: 'Clientes',
+    suppliers: 'Fornecedores',
+    supplies: 'Insumos',
+    recipes: 'Fichas Tecnicas',
+    opening_balances: 'Saldos Iniciais',
+  };
+  const baseName = baseNameMap[kind];
 
   if (format === 'csv') {
     const headerLine = fields.map((f) => `"${f.label.replace(/"/g, '""')}"`).join(';');
@@ -423,7 +682,7 @@ export async function buildTemplateSpreadsheet(
 
   const workbook = new ExcelJS.Workbook();
   workbook.creator = 'ZiNC Buffet ERP';
-  const sheet = workbook.addWorksheet(kind === 'clients' ? 'Clientes' : 'Fornecedores');
+  const sheet = workbook.addWorksheet(sheetTitleMap[kind]);
 
   sheet.columns = fields.map((f) => ({
     header: f.label,
@@ -478,6 +737,14 @@ export function parseBrlToCents(rawValue: unknown): number {
   const num = Number(normalized);
   if (!Number.isFinite(num) || num < 0) return 0;
   return Math.round(num * 100);
+}
+
+export function parseDecimalInput(rawValue: unknown, fallback = 0): number {
+  const str = String(rawValue ?? '').trim();
+  if (!str) return fallback;
+  const normalized = str.replace(/\s/g, '').replace(',', '.');
+  const num = Number(normalized);
+  return Number.isFinite(num) ? num : fallback;
 }
 
 export function parseBirthDateNormalized(rawValue: unknown): string {

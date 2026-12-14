@@ -71,40 +71,40 @@ export function ErrorFallbackScreen({
         role="alert"
         className={
           compact
-            ? 'rounded-2xl border border-amber-300 bg-white p-6 shadow-sm dark:border-amber-800 dark:bg-stone-900'
-            : 'flex min-h-screen items-center justify-center bg-stone-50 p-6 dark:bg-stone-950'
+            ? 'rounded-[12px] border border-[#F59E0B]/40 bg-white p-5 shadow-[0_1px_3px_rgba(11,30,56,0.04)] dark:border-amber-800 dark:bg-slate-900'
+            : 'flex h-screen w-screen items-center justify-center overflow-y-auto bg-[#F4F7FA] p-6 dark:bg-slate-950'
         }
       >
         <div
           className={
             compact
-              ? 'space-y-5'
-              : 'w-full max-w-xl rounded-2xl border border-amber-300 bg-white p-8 shadow-sm space-y-6 dark:border-amber-800 dark:bg-stone-900'
+              ? 'space-y-4'
+              : 'w-full max-w-xl space-y-5 rounded-[12px] border border-[#F59E0B]/40 bg-white p-6 shadow-[0_1px_3px_rgba(11,30,56,0.04)] dark:border-amber-800 dark:bg-slate-900'
           }
         >
           <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
-              <ServerOff className="h-6 w-6" aria-hidden="true" />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#F59E0B]/15 text-[#B45309] dark:bg-amber-950/60 dark:text-amber-300">
+              <ServerOff className="h-5 w-5" aria-hidden="true" />
             </div>
             <div className="space-y-1">
-              <p className="text-xs font-semibold text-amber-700 dark:text-amber-400">
+              <p className="text-xs font-semibold text-[#B45309] dark:text-amber-400">
                 Problema de conexão com o servidor
               </p>
-              <h1 className="text-xl font-bold text-stone-950 dark:text-stone-50">
+              <h1 className="text-xl font-bold text-[#0B1E38] dark:text-slate-50">
                 Servidor do ZiNC Buffet inacessível no momento
               </h1>
-              <p className="text-sm text-stone-600 dark:text-stone-400">
+              <p className="text-sm text-[#64748B] dark:text-slate-400">
                 Isso não significa um defeito nos seus dados — o aplicativo apenas não conseguiu conversar com o computador servidor. Verifique se o servidor está ligado, se a rede local ou VPN está conectada ou aguarde alguns segundos se ele estiver reiniciando.
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-2.5">
             {onRetry && (
               <button
                 type="button"
                 onClick={onRetry}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-semibold text-stone-950 shadow-xs hover:bg-amber-400 whitespace-nowrap"
+                className="inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-[#0099E5] px-4 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-[#007AB8] whitespace-nowrap"
               >
                 <RefreshCw className="h-4 w-4" aria-hidden="true" />
                 <span>Tentar de novo</span>
@@ -115,7 +115,7 @@ export function ErrorFallbackScreen({
               <button
                 type="button"
                 onClick={() => void window.zincDesktop?.switchMode()}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-200 whitespace-nowrap"
+                className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-4 py-1.5 text-sm font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 whitespace-nowrap"
               >
                 <Settings2 className="h-4 w-4" aria-hidden="true" />
                 <span>Conferir endereço Servidor / Cliente</span>
@@ -126,9 +126,9 @@ export function ErrorFallbackScreen({
               type="button"
               onClick={() => void handleCopyForAi()}
               disabled={copying}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-200 whitespace-nowrap"
+              className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-4 py-1.5 text-sm font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 whitespace-nowrap"
             >
-              {copied ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
+              {copied ? <Check className="h-4 w-4 text-[#10B981]" /> : <Copy className="h-4 w-4" />}
               <span>{copied ? 'Copiado!' : 'Copiar erro para a IA'}</span>
             </button>
           </div>
@@ -142,29 +142,29 @@ export function ErrorFallbackScreen({
       role="alert"
       className={
         compact
-          ? 'rounded-2xl border border-rose-200 bg-white p-6 shadow-sm dark:border-rose-900 dark:bg-stone-900'
-          : 'flex min-h-screen items-center justify-center bg-stone-50 p-6 dark:bg-stone-950'
+          ? 'rounded-[12px] border border-red-200 bg-white p-5 shadow-[0_1px_3px_rgba(11,30,56,0.04)] dark:border-red-900 dark:bg-slate-900'
+          : 'flex h-screen w-screen items-center justify-center overflow-y-auto bg-[#F4F7FA] p-6 dark:bg-slate-950'
       }
     >
       <div
         className={
           compact
-            ? 'space-y-5'
-            : 'w-full max-w-2xl rounded-2xl border border-rose-200 bg-white p-8 shadow-sm space-y-6 dark:border-rose-900 dark:bg-stone-900'
+            ? 'space-y-4'
+            : 'w-full max-w-2xl space-y-5 rounded-[12px] border border-red-200 bg-white p-6 shadow-[0_1px_3px_rgba(11,30,56,0.04)] dark:border-red-900 dark:bg-slate-900'
         }
       >
         <div className="flex items-start gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
-            <AlertTriangle className="h-6 w-6" aria-hidden="true" />
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#EF4444]/12 text-[#EF4444] dark:bg-red-950/60 dark:text-red-300">
+            <AlertTriangle className="h-5 w-5" aria-hidden="true" />
           </div>
-          <div className="space-y-1.5">
-            <h1 className="text-xl font-bold text-stone-950 dark:text-stone-50">
+          <div className="space-y-1">
+            <h1 className="text-xl font-bold text-[#0B1E38] dark:text-slate-50">
               Algo deu errado
             </h1>
-            <p className="text-sm text-stone-600 dark:text-stone-400">
+            <p className="text-sm text-[#64748B] dark:text-slate-400">
               Esta tela encontrou um comportamento inesperado. Os seus dados gravados continuam protegidos. Clique em <strong>Copiar erro para a IA</strong> e cole a mensagem na conversa para que o problema seja corrigido com precisão.
             </p>
-            <p className="text-xs text-stone-500 dark:text-stone-400">
+            <p className="text-xs text-[#64748B] dark:text-slate-400">
               Código: <span className="font-mono font-semibold">{issue.code}</span>
               {issue.requestId ? (
                 <>
@@ -176,15 +176,15 @@ export function ErrorFallbackScreen({
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-2.5">
           <button
             type="button"
             onClick={() => void handleCopyForAi()}
             disabled={copying}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-semibold text-stone-950 shadow-xs hover:bg-amber-400 disabled:opacity-60 whitespace-nowrap"
+            className="inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-[#0099E5] px-4 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-[#007AB8] disabled:opacity-60 whitespace-nowrap"
           >
             {copied ? (
-              <Check className="h-4 w-4 text-stone-950" aria-hidden="true" />
+              <Check className="h-4 w-4 text-white" aria-hidden="true" />
             ) : (
               <Copy className="h-4 w-4" aria-hidden="true" />
             )}
@@ -200,7 +200,7 @@ export function ErrorFallbackScreen({
           <button
             type="button"
             onClick={() => setShowDetails((prev) => !prev)}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-200 whitespace-nowrap"
+            className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-1.5 text-sm font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 whitespace-nowrap"
           >
             {showDetails ? (
               <ChevronUp className="h-4 w-4" aria-hidden="true" />
@@ -214,7 +214,7 @@ export function ErrorFallbackScreen({
             <button
               type="button"
               onClick={onRetry}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-200 whitespace-nowrap"
+              className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-1.5 text-sm font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 whitespace-nowrap"
             >
               <RefreshCw className="h-4 w-4" aria-hidden="true" />
               <span>Tentar de novo</span>
@@ -225,7 +225,7 @@ export function ErrorFallbackScreen({
             <button
               type="button"
               onClick={onGoHome}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-200 whitespace-nowrap"
+              className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-1.5 text-sm font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 whitespace-nowrap"
             >
               <Home className="h-4 w-4" aria-hidden="true" />
               <span>Voltar ao início</span>
@@ -234,16 +234,16 @@ export function ErrorFallbackScreen({
         </div>
 
         {showDetails && (
-          <div className="space-y-3 rounded-2xl border border-stone-200 bg-stone-50 p-4 text-xs dark:border-stone-800 dark:bg-stone-950">
+          <div className="space-y-3 rounded-[10px] border border-[#E2E8F0] bg-[#F4F7FA] p-4 text-xs dark:border-slate-800 dark:bg-slate-950">
             <div>
-              <p className="font-semibold text-stone-800 dark:text-stone-200">
+              <p className="font-semibold text-[#0B1E38] dark:text-slate-200">
                 Resumo técnico sanitizado
               </p>
-              <p className="mt-1 font-mono text-rose-700 dark:text-rose-300 break-words">
+              <p className="mt-1 font-mono text-[#EF4444] dark:text-red-300 break-words">
                 {sanitizeDiagnosticText(issue.message)}
               </p>
             </div>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 text-stone-600 dark:text-stone-400">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 text-[#64748B] dark:text-slate-400">
               <p>
                 <strong>Tela/Rota:</strong> {issue.route}
               </p>
@@ -253,10 +253,10 @@ export function ErrorFallbackScreen({
             </div>
             {recentEvents.length > 0 && (
               <div>
-                <p className="font-semibold text-stone-800 dark:text-stone-200">
+                <p className="font-semibold text-[#0B1E38] dark:text-slate-200">
                   Últimos passos registrados
                 </p>
-                <ul className="mt-1 space-y-1 font-mono text-[11px] text-stone-600 dark:text-stone-400">
+                <ul className="mt-1 space-y-1 font-mono text-[11px] text-[#64748B] dark:text-slate-400">
                   {recentEvents.map((ev, idx) => (
                     <li key={`${ev.timestamp}-${idx}`} className="truncate">
                       [{ev.kind}] {ev.label}
@@ -268,14 +268,14 @@ export function ErrorFallbackScreen({
             )}
             {generatedMarkdown && (
               <div>
-                <p className="font-semibold text-stone-800 dark:text-stone-200">
+                <p className="font-semibold text-[#0B1E38] dark:text-slate-200">
                   Prévia do texto para a IA
                 </p>
                 <textarea
                   readOnly
                   rows={8}
                   value={generatedMarkdown}
-                  className="mt-1 w-full rounded-xl border border-stone-300 bg-white p-2.5 font-mono text-[11px] text-stone-800 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white p-2.5 font-mono text-[11px] text-[#0B1E38] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                 />
               </div>
             )}

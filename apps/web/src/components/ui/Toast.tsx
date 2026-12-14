@@ -54,28 +54,28 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div
             key={toast.id}
             role="status"
-            className="pointer-events-auto flex items-start gap-3 rounded-2xl border border-stone-200 bg-white p-4 shadow-lg dark:border-stone-700 dark:bg-stone-900"
+            className="pointer-events-auto flex items-start gap-3 rounded-[12px] border border-[#E2E8F0] bg-white p-3.5 shadow-lg dark:border-slate-700 dark:bg-slate-900"
           >
             {toast.tone === 'success' ? (
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#10B981] dark:text-[#34D399]" />
             ) : toast.tone === 'error' || toast.tone === 'warning' ? (
               <AlertCircle
                 className={`mt-0.5 h-5 w-5 shrink-0 ${
                   toast.tone === 'error'
-                    ? 'text-red-600 dark:text-red-400'
-                    : 'text-orange-600 dark:text-orange-400'
+                    ? 'text-[#EF4444] dark:text-[#F87171]'
+                    : 'text-[#F59E0B] dark:text-[#FBBF24]'
                 }`}
               />
             ) : (
-              <Info className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
+              <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#0099E5] dark:text-[#00D2FF]" />
             )}
 
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold text-stone-900 dark:text-stone-100">
+              <p className="text-sm font-semibold text-[#0B1E38] dark:text-slate-100">
                 {toast.title}
               </p>
               {toast.description && (
-                <p className="mt-0.5 text-xs text-stone-600 dark:text-stone-400">
+                <p className="mt-0.5 text-xs text-[#64748B] dark:text-slate-400">
                   {toast.description}
                 </p>
               )}
@@ -85,7 +85,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               type="button"
               onClick={() => dismiss(toast.id)}
               aria-label="Fechar aviso"
-              className="rounded-lg p-1 text-stone-400 hover:bg-stone-100 hover:text-stone-700 dark:hover:bg-stone-800"
+              className="rounded-lg p-1 text-[#64748B] hover:bg-[#F4F7FA] hover:text-[#0B1E38] dark:hover:bg-slate-800"
             >
               <X className="h-4 w-4" />
             </button>

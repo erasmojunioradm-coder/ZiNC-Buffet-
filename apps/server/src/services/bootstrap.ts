@@ -6,6 +6,40 @@ const DEFAULT_SEQUENCES = [
   { documentType: 'PROPOSAL', prefix: 'PROP-', currentValue: 0, padding: 4 },
   { documentType: 'CONTRACT', prefix: 'CONT-', currentValue: 0, padding: 4 },
   { documentType: 'RECEIPT', prefix: 'REC-', currentValue: 0, padding: 4 },
+  { documentType: 'SUPPLY', prefix: 'INS-', currentValue: 0, padding: 4 },
+  { documentType: 'RECIPE', prefix: 'FIC-', currentValue: 0, padding: 4 },
+  { documentType: 'PACKAGE', prefix: 'PAC-', currentValue: 0, padding: 4 },
+  { documentType: 'EXTRA_SERVICE', prefix: 'SRV-', currentValue: 0, padding: 4 },
+  { documentType: 'FINANCE_ENTRY', prefix: 'FIN-', currentValue: 0, padding: 4 },
+  { documentType: 'BANK_TRANSFER', prefix: 'TRF-', currentValue: 0, padding: 4 },
+  { documentType: 'STOCK_MOV', prefix: 'MOV-', currentValue: 0, padding: 5 },
+  { documentType: 'ASSET', prefix: 'PAT-', currentValue: 0, padding: 4 },
+  { documentType: 'INVENTORY', prefix: 'INV-', currentValue: 0, padding: 4 },
+  { documentType: 'REQUISITION', prefix: 'REQ-', currentValue: 0, padding: 4 },
+  { documentType: 'PURCHASE', prefix: 'CMP-', currentValue: 0, padding: 4 },
+];
+
+const DEFAULT_CHART_ACCOUNTS = [
+  { code: '1.01', name: 'Contratos de Festas e Eventos', type: 'receita', parentGroup: 'Receitas de Eventos' },
+  { code: '1.02', name: 'Sinais e Pré-reservas', type: 'receita', parentGroup: 'Receitas de Eventos' },
+  { code: '1.03', name: 'Serviços Extras e Aditivos', type: 'receita', parentGroup: 'Receitas de Eventos' },
+  { code: '1.04', name: 'Degustações e Outras Receitas', type: 'receita', parentGroup: 'Outras Receitas' },
+  { code: '2.01', name: 'Alimentos e Insumos Culinários', type: 'despesa', parentGroup: 'Custos Diretos de Buffet' },
+  { code: '2.02', name: 'Bebidas e Gelo', type: 'despesa', parentGroup: 'Custos Diretos de Buffet' },
+  { code: '2.03', name: 'Descartáveis e Embalagens', type: 'despesa', parentGroup: 'Custos Diretos de Buffet' },
+  { code: '2.04', name: 'Equipe e Diárias de Eventos', type: 'despesa', parentGroup: 'Custos Diretos de Buffet' },
+  { code: '2.05', name: 'Comissões Comerciais', type: 'despesa', parentGroup: 'Despesas Comerciais' },
+  { code: '2.06', name: 'Aluguel de Salão / Cozinha', type: 'despesa', parentGroup: 'Despesas Operacionais' },
+  { code: '2.07', name: 'Energia, Água, Gás e Internet', type: 'despesa', parentGroup: 'Despesas Operacionais' },
+  { code: '2.08', name: 'Manutenção e Utensílios', type: 'despesa', parentGroup: 'Despesas Operacionais' },
+  { code: '2.09', name: 'Marketing e Divulgação', type: 'despesa', parentGroup: 'Despesas Comerciais' },
+  { code: '2.10', name: 'Impostos e Taxas Bancárias', type: 'despesa', parentGroup: 'Despesas Financeiras e Fiscais' },
+];
+
+const DEFAULT_COST_CENTERS = [
+  { code: 'CC-ADM', name: 'Administrativo Geral', type: 'administrativo', notes: 'Estrutura, aluguel, contas fixas e gestão do ZiNC Buffet.' },
+  { code: 'CC-COZ', name: 'Cozinha e Produção', type: 'administrativo', notes: 'Compras gerais, gás, utensílios e produção culinária.' },
+  { code: 'CC-EVT', name: 'Salão e Eventos Gerais', type: 'evento_festa', notes: 'Operação de salão e eventos sem centro específico.' },
 ];
 
 export async function seedRolesPermissionsAndDefaults(prisma: PrismaClient): Promise<void> {
@@ -90,7 +124,58 @@ export async function seedRolesPermissionsAndDefaults(prisma: PrismaClient): Pro
     }
   }
 
-  // 4. Configuração inicial de recuperação/e-mail
+  // 4. Plano de contas padrão do ZiNC Buffet (cria apenas se a base estiver vazia)
+  const existingChartCount = await prisma.chartAccount.count({ where: { companyId: 'singleton' } });
+  if (existingChartCount === 0) {
+    for (const acc of DEFAULT_CHART_ACCOUNTS) {
+      await prisma.chartAccount.create({
+        data: {
+          companyId: 'singleton',
+          code: acc.code,
+          name: acc.name,
+          type: acc.type,
+          parentGroup: acc.parentGroup,
+          isSystem: true,
+          active: true,
+        },
+      });
+    }
+  }
+
+  // 5. Centros de custo iniciais
+  const existingCostCentersCount = await prisma.costCenter.count({ where: { companyId: 'singleton' } });
+  if (existingCostCentersCount === 0) {
+    for (const cc of DEFAULT_COST_CENTERS) {
+      await prisma.costCenter.create({
+        data: {
+          companyId: 'singleton',
+          code: cc.code,
+          name: cc.name,
+          type: cc.type,
+          notes: cc.notes,
+          active: true,
+        },
+      });
+    }
+  }
+
+  // 6. Caixa inicial padrão (sem saldos fictícios)
+  const existingBankCount = await prisma.bankAccount.count({ where: { companyId: 'singleton' } });
+  if (existingBankCount === 0) {
+    await prisma.bankAccount.create({
+      data: {
+        companyId: 'singleton',
+        name: 'Caixa Interno ZiNC Buffet',
+        accountType: 'caixa_fisico',
+        initialBalanceCents: 0,
+        currentBalanceCents: 0,
+        isDefault: true,
+        active: true,
+      },
+    });
+  }
+
+  // 7. Configuração inicial de recuperação/e-mail
   const recoverySetting = await prisma.setting.findUnique({
     where: { key: 'auth.recovery' },
   });

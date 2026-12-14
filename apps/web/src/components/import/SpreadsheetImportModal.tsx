@@ -50,7 +50,8 @@ interface CommitResponse {
 
 export interface SpreadsheetImportModalProps {
   open: boolean;
-  kind: 'clients' | 'suppliers';
+  kind: 'clients' | 'suppliers' | 'supplies' | 'recipes' | 'opening_balances';
+  extraCommitBody?: Record<string, unknown>;
   onClose: () => void;
   onImported: () => void;
 }
@@ -71,6 +72,7 @@ function fileToBase64(file: File): Promise<string> {
 export function SpreadsheetImportModal({
   open,
   kind,
+  extraCommitBody,
   onClose,
   onImported,
 }: SpreadsheetImportModalProps) {
@@ -88,7 +90,14 @@ export function SpreadsheetImportModal({
 
   if (!open) return null;
 
-  const titleLabel = kind === 'clients' ? 'Importar Clientes' : 'Importar Fornecedores';
+  const titleMap: Record<SpreadsheetImportModalProps['kind'], string> = {
+    clients: 'Importar Clientes',
+    suppliers: 'Importar Fornecedores',
+    supplies: 'Importar Insumos e Ingredientes',
+    recipes: 'Importar Fichas Técnicas',
+    opening_balances: 'Importar Saldos Iniciais em Aberto',
+  };
+  const titleLabel = titleMap[kind];
   const apiBase = resolveApiBaseUrl('');
 
   const resetWizard = () => {
@@ -148,6 +157,7 @@ export function SpreadsheetImportModal({
           rows: parsed.rows,
           mapping,
           skipDuplicates,
+          ...(extraCommitBody ?? {}),
         }),
       });
       setPreview(data);
@@ -172,6 +182,7 @@ export function SpreadsheetImportModal({
           rows: parsed.rows,
           mapping,
           skipDuplicates,
+          ...(extraCommitBody ?? {}),
         }),
       });
       setCommitResult(result);
@@ -212,22 +223,22 @@ export function SpreadsheetImportModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/65 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1E38]/65 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-label={titleLabel}
     >
-      <div className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-2xl dark:border-stone-800 dark:bg-stone-900">
-        <div className="flex items-center justify-between border-b border-stone-200 px-6 py-4 dark:border-stone-800">
+      <div className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-[12px] border border-[#E2E8F0] bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex items-center justify-between border-b border-[#E2E8F0] px-5 py-3.5 dark:border-slate-800">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
-              <FileSpreadsheet className="h-5 w-5" aria-hidden="true" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0099E5]/12 text-[#0099E5] dark:bg-[#0099E5]/20 dark:text-[#00D2FF]">
+              <FileSpreadsheet className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-stone-900 dark:text-stone-50">
+              <h3 className="text-base font-bold text-[#0B1E38] dark:text-slate-50">
                 {titleLabel} via Planilha (CSV ou Excel)
               </h3>
-              <p className="text-xs text-stone-500 dark:text-stone-400">
+              <p className="text-xs text-[#64748B] dark:text-slate-400">
                 Baixe a planilha modelo, mapeie as colunas, revise a pré-visualização e importe com segurança.
               </p>
             </div>
@@ -236,49 +247,49 @@ export function SpreadsheetImportModal({
             type="button"
             onClick={handleClose}
             aria-label="Fechar assistente"
-            className="rounded-lg p-2 text-stone-400 hover:bg-stone-100 hover:text-stone-700 dark:hover:bg-stone-800"
+            className="rounded-lg p-2 text-[#64748B] hover:bg-[#F4F7FA] hover:text-[#0B1E38] dark:hover:bg-slate-800"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6 space-y-6">
+        <div className="flex-1 space-y-5 overflow-y-auto p-5">
           {step === 'upload' && (
-            <div className="space-y-5">
-              <div className="rounded-2xl border border-stone-200 bg-stone-50 p-4 dark:border-stone-800 dark:bg-stone-950/60">
-                <p className="text-sm font-semibold text-stone-900 dark:text-stone-100">
+            <div className="space-y-4">
+              <div className="rounded-[12px] border border-[#E2E8F0] bg-[#F4F7FA] p-4 dark:border-slate-800 dark:bg-slate-950/60">
+                <p className="text-sm font-semibold text-[#0B1E38] dark:text-slate-100">
                   1. Baixe a planilha modelo (opcional)
                 </p>
-                <p className="mt-1 text-xs text-stone-600 dark:text-stone-400">
+                <p className="mt-1 text-xs text-[#64748B] dark:text-slate-400">
                   Já vem com as colunas corretas e uma linha de exemplo do ZiNC Buffet.
                 </p>
-                <div className="mt-3 flex flex-wrap gap-3">
+                <div className="mt-3 flex flex-wrap gap-2.5">
                   <a
                     href={`${apiBase}/api/v1/import/templates/${kind}?format=xlsx`}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100"
+                    className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-1.5 text-sm font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                   >
-                    <Download className="h-4 w-4 text-amber-600" aria-hidden="true" />
+                    <Download className="h-4 w-4 text-[#0099E5]" aria-hidden="true" />
                     <span>Baixar modelo Excel (.xlsx)</span>
                   </a>
                   <a
                     href={`${apiBase}/api/v1/import/templates/${kind}?format=csv`}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100"
+                    className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-1.5 text-sm font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                   >
-                    <Download className="h-4 w-4 text-stone-600" aria-hidden="true" />
+                    <Download className="h-4 w-4 text-[#64748B]" aria-hidden="true" />
                     <span>Baixar modelo CSV (.csv)</span>
                   </a>
                 </div>
               </div>
 
-              <div className="rounded-2xl border-2 border-dashed border-stone-300 p-8 text-center dark:border-stone-700">
-                <Upload className="mx-auto h-10 w-10 text-amber-600" aria-hidden="true" />
-                <p className="mt-3 text-sm font-semibold text-stone-900 dark:text-stone-100">
+              <div className="rounded-[12px] border-2 border-dashed border-[#CBD5E1] p-7 text-center dark:border-slate-700">
+                <Upload className="mx-auto h-9 w-9 text-[#0099E5]" aria-hidden="true" />
+                <p className="mt-3 text-sm font-semibold text-[#0B1E38] dark:text-slate-100">
                   2. Envie sua planilha preenchida (.xlsx ou .csv)
                 </p>
-                <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+                <p className="mt-1 text-xs text-[#64748B] dark:text-slate-400">
                   Até 2.000 linhas por vez. Se os nomes das colunas forem diferentes, você poderá mapear na próxima etapa.
                 </p>
-                <label className="mt-4 inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-semibold text-stone-950 hover:bg-amber-400">
+                <label className="mt-4 inline-flex min-h-[38px] cursor-pointer items-center gap-2 rounded-lg bg-[#0099E5] px-4 py-1.5 text-sm font-semibold text-white hover:bg-[#007AB8]">
                   <Upload className="h-4 w-4" aria-hidden="true" />
                   <span>{parsing ? 'Lendo planilha...' : 'Selecionar arquivo'}</span>
                   <input
@@ -294,20 +305,20 @@ export function SpreadsheetImportModal({
           )}
 
           {step === 'mapping' && parsed && (
-            <div className="space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 px-4 py-3 dark:border-amber-900 dark:bg-amber-950/30">
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-[#0099E5]/30 bg-[#0099E5]/8 px-4 py-3 dark:border-slate-700 dark:bg-slate-800/50">
                 <div>
-                  <p className="text-sm font-semibold text-stone-900 dark:text-stone-100">
+                  <p className="text-sm font-semibold text-[#0B1E38] dark:text-slate-100">
                     Arquivo: {fileName}
                   </p>
-                  <p className="text-xs text-stone-600 dark:text-stone-400">
+                  <p className="text-xs text-[#64748B] dark:text-slate-400">
                     {parsed.totalRows} linha(s) encontrada(s) · {parsed.headers.length} coluna(s)
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={resetWizard}
-                  className="text-xs font-semibold text-amber-800 hover:underline dark:text-amber-300"
+                  className="text-xs font-semibold text-[#0099E5] hover:underline dark:text-[#00D2FF]"
                 >
                   Trocar arquivo
                 </button>
@@ -317,21 +328,21 @@ export function SpreadsheetImportModal({
                 {parsed.fields.map((field) => (
                   <div
                     key={field.key}
-                    className="rounded-xl border border-stone-200 bg-stone-50/50 p-3 dark:border-stone-800 dark:bg-stone-950/50"
+                    className="rounded-lg border border-[#E2E8F0] bg-[#F4F7FA] p-3 dark:border-slate-800 dark:bg-slate-950/50"
                   >
-                    <label className="mb-1 flex items-center justify-between text-xs font-semibold text-stone-800 dark:text-stone-200">
+                    <label className="mb-1 flex items-center justify-between text-xs font-semibold text-[#0B1E38] dark:text-slate-200">
                       <span>
                         {field.label}
                         {field.required ? ' *' : ''}
                       </span>
-                      <span className="font-normal text-stone-400">Ex.: {field.example}</span>
+                      <span className="font-normal text-[#64748B]">Ex.: {field.example}</span>
                     </label>
                     <select
                       value={mapping[field.key] ?? ''}
                       onChange={(e) =>
                         setMapping((prev) => ({ ...prev, [field.key]: e.target.value }))
                       }
-                      className="min-h-[40px] w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100"
+                      className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-sm text-[#0B1E38] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                     >
                       <option value="">-- Ignorar campo --</option>
                       {parsed.headers.map((header) => (
@@ -344,15 +355,15 @@ export function SpreadsheetImportModal({
                 ))}
               </div>
 
-              <label className="flex items-center gap-2.5 text-sm text-stone-800 dark:text-stone-200">
+              <label className="flex items-center gap-2.5 text-sm text-[#0B1E38] dark:text-slate-200">
                 <input
                   type="checkbox"
                   checked={skipDuplicates}
                   onChange={(e) => setSkipDuplicates(e.target.checked)}
-                  className="h-4 w-4 rounded border-stone-300 accent-amber-500"
+                  className="h-4 w-4 rounded border-[#CBD5E1] accent-[#0099E5]"
                 />
                 <span>
-                  Ignorar automaticamente linhas com CPF/CNPJ ou telefone já cadastrado no ZiNC Buffet
+                  Ignorar automaticamente registros duplicados já cadastrados no ZiNC Buffet
                 </span>
               </label>
             </div>
@@ -361,34 +372,34 @@ export function SpreadsheetImportModal({
           {step === 'preview' && preview && (
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <div className="rounded-xl border border-stone-200 p-3 dark:border-stone-800">
-                  <p className="text-xs text-stone-500">Total lido</p>
-                  <p className="text-xl font-bold tabular-nums text-stone-900 dark:text-stone-100">
+                <div className="rounded-lg border border-[#E2E8F0] p-3 dark:border-slate-800">
+                  <p className="text-xs text-[#64748B]">Total lido</p>
+                  <p className="text-xl font-bold tabular-nums text-[#0B1E38] dark:text-slate-100">
                     {preview.total}
                   </p>
                 </div>
-                <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3 dark:border-emerald-900 dark:bg-emerald-950/30">
-                  <p className="text-xs text-emerald-700 dark:text-emerald-300">Prontos</p>
-                  <p className="text-xl font-bold tabular-nums text-emerald-800 dark:text-emerald-200">
+                <div className="rounded-lg border border-[#10B981]/30 bg-[#10B981]/8 p-3 dark:border-emerald-900 dark:bg-emerald-950/30">
+                  <p className="text-xs text-[#059669] dark:text-emerald-300">Prontos</p>
+                  <p className="text-xl font-bold tabular-nums text-[#059669] dark:text-emerald-200">
                     {preview.validCount}
                   </p>
                 </div>
-                <div className="rounded-xl border border-amber-200 bg-amber-50/50 p-3 dark:border-amber-900 dark:bg-amber-950/30">
-                  <p className="text-xs text-amber-800 dark:text-amber-300">Duplicados</p>
-                  <p className="text-xl font-bold tabular-nums text-amber-900 dark:text-amber-200">
+                <div className="rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3 dark:border-amber-900 dark:bg-amber-950/30">
+                  <p className="text-xs text-[#B45309] dark:text-amber-300">Duplicados</p>
+                  <p className="text-xl font-bold tabular-nums text-[#B45309] dark:text-amber-200">
                     {preview.duplicateCount}
                   </p>
                 </div>
-                <div className="rounded-xl border border-red-200 bg-red-50/50 p-3 dark:border-red-900 dark:bg-red-950/30">
-                  <p className="text-xs text-red-700 dark:text-red-300">Com erro</p>
-                  <p className="text-xl font-bold tabular-nums text-red-800 dark:text-red-200">
+                <div className="rounded-lg border border-[#EF4444]/30 bg-[#EF4444]/8 p-3 dark:border-red-900 dark:bg-red-950/30">
+                  <p className="text-xs text-[#DC2626] dark:text-red-300">Com erro</p>
+                  <p className="text-xl font-bold tabular-nums text-[#DC2626] dark:text-red-200">
                     {preview.errorCount}
                   </p>
                 </div>
               </div>
 
               {(preview.errorCount > 0 || preview.duplicateCount > 0) && (
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-950 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-200">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-4 py-2.5 text-xs text-[#92400E] dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-200">
                   <div className="flex items-center gap-2">
                     <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>
@@ -411,7 +422,7 @@ export function SpreadsheetImportModal({
                           })),
                       )
                     }
-                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-amber-400 bg-white px-3 py-1 font-semibold text-amber-900 hover:bg-amber-100 dark:bg-stone-900 dark:text-amber-200"
+                    className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1 font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                   >
                     <Download className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Baixar relatório de erros</span>
@@ -419,22 +430,22 @@ export function SpreadsheetImportModal({
                 </div>
               )}
 
-              <div className="max-h-72 overflow-auto rounded-xl border border-stone-200 dark:border-stone-800">
+              <div className="max-h-72 overflow-auto rounded-lg border border-[#E2E8F0] dark:border-slate-800">
                 <table className="w-full border-collapse text-left text-xs">
-                  <thead className="bg-stone-50 text-stone-600 dark:bg-stone-950 dark:text-stone-300">
+                  <thead className="sticky top-0 bg-[#F4F7FA] text-[#64748B] dark:bg-slate-950 dark:text-slate-300">
                     <tr>
                       <th className="px-3 py-2">Linha</th>
-                      <th className="px-3 py-2">Nome / Empresa</th>
-                      <th className="px-3 py-2">Documento</th>
+                      <th className="px-3 py-2">Nome / Descrição</th>
+                      <th className="px-3 py-2">Código / Documento</th>
                       <th className="px-3 py-2">Situação</th>
                       <th className="px-3 py-2">Observação</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-100 dark:divide-stone-800">
+                  <tbody className="divide-y divide-[#E2E8F0] dark:divide-slate-800">
                     {preview.rows.slice(0, 100).map((row) => (
                       <tr key={row.rowNumber}>
                         <td className="px-3 py-2 tabular-nums">{row.rowNumber}</td>
-                        <td className="px-3 py-2 font-medium">
+                        <td className="px-3 py-2 font-medium text-[#0B1E38] dark:text-slate-100">
                           {String(row.data.fullName || row.data.companyName || '-')}
                         </td>
                         <td className="px-3 py-2 tabular-nums">
@@ -458,7 +469,7 @@ export function SpreadsheetImportModal({
                             }
                           />
                         </td>
-                        <td className="px-3 py-2 text-stone-600 dark:text-stone-400">
+                        <td className="px-3 py-2 text-[#64748B] dark:text-slate-400">
                           {row.errors.join('; ') || 'Pronto para importar'}
                         </td>
                       </tr>
@@ -470,15 +481,15 @@ export function SpreadsheetImportModal({
           )}
 
           {step === 'done' && commitResult && (
-            <div className="space-y-4 rounded-2xl border border-emerald-200 bg-emerald-50/50 p-6 text-center dark:border-emerald-900 dark:bg-emerald-950/20">
-              <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" aria-hidden="true" />
-              <h4 className="text-lg font-bold text-stone-900 dark:text-stone-50">
+            <div className="space-y-4 rounded-[12px] border border-[#10B981]/30 bg-[#10B981]/8 p-6 text-center dark:border-emerald-900 dark:bg-emerald-950/20">
+              <CheckCircle2 className="mx-auto h-11 w-11 text-[#10B981]" aria-hidden="true" />
+              <h4 className="text-lg font-bold text-[#0B1E38] dark:text-slate-50">
                 Importação concluída!
               </h4>
-              <p className="text-sm text-stone-700 dark:text-stone-300">
-                <strong>{commitResult.importedCount}</strong> registro(s) importado(s),{' '}
-                <strong>{commitResult.skippedDuplicates}</strong> duplicado(s) ignorado(s) e{' '}
-                <strong>{commitResult.errorCount}</strong> linha(s) não importada(s).
+              <p className="text-sm text-[#64748B] dark:text-slate-300">
+                <strong className="text-[#0B1E38] dark:text-white">{commitResult.importedCount}</strong> registro(s) importado(s),{' '}
+                <strong className="text-[#0B1E38] dark:text-white">{commitResult.skippedDuplicates}</strong> duplicado(s) ignorado(s) e{' '}
+                <strong className="text-[#0B1E38] dark:text-white">{commitResult.errorCount}</strong> linha(s) não importada(s).
               </p>
 
               {commitResult.errors.length > 0 && (
@@ -495,7 +506,7 @@ export function SpreadsheetImportModal({
                         })),
                       )
                     }
-                    className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-xs font-semibold text-stone-800 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100"
+                    className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-4 py-1.5 text-xs font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                   >
                     <Download className="h-4 w-4" aria-hidden="true" />
                     <span>Baixar relatório de erros</span>
@@ -506,22 +517,22 @@ export function SpreadsheetImportModal({
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-stone-200 px-6 py-4 dark:border-stone-800">
+        <div className="flex items-center justify-between border-t border-[#E2E8F0] px-5 py-3.5 dark:border-slate-800">
           <button
             type="button"
             onClick={handleClose}
-            className="min-h-[44px] rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200"
+            className="min-h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-4 py-1.5 text-sm font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
           >
             {step === 'done' ? 'Fechar' : 'Cancelar'}
           </button>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             {step === 'mapping' && (
               <button
                 type="button"
                 onClick={handleGeneratePreview}
                 disabled={previewing}
-                className="min-h-[44px] rounded-xl bg-amber-500 px-5 py-2 text-sm font-semibold text-stone-950 hover:bg-amber-400 disabled:opacity-60"
+                className="min-h-[38px] rounded-lg bg-[#0099E5] px-4 py-1.5 text-sm font-semibold text-white hover:bg-[#007AB8] disabled:opacity-60"
               >
                 {previewing ? 'Validando linhas...' : 'Pré-visualizar e validar'}
               </button>
@@ -532,7 +543,7 @@ export function SpreadsheetImportModal({
                 <button
                   type="button"
                   onClick={() => setStep('mapping')}
-                  className="min-h-[44px] rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200"
+                  className="min-h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-4 py-1.5 text-sm font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                 >
                   Voltar ao mapeamento
                 </button>
@@ -540,7 +551,7 @@ export function SpreadsheetImportModal({
                   type="button"
                   onClick={handleCommit}
                   disabled={committing || (preview.validCount === 0 && skipDuplicates)}
-                  className="min-h-[44px] rounded-xl bg-amber-500 px-5 py-2 text-sm font-semibold text-stone-950 hover:bg-amber-400 disabled:opacity-50"
+                  className="min-h-[38px] rounded-lg bg-[#0099E5] px-4 py-1.5 text-sm font-semibold text-white hover:bg-[#007AB8] disabled:opacity-50"
                 >
                   {committing
                     ? 'Importando...'

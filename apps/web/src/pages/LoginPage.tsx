@@ -89,202 +89,204 @@ export function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-stone-50 px-4 py-10 text-stone-900 dark:bg-stone-950 dark:text-stone-100">
-      <div className="w-full max-w-md space-y-6">
-        <div className="flex flex-col items-center text-center">
-          {companySummary?.logoDataUrl ? (
-            <img
-              src={companySummary.logoDataUrl}
-              alt={companySummary.tradeName}
-              className="h-16 w-16 rounded-2xl border border-stone-200 object-cover shadow-sm dark:border-stone-800"
-            />
-          ) : (
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-2xl font-extrabold text-stone-950 shadow-sm">
-              Z
-            </div>
-          )}
-          <h1 className="mt-4 text-2xl font-bold tracking-tight text-stone-950 dark:text-stone-50">
-            {companySummary?.tradeName || 'ZiNC Buffet'}
-          </h1>
-          <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
-            {mode === 'signin'
-              ? 'Entre com sua conta de acesso do Buffet'
-              : 'Recuperação de acesso com segurança'}
-          </p>
-        </div>
-
-        <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900">
-          {errorMsg && (
-            <div
-              role="alert"
-              className="mb-4 flex items-start gap-2.5 rounded-xl border border-rose-300 bg-rose-50 p-3 text-xs font-medium text-rose-900 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-200"
-            >
-              <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
-              <span>{errorMsg}</span>
-            </div>
-          )}
-
-          {mode === 'signin' ? (
-            <form onSubmit={handleLogin} className="space-y-4">
-              <FormField label="E-mail" htmlFor="login-email" required>
-                <div className="relative">
-                  <Mail
-                    className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400"
-                    aria-hidden="true"
-                  />
-                  <input
-                    id="login-email"
-                    type="email"
-                    autoComplete="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="seu.email@zincbuffet.com.br"
-                    className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white pl-10 pr-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
-                  />
-                </div>
-              </FormField>
-
-              <FormField label="Senha" htmlFor="login-password" required>
-                <div className="relative">
-                  <Lock
-                    className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400"
-                    aria-hidden="true"
-                  />
-                  <input
-                    id="login-password"
-                    type={showPassword ? 'text' : 'password'}
-                    autoComplete="current-password"
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Digite sua senha"
-                    className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white pl-10 pr-11 text-sm dark:border-stone-700 dark:bg-stone-950"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword((prev) => !prev)}
-                    aria-label={showPassword ? 'Ocultar senha' : 'Ver senha'}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-stone-500 hover:bg-stone-100 dark:hover:bg-stone-800"
-                  >
-                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                  </button>
-                </div>
-              </FormField>
-
-              <div className="flex items-center justify-end">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setErrorMsg(null);
-                    setResetEmail(email);
-                    setMode('forgot');
-                  }}
-                  className="text-xs font-semibold text-amber-700 hover:text-orange-600 dark:text-amber-400"
-                >
-                  Esqueci minha senha
-                </button>
+    <div className="flex h-screen w-screen flex-col overflow-hidden bg-[#F4F7FA] text-[#0B1E38] dark:bg-slate-950 dark:text-slate-100">
+      <div className="flex flex-1 items-center justify-center overflow-y-auto px-4 py-6">
+        <div className="w-full max-w-md space-y-5">
+          <div className="flex flex-col items-center text-center">
+            {companySummary?.logoDataUrl ? (
+              <img
+                src={companySummary.logoDataUrl}
+                alt={companySummary.tradeName}
+                className="h-14 w-14 rounded-[12px] border border-[#E2E8F0] object-cover shadow-xs dark:border-slate-800"
+              />
+            ) : (
+              <div className="flex h-12 w-12 items-center justify-center rounded-[12px] bg-[#0B1E38] text-xl font-extrabold text-[#00D2FF] shadow-xs">
+                Z
               </div>
+            )}
+            <h1 className="mt-3 text-2xl font-bold tracking-tight text-[#0B1E38] dark:text-slate-50">
+              {companySummary?.tradeName || 'ZiNC Buffet'}
+            </h1>
+            <p className="mt-1 text-sm text-[#64748B] dark:text-slate-400">
+              {mode === 'signin'
+                ? 'Entre com sua conta de acesso do Buffet'
+                : 'Recuperação de acesso com segurança'}
+            </p>
+          </div>
 
-              <button
-                type="submit"
-                disabled={loading}
-                className="min-h-[44px] w-full rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-semibold text-stone-950 shadow-xs hover:bg-amber-400 disabled:opacity-60"
+          <div className="rounded-[12px] border border-[#E2E8F0] bg-white p-6 shadow-[0_1px_3px_rgba(11,30,56,0.04)] dark:border-slate-800 dark:bg-slate-900">
+            {errorMsg && (
+              <div
+                role="alert"
+                className="mb-4 flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 p-3 text-xs font-medium text-red-800 dark:border-red-900 dark:bg-red-950/60 dark:text-red-200"
               >
-                {loading ? 'Entrando...' : 'Entrar no ZiNC Buffet'}
-              </button>
-            </form>
-          ) : (
-            <div className="space-y-4">
-              <InlineHelp text="Como o ZiNC Buffet pode funcionar offline, a redefinição de senha funciona com segurança: o Dono ou Administrador valida sua identidade e gera um código temporário de uso único (ou senha provisória). Se o envio por e-mail estiver configurado, você também pode solicitar instruções." />
+                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{errorMsg}</span>
+              </div>
+            )}
 
-              {resetFeedback && (
-                <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-relaxed text-amber-950 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-200">
-                  {resetFeedback}
-                </div>
-              )}
-
-              <form onSubmit={handleCompleteTokenReset} className="space-y-4">
-                <FormField label="Seu e-mail de acesso" htmlFor="reset-email" required>
-                  <input
-                    id="reset-email"
-                    type="email"
-                    required
-                    value={resetEmail}
-                    onChange={(e) => setResetEmail(e.target.value)}
-                    placeholder="seu.email@zincbuffet.com.br"
-                    className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
-                  />
+            {mode === 'signin' ? (
+              <form onSubmit={handleLogin} className="space-y-4">
+                <FormField label="E-mail" htmlFor="login-email" required>
+                  <div className="relative">
+                    <Mail
+                      className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]"
+                      aria-hidden="true"
+                    />
+                    <input
+                      id="login-email"
+                      type="email"
+                      autoComplete="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="seu.email@zincbuffet.com.br"
+                      className="min-h-[40px] w-full rounded-lg border border-[#CBD5E1] bg-white pl-10 pr-3.5 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                    />
+                  </div>
                 </FormField>
 
-                <button
-                  type="button"
-                  onClick={handleForgotNotice}
-                  disabled={loading}
-                  className="min-h-[40px] w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-xs font-semibold text-stone-800 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-200"
-                >
-                  Verificar orientação / solicitar por e-mail
-                </button>
-
-                <div className="border-t border-stone-200 pt-4 dark:border-stone-800 space-y-3">
-                  <p className="text-xs font-semibold text-stone-700 dark:text-stone-300">
-                    Já recebeu um código de uso único do Dono?
-                  </p>
-
-                  <FormField label="Código de uso único" htmlFor="reset-token" required>
-                    <div className="relative">
-                      <KeyRound
-                        className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400"
-                        aria-hidden="true"
-                      />
-                      <input
-                        id="reset-token"
-                        type="text"
-                        required
-                        value={resetToken}
-                        onChange={(e) => setResetToken(e.target.value.toUpperCase())}
-                        placeholder="Ex.: ABCD-2345"
-                        className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white pl-10 pr-3.5 text-sm font-mono uppercase dark:border-stone-700 dark:bg-stone-950"
-                      />
-                    </div>
-                  </FormField>
-
-                  <FormField label="Nova senha (mín. 8 caracteres)" htmlFor="reset-new-pass" required>
+                <FormField label="Senha" htmlFor="login-password" required>
+                  <div className="relative">
+                    <Lock
+                      className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]"
+                      aria-hidden="true"
+                    />
                     <input
-                      id="reset-new-pass"
-                      type="password"
+                      id="login-password"
+                      type={showPassword ? 'text' : 'password'}
+                      autoComplete="current-password"
                       required
-                      minLength={8}
-                      value={resetNewPassword}
-                      onChange={(e) => setResetNewPassword(e.target.value)}
-                      placeholder="Digite a nova senha"
-                      className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="Digite sua senha"
+                      className="min-h-[40px] w-full rounded-lg border border-[#CBD5E1] bg-white pl-10 pr-11 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      aria-label={showPassword ? 'Ocultar senha' : 'Ver senha'}
+                      className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#64748B] hover:bg-[#F4F7FA] dark:hover:bg-slate-800"
+                    >
+                      {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </button>
+                  </div>
+                </FormField>
+
+                <div className="flex items-center justify-end">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setErrorMsg(null);
+                      setResetEmail(email);
+                      setMode('forgot');
+                    }}
+                    className="text-xs font-semibold text-[#0099E5] hover:text-[#007AB8] dark:text-[#00D2FF]"
+                  >
+                    Esqueci minha senha
+                  </button>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="min-h-[40px] w-full rounded-lg bg-[#0099E5] px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-[#007AB8] disabled:opacity-60"
+                >
+                  {loading ? 'Entrando...' : 'Entrar no ZiNC Buffet'}
+                </button>
+              </form>
+            ) : (
+              <div className="space-y-4">
+                <InlineHelp text="Como o ZiNC Buffet pode funcionar offline, a redefinição de senha funciona com segurança: o Dono ou Administrador valida sua identidade e gera um código temporário de uso único (ou senha provisória). Se o envio por e-mail estiver configurado, você também pode solicitar instruções." />
+
+                {resetFeedback && (
+                  <div className="rounded-lg border border-[#0099E5]/30 bg-[#0099E5]/8 p-3 text-xs leading-relaxed text-[#0B1E38] dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-200">
+                    {resetFeedback}
+                  </div>
+                )}
+
+                <form onSubmit={handleCompleteTokenReset} className="space-y-4">
+                  <FormField label="Seu e-mail de acesso" htmlFor="reset-email" required>
+                    <input
+                      id="reset-email"
+                      type="email"
+                      required
+                      value={resetEmail}
+                      onChange={(e) => setResetEmail(e.target.value)}
+                      placeholder="seu.email@zincbuffet.com.br"
+                      className="min-h-[40px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                     />
                   </FormField>
 
                   <button
-                    type="submit"
+                    type="button"
+                    onClick={handleForgotNotice}
                     disabled={loading}
-                    className="min-h-[44px] w-full rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-semibold text-stone-950 shadow-xs hover:bg-amber-400 disabled:opacity-60"
+                    className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
                   >
-                    {loading ? 'Validando código...' : 'Redefinir senha'}
+                    Verificar orientação / solicitar por e-mail
                   </button>
-                </div>
-              </form>
 
-              <button
-                type="button"
-                onClick={() => {
-                  setErrorMsg(null);
-                  setMode('signin');
-                }}
-                className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 text-xs font-semibold text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Voltar para o login</span>
-              </button>
-            </div>
-          )}
+                  <div className="space-y-3 border-t border-[#E2E8F0] pt-4 dark:border-slate-800">
+                    <p className="text-xs font-semibold text-[#0B1E38] dark:text-slate-300">
+                      Já recebeu um código de uso único do Dono?
+                    </p>
+
+                    <FormField label="Código de uso único" htmlFor="reset-token" required>
+                      <div className="relative">
+                        <KeyRound
+                          className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]"
+                          aria-hidden="true"
+                        />
+                        <input
+                          id="reset-token"
+                          type="text"
+                          required
+                          value={resetToken}
+                          onChange={(e) => setResetToken(e.target.value.toUpperCase())}
+                          placeholder="Ex.: ABCD-2345"
+                          className="min-h-[40px] w-full rounded-lg border border-[#CBD5E1] bg-white pl-10 pr-3.5 text-sm font-mono uppercase text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                        />
+                      </div>
+                    </FormField>
+
+                    <FormField label="Nova senha (mín. 8 caracteres)" htmlFor="reset-new-pass" required>
+                      <input
+                        id="reset-new-pass"
+                        type="password"
+                        required
+                        minLength={8}
+                        value={resetNewPassword}
+                        onChange={(e) => setResetNewPassword(e.target.value)}
+                        placeholder="Digite a nova senha"
+                        className="min-h-[40px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                      />
+                    </FormField>
+
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      className="min-h-[40px] w-full rounded-lg bg-[#0099E5] px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-[#007AB8] disabled:opacity-60"
+                    >
+                      {loading ? 'Validando código...' : 'Redefinir senha'}
+                    </button>
+                  </div>
+                </form>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setErrorMsg(null);
+                    setMode('signin');
+                  }}
+                  className="inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 text-xs font-semibold text-[#64748B] hover:text-[#0B1E38] dark:text-slate-400 dark:hover:text-slate-100"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Voltar para o login</span>
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>

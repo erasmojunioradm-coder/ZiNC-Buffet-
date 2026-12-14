@@ -9,6 +9,9 @@ Este arquivo centraliza o registro técnico de cada etapa concluída do **ZiNC B
 - [ETAPA 03 — Cadastro da empresa, login, recuperação de senha, perfis e auditoria](docs/registro/etapa-03-empresa-auth-perfis.md) — Concluída
 - [ETAPA 04 — Diagnóstico de erros com "Copiar para a IA"](docs/registro/etapa-04-diagnostico-erros.md) — Concluída
 - [ETAPA 05 — Cadastros de pessoas (clientes, fornecedores, equipe, consultores, anexos e importação)](docs/registro/etapa-05-cadastros-pessoas.md) — Concluída
+- [ETAPA 06 — Insumos, fichas técnicas, cardápios e serviços do Buffet](docs/registro/etapa-06-insumos-cardapios.md) — Concluída
+- [ETAPA 07 — Financeiro base (Contas e fluxo)](docs/registro/etapa-07-financeiro-base.md) — Concluída
+- [ETAPA 08 — Estoque, compras e inventário](docs/registro/etapa-08-estoque-compras-inventario.md) — Concluída
 
 ## Documentos vivos complementares
 

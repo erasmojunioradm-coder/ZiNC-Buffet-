@@ -2,9 +2,12 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { CompanySettingsTab } from '../components/admin/CompanySettingsTab';
 import { DiagnosticsTab } from '../components/admin/DiagnosticsTab';
 import { UsersAndRolesTab } from '../components/admin/UsersAndRolesTab';
+import { MenuAndCulinaryHub } from '../components/culinary/MenuAndCulinaryHub';
 import { ErrorBoundary } from '../components/diagnostics/ErrorBoundary';
+import { FinanceHub } from '../components/finance/FinanceHub';
+import { InventoryHub } from '../components/inventory/InventoryHub';
+import { PurchasesAndSuppliersHub } from '../components/inventory/PurchasesAndSuppliersHub';
 import { ClientsTab } from '../components/people/ClientsTab';
-import { SuppliersTab } from '../components/people/SuppliersTab';
 import { TeamAndConsultantsTab } from '../components/people/TeamAndConsultantsTab';
 import {
   EmptyState,
@@ -47,7 +50,7 @@ function PlannedModuleTabContent({ item }: { item: MenuRegistryItem }) {
             <button
               type="button"
               onClick={() => navigate('/administracao?aba=design-system')}
-              className="min-h-[44px] rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100"
+              className="min-h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-4 py-1.5 text-sm font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
             >
               Abrir Design System
             </button>
@@ -87,8 +90,11 @@ export function HubPage({
     if (item.id === 'inicio') content = <HomePage embedded />;
     else if (item.id === 'onde-fica') content = <HelpDirectoryPage embedded />;
     else if (item.id === 'clientes') content = <ClientsTab />;
-    else if (item.id === 'compras-fornecedores') content = <SuppliersTab />;
+    else if (item.id === 'cardapios-fichas') content = <MenuAndCulinaryHub />;
+    else if (item.id === 'insumos-estoque') content = <InventoryHub />;
+    else if (item.id === 'compras-fornecedores') content = <PurchasesAndSuppliersHub />;
     else if (item.id === 'equipe-escalas') content = <TeamAndConsultantsTab />;
+    else if (item.id === 'contas-fluxo') content = <FinanceHub />;
     else if (item.id === 'dados-empresa') content = <CompanySettingsTab />;
     else if (item.id === 'usuarios-perfis') content = <UsersAndRolesTab />;
     else if (item.id === 'diagnostico-backup') content = <DiagnosticsTab />;
@@ -115,7 +121,7 @@ export function HubPage({
   }));
 
   return (
-    <div className="space-y-6">
+    <div className="flex min-h-0 flex-1 flex-col gap-3">
       <PageHeader
         breadcrumbs={
           hubId === 'inicio'
@@ -135,6 +141,7 @@ export function HubPage({
           items={tabItems}
           activeId={activeTabItem?.tabId ?? tabItems[0]!.id}
           onChange={handleTabChange}
+          fillViewport
         />
       ) : (
         <SectionCard>

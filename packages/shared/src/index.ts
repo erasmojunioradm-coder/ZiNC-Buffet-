@@ -6,4 +6,7 @@ export * from './errors.js';
 export * from './permissions.js';
 export * from './schemas.js';
 export * from './people.js';
+export * from './culinary.js';
+export * from './finance.js';
+export * from './inventory.js';
 export * from './diagnostics.js';

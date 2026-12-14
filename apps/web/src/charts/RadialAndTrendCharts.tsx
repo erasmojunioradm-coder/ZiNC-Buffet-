@@ -92,7 +92,7 @@ export function DonutPieChart({
                   x={cx}
                   y={cy - 4}
                   textAnchor="middle"
-                  className="fill-stone-500 dark:fill-stone-400 text-[11px]"
+                  className="fill-slate-500 dark:fill-slate-400 text-[11px]"
                 >
                   {activeIndex !== null ? slices[activeIndex]?.label : 'Total'}
                 </text>
@@ -100,7 +100,7 @@ export function DonutPieChart({
                   x={cx}
                   y={cy + 16}
                   textAnchor="middle"
-                  className="fill-stone-900 dark:fill-stone-100 text-sm font-bold"
+                  className="fill-slate-900 dark:fill-slate-100 text-sm font-bold"
                 >
                   {activeIndex !== null
                     ? formatValue(slices[activeIndex]?.value ?? 0)
@@ -111,24 +111,24 @@ export function DonutPieChart({
           </svg>
         </div>
 
-        <ul className="sm:col-span-6 space-y-2.5 text-xs">
+        <ul className="sm:col-span-6 space-y-2 text-xs">
           {slices.map((slice, idx) => (
             <li
               key={slice.label}
               onMouseEnter={() => setActiveIndex(idx)}
               onMouseLeave={() => setActiveIndex(null)}
-              className="flex items-center justify-between gap-3 rounded-lg px-2 py-1 hover:bg-stone-50 dark:hover:bg-stone-800/70"
+              className="flex items-center justify-between gap-3 rounded-lg px-2 py-1 hover:bg-[#F4F7FA] dark:hover:bg-slate-800/70"
             >
-              <span className="flex items-center gap-2 min-w-0">
+              <span className="flex min-w-0 items-center gap-2">
                 <span
                   className="h-3 w-3 shrink-0 rounded-xs"
                   style={{ backgroundColor: slice.color }}
                 />
-                <span className="truncate font-medium text-stone-800 dark:text-stone-200">
+                <span className="truncate font-medium text-[#0B1E38] dark:text-slate-200">
                   {slice.label}
                 </span>
               </span>
-              <span className="tabular-nums font-semibold text-stone-700 dark:text-stone-300 shrink-0">
+              <span className="shrink-0 font-semibold tabular-nums text-[#64748B] dark:text-slate-300">
                 {formatValue(slice.value)} ({slice.pct}%)
               </span>
             </li>
@@ -190,14 +190,14 @@ export function LineChart({
       <div className="relative">
         <svg
           viewBox={`0 0 ${width} ${height}`}
-          className="w-full h-auto overflow-visible"
+          className="h-auto w-full overflow-visible"
           role="img"
           aria-label={title}
         >
           <defs>
-            <linearGradient id="zincAmberArea" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#f59e0b" stopOpacity="0.35" />
-              <stop offset="100%" stopColor="#f59e0b" stopOpacity="0.02" />
+            <linearGradient id="zincOmieArea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#0099E5" stopOpacity="0.32" />
+              <stop offset="100%" stopColor="#0099E5" stopOpacity="0.02" />
             </linearGradient>
           </defs>
 
@@ -211,19 +211,19 @@ export function LineChart({
                 x2={width - pad.right}
                 y2={y}
                 stroke="currentColor"
-                className="text-stone-200 dark:text-stone-800"
+                className="text-slate-200 dark:text-slate-800"
                 strokeDasharray="3 3"
               />
             );
           })}
 
-          {areaGradient && areaPath && <path d={areaPath} fill="url(#zincAmberArea)" />}
+          {areaGradient && areaPath && <path d={areaPath} fill="url(#zincOmieArea)" />}
 
           {linePath && (
             <path
               d={linePath}
               fill="none"
-              stroke="#f59e0b"
+              stroke="#0099E5"
               strokeWidth="3"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -241,7 +241,7 @@ export function LineChart({
                 cx={pt.x}
                 cy={pt.y}
                 r={hoveredIdx === idx ? 7 : 5}
-                fill="#ea580c"
+                fill="#007AB8"
                 stroke="#ffffff"
                 strokeWidth="2"
               />
@@ -249,7 +249,7 @@ export function LineChart({
                 x={pt.x}
                 y={pt.y - 11}
                 textAnchor="middle"
-                className="fill-stone-700 dark:fill-stone-300 text-[11px] font-semibold"
+                className="fill-slate-700 dark:fill-slate-300 text-[11px] font-semibold"
               >
                 {formatValue(pt.value)}
               </text>
@@ -257,7 +257,7 @@ export function LineChart({
                 x={pt.x}
                 y={height - 10}
                 textAnchor="middle"
-                className="fill-stone-600 dark:fill-stone-400 text-[11px]"
+                className="fill-slate-500 dark:fill-slate-400 text-[11px]"
               >
                 {pt.label}
               </text>
@@ -265,7 +265,7 @@ export function LineChart({
           ))}
         </svg>
         {hoveredIdx !== null && points[hoveredIdx] && (
-          <div className="pointer-events-none absolute -top-2 right-2 rounded-xl border border-stone-200 bg-stone-900 px-3 py-1.5 text-xs text-white shadow-md dark:border-stone-700">
+          <div className="pointer-events-none absolute -top-2 right-2 rounded-lg border border-[#15345E] bg-[#0B1E38] px-3 py-1.5 text-xs text-white shadow-md">
             <span className="font-semibold">{points[hoveredIdx]?.label}:</span>{' '}
             <span className="tabular-nums">
               {formatValue(points[hoveredIdx]?.value ?? 0)}
@@ -332,14 +332,14 @@ export function GoalGaugeChart({
             d="M 36 120 A 84 84 0 0 1 204 120"
             fill="none"
             stroke="currentColor"
-            className="text-stone-200 dark:text-stone-800"
+            className="text-slate-200 dark:text-slate-800"
             strokeWidth="18"
             strokeLinecap="round"
           />
           <path
             d="M 36 120 A 84 84 0 0 1 204 120"
             fill="none"
-            stroke="#f59e0b"
+            stroke="#0099E5"
             strokeWidth="18"
             strokeLinecap="round"
             strokeDasharray={`${progressLen} ${arcLength}`}
@@ -348,7 +348,7 @@ export function GoalGaugeChart({
             x={120}
             y={96}
             textAnchor="middle"
-            className="fill-stone-900 dark:fill-stone-100 text-2xl font-bold"
+            className="fill-slate-900 dark:fill-slate-100 text-2xl font-bold"
           >
             {pct}%
           </text>
@@ -356,7 +356,7 @@ export function GoalGaugeChart({
             x={120}
             y={118}
             textAnchor="middle"
-            className="fill-stone-500 dark:fill-stone-400 text-xs"
+            className="fill-slate-500 dark:fill-slate-400 text-xs"
           >
             {formatValue(current)} de {formatValue(target)}
           </text>
@@ -369,7 +369,7 @@ export function GoalGaugeChart({
 export function SparklineChart({
   values,
   label,
-  color = '#f59e0b',
+  color = '#0099E5',
 }: {
   values: number[];
   label: string;

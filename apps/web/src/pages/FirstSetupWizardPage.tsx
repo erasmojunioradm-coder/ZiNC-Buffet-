@@ -238,541 +238,543 @@ export function FirstSetupWizardPage() {
   };
 
   return (
-    <div className="min-h-screen bg-stone-50 px-4 py-8 text-stone-900 dark:bg-stone-950 dark:text-stone-100">
-      <div className="mx-auto max-w-4xl space-y-6">
-        <header className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-amber-500/5 p-6 dark:border-amber-900/60">
-          <div className="flex items-center gap-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-xl font-extrabold text-stone-950 shadow-sm">
-              Z
-            </div>
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
-                Assistente de Primeira Configuração
-              </p>
-              <h1 className="text-2xl font-bold tracking-tight text-stone-950 dark:text-stone-50">
-                Bem-vindo ao ZiNC Buffet ERP
-              </h1>
-            </div>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            {isDevOrPreview && (
-              <button
-                type="button"
-                onClick={handleFillTestData}
-                className="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-amber-500 px-3.5 py-2 text-xs font-semibold text-stone-950 shadow-xs hover:bg-amber-400 whitespace-nowrap"
-              >
-                <Sparkles className="h-4 w-4" aria-hidden="true" />
-                <span>Preencher dados de teste (1 clique)</span>
-              </button>
-            )}
-            <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/80 px-3 py-1.5 text-xs font-semibold text-stone-700 dark:bg-stone-900 dark:text-stone-300">
-              <ShieldCheck className="h-4 w-4 text-amber-600" aria-hidden="true" />
-              Instalação exclusiva da empresa
-            </span>
-          </div>
-        </header>
-
-        <SectionCard>
-          <Stepper
-            steps={[
-              { id: 'owner', title: 'Conta do Dono', subtitle: 'Acesso principal e senha' },
-              { id: 'company', title: 'Dados do ZiNC Buffet', subtitle: 'CNPJ, endereço, Pix e logo' },
-              { id: 'review', title: 'Revisão e confirmação', subtitle: 'Conferência final' },
-            ]}
-            currentIndex={step}
-          />
-        </SectionCard>
-
-        {errorMsg && (
-          <div
-            role="alert"
-            className="rounded-2xl border border-rose-300 bg-rose-50 p-4 text-sm font-medium text-rose-900 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-200"
-          >
-            {errorMsg}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="space-y-6">
-          {step === 0 && (
-            <SectionCard
-              title="1. Conta do Dono (Proprietário)"
-              description="Esta conta terá acesso total ao sistema, aprovação de alterações fiscais e gestão de usuários."
-            >
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <FormField label="Nome completo" htmlFor="owner-name" required>
-                  <input
-                    id="owner-name"
-                    type="text"
-                    value={ownerName}
-                    onChange={(e) => setOwnerName(e.target.value)}
-                    placeholder="Ex.: Maria Clara Silva"
-                    className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
-                  />
-                </FormField>
-
-                <FormField label="CPF do Dono" htmlFor="owner-cpf" required>
-                  <input
-                    id="owner-cpf"
-                    type="text"
-                    value={ownerCpf}
-                    onChange={(e) => setOwnerCpf(e.target.value)}
-                    placeholder="000.000.000-00"
-                    className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm font-mono dark:border-stone-700 dark:bg-stone-950"
-                  />
-                </FormField>
-
-                <FormField label="E-mail de login" htmlFor="owner-email" required>
-                  <input
-                    id="owner-email"
-                    type="email"
-                    value={ownerEmail}
-                    onChange={(e) => setOwnerEmail(e.target.value)}
-                    placeholder="dono@zincbuffet.com.br"
-                    className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
-                  />
-                </FormField>
-
-                <FormField label="Telefone / WhatsApp" htmlFor="owner-phone">
-                  <input
-                    id="owner-phone"
-                    type="text"
-                    value={ownerPhone}
-                    onChange={(e) => setOwnerPhone(e.target.value)}
-                    placeholder="(11) 99999-9999"
-                    className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
-                  />
-                </FormField>
-
-                <FormField
-                  label="Senha (mínimo 8 caracteres)"
-                  htmlFor="owner-pass"
-                  required
-                >
-                  <input
-                    id="owner-pass"
-                    type="password"
-                    value={ownerPassword}
-                    onChange={(e) => setOwnerPassword(e.target.value)}
-                    placeholder="Crie uma senha forte"
-                    className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
-                  />
-                </FormField>
-
-                <FormField
-                  label="Confirmar senha"
-                  htmlFor="owner-pass-confirm"
-                  required
-                >
-                  <input
-                    id="owner-pass-confirm"
-                    type="password"
-                    value={ownerPasswordConfirm}
-                    onChange={(e) => setOwnerPasswordConfirm(e.target.value)}
-                    placeholder="Repita a senha"
-                    className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
-                  />
-                </FormField>
+    <div className="flex h-screen w-screen flex-col overflow-hidden bg-[#F4F7FA] text-[#0B1E38] dark:bg-slate-950 dark:text-slate-100">
+      <div className="flex-1 overflow-y-auto px-4 py-6">
+        <div className="mx-auto max-w-4xl space-y-4">
+          <header className="flex flex-wrap items-center justify-between gap-4 rounded-[12px] border border-[#15345E] bg-[#0B1E38] p-5 text-white shadow-xs">
+            <div className="flex items-center gap-3.5">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0099E5] text-lg font-extrabold text-white shadow-xs">
+                Z
               </div>
-
-              <div className="mt-6 flex justify-end">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#00D2FF]">
+                  Assistente de Primeira Configuração
+                </p>
+                <h1 className="text-xl font-bold tracking-tight text-white">
+                  Bem-vindo ao ZiNC Buffet ERP
+                </h1>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {isDevOrPreview && (
                 <button
                   type="button"
-                  onClick={() => {
-                    if (validateStep1()) setStep(1);
-                  }}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-semibold text-stone-950 shadow-xs hover:bg-amber-400"
+                  onClick={handleFillTestData}
+                  className="inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-[#0099E5] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-[#007AB8] whitespace-nowrap"
                 >
-                  <span>Avançar para Dados do Buffet</span>
-                  <Building2 className="h-4 w-4" aria-hidden="true" />
+                  <Sparkles className="h-4 w-4" aria-hidden="true" />
+                  <span>Preencher dados de teste (1 clique)</span>
                 </button>
-              </div>
-            </SectionCard>
+              )}
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#15345E] bg-[#15345E]/80 px-3 py-1.5 text-xs font-semibold text-[#E2E8F0]">
+                <ShieldCheck className="h-4 w-4 text-[#00D2FF]" aria-hidden="true" />
+                Instalação exclusiva da empresa
+              </span>
+            </div>
+          </header>
+
+          <SectionCard>
+            <Stepper
+              steps={[
+                { id: 'owner', title: 'Conta do Dono', subtitle: 'Acesso principal e senha' },
+                { id: 'company', title: 'Dados do ZiNC Buffet', subtitle: 'CNPJ, endereço, Pix e logo' },
+                { id: 'review', title: 'Revisão e confirmação', subtitle: 'Conferência final' },
+              ]}
+              currentIndex={step}
+            />
+          </SectionCard>
+
+          {errorMsg && (
+            <div
+              role="alert"
+              className="rounded-lg border border-red-200 bg-red-50 p-3.5 text-sm font-medium text-red-800 dark:border-red-900 dark:bg-red-950/60 dark:text-red-200"
+            >
+              {errorMsg}
+            </div>
           )}
 
-          {step === 1 && (
-            <SectionCard
-              title="2. Cadastro completo do ZiNC Buffet"
-              description="Estes dados aparecem nas propostas comerciais, contratos de eventos, recibos e cobranças Pix."
-            >
-              <div className="space-y-6">
-                <ImageCropperField
-                  label="Logotipo do ZiNC Buffet (opcional)"
-                  helperText="Você pode enviar agora ou depois em Administração > Dados da Empresa."
-                  value={logoDataUrl}
-                  onChange={setLogoDataUrl}
-                />
-
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  <FormField label="Nome fantasia" htmlFor="comp-trade" required>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            {step === 0 && (
+              <SectionCard
+                title="1. Conta do Dono (Proprietário)"
+                description="Esta conta terá acesso total ao sistema, aprovação de alterações fiscais e gestão de usuários."
+              >
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <FormField label="Nome completo" htmlFor="owner-name" required>
                     <input
-                      id="comp-trade"
+                      id="owner-name"
                       type="text"
-                      value={tradeName}
-                      onChange={(e) => setTradeName(e.target.value)}
-                      className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                      value={ownerName}
+                      onChange={(e) => setOwnerName(e.target.value)}
+                      placeholder="Ex.: Maria Clara Silva"
+                      className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                     />
                   </FormField>
 
-                  <FormField label="Razão social" htmlFor="comp-legal" required>
+                  <FormField label="CPF do Dono" htmlFor="owner-cpf" required>
                     <input
-                      id="comp-legal"
+                      id="owner-cpf"
                       type="text"
-                      value={legalName}
-                      onChange={(e) => setLegalName(e.target.value)}
-                      placeholder="ZiNC Buffet Eventos Ltda"
-                      className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                      value={ownerCpf}
+                      onChange={(e) => setOwnerCpf(e.target.value)}
+                      placeholder="000.000.000-00"
+                      className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm font-mono tabular-nums text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                     />
                   </FormField>
 
-                  <FormField label="CNPJ" htmlFor="comp-cnpj" required>
+                  <FormField label="E-mail de login" htmlFor="owner-email" required>
                     <input
-                      id="comp-cnpj"
-                      type="text"
-                      value={cnpj}
-                      onChange={(e) => setCnpj(e.target.value)}
-                      placeholder="00.000.000/0001-00"
-                      className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm font-mono dark:border-stone-700 dark:bg-stone-950"
+                      id="owner-email"
+                      type="email"
+                      value={ownerEmail}
+                      onChange={(e) => setOwnerEmail(e.target.value)}
+                      placeholder="dono@zincbuffet.com.br"
+                      className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                     />
                   </FormField>
 
-                  <FormField label="Regime tributário" htmlFor="comp-tax">
-                    <select
-                      id="comp-tax"
-                      value={taxRegime}
-                      onChange={(e) =>
-                        setTaxRegime(e.target.value as (typeof TAX_REGIMES)[number])
-                      }
-                      className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
-                    >
-                      {TAX_REGIMES.map((r) => (
-                        <option key={r} value={r}>
-                          {r}
-                        </option>
-                      ))}
-                    </select>
-                  </FormField>
-
-                  <FormField label="Inscrição Estadual" htmlFor="comp-ie">
+                  <FormField label="Telefone / WhatsApp" htmlFor="owner-phone">
                     <input
-                      id="comp-ie"
+                      id="owner-phone"
                       type="text"
-                      value={stateRegistration}
-                      onChange={(e) => setStateRegistration(e.target.value)}
-                      placeholder="Opcional / Isento"
-                      className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                      value={ownerPhone}
+                      onChange={(e) => setOwnerPhone(e.target.value)}
+                      placeholder="(11) 99999-9999"
+                      className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                     />
                   </FormField>
 
-                  <FormField label="Inscrição Municipal" htmlFor="comp-im">
+                  <FormField
+                    label="Senha (mínimo 8 caracteres)"
+                    htmlFor="owner-pass"
+                    required
+                  >
                     <input
-                      id="comp-im"
-                      type="text"
-                      value={municipalRegistration}
-                      onChange={(e) => setMunicipalRegistration(e.target.value)}
-                      className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                      id="owner-pass"
+                      type="password"
+                      value={ownerPassword}
+                      onChange={(e) => setOwnerPassword(e.target.value)}
+                      placeholder="Crie uma senha forte"
+                      className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                     />
                   </FormField>
 
-                  <FormField label="CNAE principal (opcional)" htmlFor="comp-cnae">
+                  <FormField
+                    label="Confirmar senha"
+                    htmlFor="owner-pass-confirm"
+                    required
+                  >
                     <input
-                      id="comp-cnae"
-                      type="text"
-                      value={cnae}
-                      onChange={(e) => setCnae(e.target.value)}
-                      className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
-                    />
-                  </FormField>
-
-                  <FormField label="Telefone comercial" htmlFor="comp-phone">
-                    <input
-                      id="comp-phone"
-                      type="text"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
-                    />
-                  </FormField>
-
-                  <FormField label="WhatsApp do Buffet" htmlFor="comp-whatsapp">
-                    <input
-                      id="comp-whatsapp"
-                      type="text"
-                      value={whatsapp}
-                      onChange={(e) => setWhatsapp(e.target.value)}
-                      className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                      id="owner-pass-confirm"
+                      type="password"
+                      value={ownerPasswordConfirm}
+                      onChange={(e) => setOwnerPasswordConfirm(e.target.value)}
+                      placeholder="Repita a senha"
+                      className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                     />
                   </FormField>
                 </div>
 
-                <div className="border-t border-stone-200 pt-5 dark:border-stone-800 space-y-4">
-                  <p className="text-sm font-semibold text-stone-900 dark:text-stone-100">
-                    Endereço (com busca de CEP ou preenchimento manual offline)
-                  </p>
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                    <FormField label="CEP" htmlFor="comp-cep">
-                      <div className="flex gap-2">
-                        <input
-                          id="comp-cep"
-                          type="text"
-                          value={zipCode}
-                          onChange={(e) => setZipCode(e.target.value)}
-                          placeholder="00000-000"
-                          className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm font-mono dark:border-stone-700 dark:bg-stone-950"
-                        />
-                        <button
-                          type="button"
-                          onClick={handleLookupCep}
-                          disabled={cepLoading}
-                          title="Buscar CEP online"
-                          className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl border border-stone-300 bg-stone-50 px-3 text-xs font-semibold hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900"
-                        >
-                          <Search className="h-4 w-4 text-amber-600" />
-                          <span>{cepLoading ? '...' : 'CEP'}</span>
-                        </button>
-                      </div>
-                    </FormField>
-
-                    <FormField label="Rua / Avenida" htmlFor="comp-street">
-                      <input
-                        id="comp-street"
-                        type="text"
-                        value={street}
-                        onChange={(e) => setStreet(e.target.value)}
-                        className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
-                      />
-                    </FormField>
-
-                    <FormField label="Número" htmlFor="comp-num">
-                      <input
-                        id="comp-num"
-                        type="text"
-                        value={number}
-                        onChange={(e) => setNumber(e.target.value)}
-                        className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
-                      />
-                    </FormField>
-
-                    <FormField label="Complemento" htmlFor="comp-comp">
-                      <input
-                        id="comp-comp"
-                        type="text"
-                        value={complement}
-                        onChange={(e) => setComplement(e.target.value)}
-                        className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
-                      />
-                    </FormField>
-
-                    <FormField label="Bairro" htmlFor="comp-neigh">
-                      <input
-                        id="comp-neigh"
-                        type="text"
-                        value={neighborhood}
-                        onChange={(e) => setNeighborhood(e.target.value)}
-                        className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
-                      />
-                    </FormField>
-
-                    <FormField label="Cidade" htmlFor="comp-city">
-                      <input
-                        id="comp-city"
-                        type="text"
-                        value={city}
-                        onChange={(e) => setCity(e.target.value)}
-                        className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
-                      />
-                    </FormField>
-
-                    <FormField label="UF" htmlFor="comp-state">
-                      <input
-                        id="comp-state"
-                        type="text"
-                        maxLength={2}
-                        value={state}
-                        onChange={(e) => setState(e.target.value.toUpperCase())}
-                        placeholder="SP"
-                        className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm uppercase dark:border-stone-700 dark:bg-stone-950"
-                      />
-                    </FormField>
-
-                    <FormField label="E-mail do Buffet" htmlFor="comp-email">
-                      <input
-                        id="comp-email"
-                        type="email"
-                        value={companyEmail}
-                        onChange={(e) => setCompanyEmail(e.target.value)}
-                        className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
-                      />
-                    </FormField>
-                  </div>
+                <div className="mt-5 flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (validateStep1()) setStep(1);
+                    }}
+                    className="inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-[#0099E5] px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-[#007AB8]"
+                  >
+                    <span>Avançar para Dados do Buffet</span>
+                    <Building2 className="h-4 w-4" aria-hidden="true" />
+                  </button>
                 </div>
+              </SectionCard>
+            )}
 
-                <div className="border-t border-stone-200 pt-5 dark:border-stone-800 space-y-4">
-                  <p className="text-sm font-semibold text-stone-900 dark:text-stone-100">
-                    Responsável legal e Chave Pix padrão
-                  </p>
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    <FormField label="Nome do responsável legal" htmlFor="resp-name" required>
+            {step === 1 && (
+              <SectionCard
+                title="2. Cadastro completo do ZiNC Buffet"
+                description="Estes dados aparecem nas propostas comerciais, contratos de eventos, recibos e cobranças Pix."
+              >
+                <div className="space-y-5">
+                  <ImageCropperField
+                    label="Logotipo do ZiNC Buffet (opcional)"
+                    helperText="Você pode enviar agora ou depois em Administração > Dados da Empresa."
+                    value={logoDataUrl}
+                    onChange={setLogoDataUrl}
+                  />
+
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    <FormField label="Nome fantasia" htmlFor="comp-trade" required>
                       <input
-                        id="resp-name"
+                        id="comp-trade"
                         type="text"
-                        value={legalResponsibleName}
-                        onChange={(e) => setLegalResponsibleName(e.target.value)}
-                        className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                        value={tradeName}
+                        onChange={(e) => setTradeName(e.target.value)}
+                        className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                       />
                     </FormField>
 
-                    <FormField label="CPF do responsável" htmlFor="resp-cpf" required>
+                    <FormField label="Razão social" htmlFor="comp-legal" required>
                       <input
-                        id="resp-cpf"
+                        id="comp-legal"
                         type="text"
-                        value={legalResponsibleCpf}
-                        onChange={(e) => setLegalResponsibleCpf(e.target.value)}
-                        className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm font-mono dark:border-stone-700 dark:bg-stone-950"
+                        value={legalName}
+                        onChange={(e) => setLegalName(e.target.value)}
+                        placeholder="ZiNC Buffet Eventos Ltda"
+                        className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                       />
                     </FormField>
 
-                    <FormField label="Cargo" htmlFor="resp-role">
+                    <FormField label="CNPJ" htmlFor="comp-cnpj" required>
                       <input
-                        id="resp-role"
+                        id="comp-cnpj"
                         type="text"
-                        value={legalResponsibleRole}
-                        onChange={(e) => setLegalResponsibleRole(e.target.value)}
-                        className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                        value={cnpj}
+                        onChange={(e) => setCnpj(e.target.value)}
+                        placeholder="00.000.000/0001-00"
+                        className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm font-mono tabular-nums text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                       />
                     </FormField>
 
-                    <FormField label="Tipo de chave Pix" htmlFor="pix-type">
+                    <FormField label="Regime tributário" htmlFor="comp-tax">
                       <select
-                        id="pix-type"
-                        value={pixKeyType}
+                        id="comp-tax"
+                        value={taxRegime}
                         onChange={(e) =>
-                          setPixKeyType(e.target.value as (typeof PIX_KEY_TYPES)[number])
+                          setTaxRegime(e.target.value as (typeof TAX_REGIMES)[number])
                         }
-                        className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                        className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                       >
-                        <option value="cnpj">CNPJ</option>
-                        <option value="cpf">CPF</option>
-                        <option value="email">E-mail</option>
-                        <option value="phone">Telefone</option>
-                        <option value="random">Chave aleatória</option>
+                        {TAX_REGIMES.map((r) => (
+                          <option key={r} value={r}>
+                            {r}
+                          </option>
+                        ))}
                       </select>
                     </FormField>
 
-                    <FormField label="Chave Pix padrão" htmlFor="pix-key">
+                    <FormField label="Inscrição Estadual" htmlFor="comp-ie">
                       <input
-                        id="pix-key"
+                        id="comp-ie"
                         type="text"
-                        value={pixKey}
-                        onChange={(e) => setPixKey(e.target.value)}
-                        placeholder="Informe a chave Pix para recebimentos"
-                        className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                        value={stateRegistration}
+                        onChange={(e) => setStateRegistration(e.target.value)}
+                        placeholder="Opcional / Isento"
+                        className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                       />
                     </FormField>
 
-                    <FormField label="Horário de atendimento" htmlFor="comp-hours">
+                    <FormField label="Inscrição Municipal" htmlFor="comp-im">
                       <input
-                        id="comp-hours"
+                        id="comp-im"
                         type="text"
-                        value={openingHours}
-                        onChange={(e) => setOpeningHours(e.target.value)}
-                        className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                        value={municipalRegistration}
+                        onChange={(e) => setMunicipalRegistration(e.target.value)}
+                        className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                      />
+                    </FormField>
+
+                    <FormField label="CNAE principal (opcional)" htmlFor="comp-cnae">
+                      <input
+                        id="comp-cnae"
+                        type="text"
+                        value={cnae}
+                        onChange={(e) => setCnae(e.target.value)}
+                        className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                      />
+                    </FormField>
+
+                    <FormField label="Telefone comercial" htmlFor="comp-phone">
+                      <input
+                        id="comp-phone"
+                        type="text"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                      />
+                    </FormField>
+
+                    <FormField label="WhatsApp do Buffet" htmlFor="comp-whatsapp">
+                      <input
+                        id="comp-whatsapp"
+                        type="text"
+                        value={whatsapp}
+                        onChange={(e) => setWhatsapp(e.target.value)}
+                        className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                       />
                     </FormField>
                   </div>
-                </div>
-              </div>
 
-              <div className="mt-6 flex flex-wrap justify-between gap-3">
-                <button
-                  type="button"
-                  onClick={() => setStep(0)}
-                  className="inline-flex min-h-[44px] items-center rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200"
-                >
-                  Voltar
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (validateStep2()) setStep(2);
-                  }}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-semibold text-stone-950 shadow-xs hover:bg-amber-400"
-                >
-                  <span>Revisar e confirmar</span>
-                  <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
-            </SectionCard>
-          )}
+                  <div className="space-y-3 border-t border-[#E2E8F0] pt-4 dark:border-slate-800">
+                    <p className="text-sm font-semibold text-[#0B1E38] dark:text-slate-100">
+                      Endereço (com busca de CEP ou preenchimento manual offline)
+                    </p>
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                      <FormField label="CEP" htmlFor="comp-cep">
+                        <div className="flex gap-2">
+                          <input
+                            id="comp-cep"
+                            type="text"
+                            value={zipCode}
+                            onChange={(e) => setZipCode(e.target.value)}
+                            placeholder="00000-000"
+                            className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm font-mono tabular-nums text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                          />
+                          <button
+                            type="button"
+                            onClick={handleLookupCep}
+                            disabled={cepLoading}
+                            title="Buscar CEP online"
+                            className="inline-flex min-h-[38px] shrink-0 items-center gap-1 rounded-lg border border-[#CBD5E1] bg-white px-3 text-xs font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                          >
+                            <Search className="h-4 w-4 text-[#0099E5]" />
+                            <span>{cepLoading ? '...' : 'CEP'}</span>
+                          </button>
+                        </div>
+                      </FormField>
 
-          {step === 2 && (
-            <SectionCard
-              title="3. Revisão final e ativação do ZiNC Buffet"
-              description="Confira os dados abaixo. Você poderá editar os detalhes da empresa a qualquer momento na área de Administração."
-            >
-              <div className="space-y-6">
-                <InlineHelp text="Ao confirmar, a conta do Dono e o cadastro único do ZiNC Buffet serão gravados com segurança no banco SQLite local." />
+                      <FormField label="Rua / Avenida" htmlFor="comp-street">
+                        <input
+                          id="comp-street"
+                          type="text"
+                          value={street}
+                          onChange={(e) => setStreet(e.target.value)}
+                          className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                        />
+                      </FormField>
 
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                  <div className="rounded-2xl border border-stone-200 bg-stone-50 p-4 dark:border-stone-800 dark:bg-stone-950 space-y-2">
-                    <div className="flex items-center gap-2 text-amber-700 dark:text-amber-400">
-                      <UserCheck className="h-4 w-4" aria-hidden="true" />
-                      <span className="text-sm font-bold">Conta do Dono</span>
+                      <FormField label="Número" htmlFor="comp-num">
+                        <input
+                          id="comp-num"
+                          type="text"
+                          value={number}
+                          onChange={(e) => setNumber(e.target.value)}
+                          className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                        />
+                      </FormField>
+
+                      <FormField label="Complemento" htmlFor="comp-comp">
+                        <input
+                          id="comp-comp"
+                          type="text"
+                          value={complement}
+                          onChange={(e) => setComplement(e.target.value)}
+                          className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                        />
+                      </FormField>
+
+                      <FormField label="Bairro" htmlFor="comp-neigh">
+                        <input
+                          id="comp-neigh"
+                          type="text"
+                          value={neighborhood}
+                          onChange={(e) => setNeighborhood(e.target.value)}
+                          className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                        />
+                      </FormField>
+
+                      <FormField label="Cidade" htmlFor="comp-city">
+                        <input
+                          id="comp-city"
+                          type="text"
+                          value={city}
+                          onChange={(e) => setCity(e.target.value)}
+                          className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                        />
+                      </FormField>
+
+                      <FormField label="UF" htmlFor="comp-state">
+                        <input
+                          id="comp-state"
+                          type="text"
+                          maxLength={2}
+                          value={state}
+                          onChange={(e) => setState(e.target.value.toUpperCase())}
+                          placeholder="SP"
+                          className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm uppercase text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                        />
+                      </FormField>
+
+                      <FormField label="E-mail do Buffet" htmlFor="comp-email">
+                        <input
+                          id="comp-email"
+                          type="email"
+                          value={companyEmail}
+                          onChange={(e) => setCompanyEmail(e.target.value)}
+                          className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                        />
+                      </FormField>
                     </div>
-                    <p className="text-sm font-semibold">{ownerName}</p>
-                    <p className="text-xs text-stone-600 dark:text-stone-400">
-                      CPF: <span className="font-mono">{formatCPF(ownerCpf)}</span>
-                    </p>
-                    <p className="text-xs text-stone-600 dark:text-stone-400">
-                      E-mail de login: {ownerEmail}
-                    </p>
                   </div>
 
-                  <div className="rounded-2xl border border-stone-200 bg-stone-50 p-4 dark:border-stone-800 dark:bg-stone-950 space-y-2">
-                    <div className="flex items-center gap-2 text-amber-700 dark:text-amber-400">
-                      <Building2 className="h-4 w-4" aria-hidden="true" />
-                      <span className="text-sm font-bold">ZiNC Buffet</span>
+                  <div className="space-y-3 border-t border-[#E2E8F0] pt-4 dark:border-slate-800">
+                    <p className="text-sm font-semibold text-[#0B1E38] dark:text-slate-100">
+                      Responsável legal e Chave Pix padrão
+                    </p>
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                      <FormField label="Nome do responsável legal" htmlFor="resp-name" required>
+                        <input
+                          id="resp-name"
+                          type="text"
+                          value={legalResponsibleName}
+                          onChange={(e) => setLegalResponsibleName(e.target.value)}
+                          className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                        />
+                      </FormField>
+
+                      <FormField label="CPF do responsável" htmlFor="resp-cpf" required>
+                        <input
+                          id="resp-cpf"
+                          type="text"
+                          value={legalResponsibleCpf}
+                          onChange={(e) => setLegalResponsibleCpf(e.target.value)}
+                          className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm font-mono tabular-nums text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                        />
+                      </FormField>
+
+                      <FormField label="Cargo" htmlFor="resp-role">
+                        <input
+                          id="resp-role"
+                          type="text"
+                          value={legalResponsibleRole}
+                          onChange={(e) => setLegalResponsibleRole(e.target.value)}
+                          className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                        />
+                      </FormField>
+
+                      <FormField label="Tipo de chave Pix" htmlFor="pix-type">
+                        <select
+                          id="pix-type"
+                          value={pixKeyType}
+                          onChange={(e) =>
+                            setPixKeyType(e.target.value as (typeof PIX_KEY_TYPES)[number])
+                          }
+                          className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                        >
+                          <option value="cnpj">CNPJ</option>
+                          <option value="cpf">CPF</option>
+                          <option value="email">E-mail</option>
+                          <option value="phone">Telefone</option>
+                          <option value="random">Chave aleatória</option>
+                        </select>
+                      </FormField>
+
+                      <FormField label="Chave Pix padrão" htmlFor="pix-key">
+                        <input
+                          id="pix-key"
+                          type="text"
+                          value={pixKey}
+                          onChange={(e) => setPixKey(e.target.value)}
+                          placeholder="Informe a chave Pix para recebimentos"
+                          className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                        />
+                      </FormField>
+
+                      <FormField label="Horário de atendimento" htmlFor="comp-hours">
+                        <input
+                          id="comp-hours"
+                          type="text"
+                          value={openingHours}
+                          onChange={(e) => setOpeningHours(e.target.value)}
+                          className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                        />
+                      </FormField>
                     </div>
-                    <p className="text-sm font-semibold">
-                      {tradeName} — {legalName}
-                    </p>
-                    <p className="text-xs text-stone-600 dark:text-stone-400">
-                      CNPJ: <span className="font-mono">{formatCNPJ(cnpj)}</span> · {taxRegime}
-                    </p>
-                    <p className="text-xs text-stone-600 dark:text-stone-400">
-                      Responsável: {legalResponsibleName} ({formatCPF(legalResponsibleCpf)})
-                    </p>
-                    {pixKey && (
-                      <p className="text-xs text-stone-600 dark:text-stone-400">
-                        Pix ({pixKeyType.toUpperCase()}): {pixKey}
-                      </p>
-                    )}
                   </div>
                 </div>
 
-                <div className="flex flex-wrap justify-between gap-3 pt-2">
+                <div className="mt-5 flex flex-wrap justify-between gap-3">
                   <button
                     type="button"
-                    onClick={() => setStep(1)}
-                    disabled={submitting}
-                    className="inline-flex min-h-[44px] items-center rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200"
+                    onClick={() => setStep(0)}
+                    className="inline-flex min-h-[38px] items-center rounded-lg border border-[#CBD5E1] bg-white px-4 py-1.5 text-sm font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                   >
-                    Voltar e ajustar
+                    Voltar
                   </button>
                   <button
-                    type="submit"
-                    disabled={submitting}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-amber-500 px-6 py-2.5 text-sm font-semibold text-stone-950 shadow-sm hover:bg-amber-400 disabled:opacity-60"
+                    type="button"
+                    onClick={() => {
+                      if (validateStep2()) setStep(2);
+                    }}
+                    className="inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-[#0099E5] px-4 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-[#007AB8]"
                   >
-                    <Sparkles className="h-4 w-4" aria-hidden="true" />
-                    <span>
-                      {submitting ? 'Salvando e entrando...' : 'Concluir e entrar no ZiNC Buffet'}
-                    </span>
+                    <span>Revisar e confirmar</span>
+                    <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
-              </div>
-            </SectionCard>
-          )}
-        </form>
+              </SectionCard>
+            )}
+
+            {step === 2 && (
+              <SectionCard
+                title="3. Revisão final e ativação do ZiNC Buffet"
+                description="Confira os dados abaixo. Você poderá editar os detalhes da empresa a qualquer momento na área de Administração."
+              >
+                <div className="space-y-4">
+                  <InlineHelp text="Ao confirmar, a conta do Dono e o cadastro único do ZiNC Buffet serão gravados com segurança no banco SQLite local." />
+
+                  <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                    <div className="space-y-1.5 rounded-[10px] border border-[#E2E8F0] bg-[#F4F7FA] p-4 dark:border-slate-800 dark:bg-slate-950">
+                      <div className="flex items-center gap-2 text-[#0099E5] dark:text-[#00D2FF]">
+                        <UserCheck className="h-4 w-4" aria-hidden="true" />
+                        <span className="text-sm font-bold">Conta do Dono</span>
+                      </div>
+                      <p className="text-sm font-semibold text-[#0B1E38] dark:text-slate-100">{ownerName}</p>
+                      <p className="text-xs text-[#64748B] dark:text-slate-400">
+                        CPF: <span className="font-mono tabular-nums">{formatCPF(ownerCpf)}</span>
+                      </p>
+                      <p className="text-xs text-[#64748B] dark:text-slate-400">
+                        E-mail de login: {ownerEmail}
+                      </p>
+                    </div>
+
+                    <div className="space-y-1.5 rounded-[10px] border border-[#E2E8F0] bg-[#F4F7FA] p-4 dark:border-slate-800 dark:bg-slate-950">
+                      <div className="flex items-center gap-2 text-[#0099E5] dark:text-[#00D2FF]">
+                        <Building2 className="h-4 w-4" aria-hidden="true" />
+                        <span className="text-sm font-bold">ZiNC Buffet</span>
+                      </div>
+                      <p className="text-sm font-semibold text-[#0B1E38] dark:text-slate-100">
+                        {tradeName} — {legalName}
+                      </p>
+                      <p className="text-xs text-[#64748B] dark:text-slate-400">
+                        CNPJ: <span className="font-mono tabular-nums">{formatCNPJ(cnpj)}</span> · {taxRegime}
+                      </p>
+                      <p className="text-xs text-[#64748B] dark:text-slate-400">
+                        Responsável: {legalResponsibleName} ({formatCPF(legalResponsibleCpf)})
+                      </p>
+                      {pixKey && (
+                        <p className="text-xs text-[#64748B] dark:text-slate-400">
+                          Pix ({pixKeyType.toUpperCase()}): {pixKey}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap justify-between gap-3 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setStep(1)}
+                      disabled={submitting}
+                      className="inline-flex min-h-[38px] items-center rounded-lg border border-[#CBD5E1] bg-white px-4 py-1.5 text-sm font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                    >
+                      Voltar e ajustar
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      className="inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-[#0099E5] px-5 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-[#007AB8] disabled:opacity-60"
+                    >
+                      <Sparkles className="h-4 w-4" aria-hidden="true" />
+                      <span>
+                        {submitting ? 'Salvando e entrando...' : 'Concluir e entrar no ZiNC Buffet'}
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </SectionCard>
+            )}
+          </form>
+        </div>
       </div>
     </div>
   );

@@ -229,16 +229,20 @@ export function CompanySettingsTab() {
     }
   };
 
+  const inputClass =
+    'min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100';
+  const monoInputClass = `${inputClass} font-mono tabular-nums`;
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <InlineHelp text="Este cadastro representa exclusivamente o ZiNC Buffet. Os dados preenchidos aqui alimentam contratos, propostas em PDF, recibos e cobranças Pix." />
 
-      <form onSubmit={handleSaveCompany} className="space-y-6">
+      <form onSubmit={handleSaveCompany} className="space-y-4">
         <SectionCard
           title="Identificação fiscal e logotipo"
           description="Dados oficiais e identidade visual da empresa única desta instalação."
         >
-          <div className="space-y-6">
+          <div className="space-y-4">
             <ImageCropperField
               label="Logotipo oficial do ZiNC Buffet"
               helperText="Utilizado no topo do sistema, contratos e propostas comerciais."
@@ -246,7 +250,7 @@ export function CompanySettingsTab() {
               onChange={(url: string) => updateField('logoDataUrl', url)}
             />
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               <FormField label="Nome fantasia" htmlFor="emp-trade" required>
                 <input
                   id="emp-trade"
@@ -254,7 +258,7 @@ export function CompanySettingsTab() {
                   required
                   value={form.tradeName}
                   onChange={(e) => updateField('tradeName', e.target.value)}
-                  className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                  className={inputClass}
                 />
               </FormField>
 
@@ -265,7 +269,7 @@ export function CompanySettingsTab() {
                   required
                   value={form.legalName}
                   onChange={(e) => updateField('legalName', e.target.value)}
-                  className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                  className={inputClass}
                 />
               </FormField>
 
@@ -276,7 +280,7 @@ export function CompanySettingsTab() {
                   required
                   value={form.cnpj}
                   onChange={(e) => updateField('cnpj', e.target.value)}
-                  className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm font-mono dark:border-stone-700 dark:bg-stone-950"
+                  className={monoInputClass}
                 />
               </FormField>
 
@@ -287,7 +291,7 @@ export function CompanySettingsTab() {
                   onChange={(e) =>
                     updateField('taxRegime', e.target.value as (typeof TAX_REGIMES)[number])
                   }
-                  className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                  className={inputClass}
                 >
                   {TAX_REGIMES.map((r) => (
                     <option key={r} value={r}>
@@ -303,7 +307,7 @@ export function CompanySettingsTab() {
                   type="text"
                   value={form.stateRegistration}
                   onChange={(e) => updateField('stateRegistration', e.target.value)}
-                  className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                  className={inputClass}
                 />
               </FormField>
 
@@ -313,7 +317,7 @@ export function CompanySettingsTab() {
                   type="text"
                   value={form.municipalRegistration}
                   onChange={(e) => updateField('municipalRegistration', e.target.value)}
-                  className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                  className={inputClass}
                 />
               </FormField>
 
@@ -323,7 +327,7 @@ export function CompanySettingsTab() {
                   type="text"
                   value={form.cnae}
                   onChange={(e) => updateField('cnae', e.target.value)}
-                  className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                  className={inputClass}
                 />
               </FormField>
 
@@ -333,33 +337,33 @@ export function CompanySettingsTab() {
                   type="text"
                   value={form.openingHours}
                   onChange={(e) => updateField('openingHours', e.target.value)}
-                  className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                  className={inputClass}
                 />
               </FormField>
             </div>
 
             {sensitiveChanged && (
-              <div className="rounded-2xl border border-amber-400 bg-amber-50 p-4 dark:border-amber-700 dark:bg-amber-950/50 space-y-2">
-                <div className="flex items-center gap-2 text-amber-900 dark:text-amber-200">
+              <div className="space-y-2 rounded-[10px] border border-[#F59E0B]/50 bg-[#F59E0B]/10 p-3.5 dark:border-amber-700 dark:bg-amber-950/50">
+                <div className="flex items-center gap-2 text-[#B45309] dark:text-amber-200">
                   <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span className="text-sm font-bold">
                     Alteração sensível detectada (CNPJ, razão social ou regime tributário)
                   </span>
                 </div>
                 {user?.isOwner ? (
-                  <label className="flex cursor-pointer items-center gap-2.5 text-xs font-medium text-amber-950 dark:text-amber-100">
+                  <label className="flex cursor-pointer items-center gap-2.5 text-xs font-medium text-[#92400E] dark:text-amber-100">
                     <input
                       type="checkbox"
                       checked={confirmSensitiveChanges}
                       onChange={(e) => setConfirmSensitiveChanges(e.target.checked)}
-                      className="h-4 w-4 accent-amber-600"
+                      className="h-4 w-4 accent-[#0099E5]"
                     />
                     <span>
                       Confirmo como Dono a alteração destes dados fiscais e estou ciente do registro na auditoria.
                     </span>
                   </label>
                 ) : (
-                  <p className="text-xs font-medium text-rose-700 dark:text-rose-300">
+                  <p className="text-xs font-medium text-[#EF4444] dark:text-red-300">
                     Apenas a conta do Dono pode confirmar alterações de CNPJ, razão social ou regime tributário.
                   </p>
                 )}
@@ -372,7 +376,7 @@ export function CompanySettingsTab() {
           title="Endereço e canais de contato"
           description="Busca automática de CEP quando conectado ou preenchimento manual completo offline."
         >
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <FormField label="CEP" htmlFor="emp-cep">
               <div className="flex gap-2">
                 <input
@@ -380,15 +384,15 @@ export function CompanySettingsTab() {
                   type="text"
                   value={form.zipCode}
                   onChange={(e) => updateField('zipCode', e.target.value)}
-                  className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm font-mono dark:border-stone-700 dark:bg-stone-950"
+                  className={monoInputClass}
                 />
                 <button
                   type="button"
                   onClick={handleLookupCep}
                   disabled={cepLoading}
-                  className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl border border-stone-300 bg-stone-50 px-3 text-xs font-semibold hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900"
+                  className="inline-flex min-h-[38px] shrink-0 items-center gap-1 rounded-lg border border-[#CBD5E1] bg-white px-3 text-xs font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                 >
-                  <Search className="h-4 w-4 text-amber-600" />
+                  <Search className="h-4 w-4 text-[#0099E5]" />
                   <span>{cepLoading ? '...' : 'CEP'}</span>
                 </button>
               </div>
@@ -400,7 +404,7 @@ export function CompanySettingsTab() {
                 type="text"
                 value={form.street}
                 onChange={(e) => updateField('street', e.target.value)}
-                className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                className={inputClass}
               />
             </FormField>
 
@@ -410,7 +414,7 @@ export function CompanySettingsTab() {
                 type="text"
                 value={form.number}
                 onChange={(e) => updateField('number', e.target.value)}
-                className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                className={inputClass}
               />
             </FormField>
 
@@ -420,7 +424,7 @@ export function CompanySettingsTab() {
                 type="text"
                 value={form.complement}
                 onChange={(e) => updateField('complement', e.target.value)}
-                className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                className={inputClass}
               />
             </FormField>
 
@@ -430,7 +434,7 @@ export function CompanySettingsTab() {
                 type="text"
                 value={form.neighborhood}
                 onChange={(e) => updateField('neighborhood', e.target.value)}
-                className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                className={inputClass}
               />
             </FormField>
 
@@ -440,7 +444,7 @@ export function CompanySettingsTab() {
                 type="text"
                 value={form.city}
                 onChange={(e) => updateField('city', e.target.value)}
-                className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                className={inputClass}
               />
             </FormField>
 
@@ -451,7 +455,7 @@ export function CompanySettingsTab() {
                 maxLength={2}
                 value={form.state}
                 onChange={(e) => updateField('state', e.target.value.toUpperCase())}
-                className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm uppercase dark:border-stone-700 dark:bg-stone-950"
+                className={`${inputClass} uppercase`}
               />
             </FormField>
 
@@ -461,7 +465,7 @@ export function CompanySettingsTab() {
                 type="text"
                 value={form.phone}
                 onChange={(e) => updateField('phone', e.target.value)}
-                className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                className={inputClass}
               />
             </FormField>
 
@@ -471,7 +475,7 @@ export function CompanySettingsTab() {
                 type="text"
                 value={form.whatsapp}
                 onChange={(e) => updateField('whatsapp', e.target.value)}
-                className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                className={inputClass}
               />
             </FormField>
 
@@ -481,7 +485,7 @@ export function CompanySettingsTab() {
                 type="email"
                 value={form.email}
                 onChange={(e) => updateField('email', e.target.value)}
-                className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                className={inputClass}
               />
             </FormField>
 
@@ -492,7 +496,7 @@ export function CompanySettingsTab() {
                 value={form.website}
                 onChange={(e) => updateField('website', e.target.value)}
                 placeholder="https://..."
-                className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                className={inputClass}
               />
             </FormField>
 
@@ -503,7 +507,7 @@ export function CompanySettingsTab() {
                 value={form.instagram}
                 onChange={(e) => updateField('instagram', e.target.value)}
                 placeholder="@zincbuffet"
-                className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                className={inputClass}
               />
             </FormField>
           </div>
@@ -513,7 +517,7 @@ export function CompanySettingsTab() {
           title="Responsável legal, Pix padrão e dados bancários"
           description="Utilizados na assinatura de contratos e na geração de cobranças Pix."
         >
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <FormField label="Responsável legal" htmlFor="emp-resp-name" required>
               <input
                 id="emp-resp-name"
@@ -521,7 +525,7 @@ export function CompanySettingsTab() {
                 required
                 value={form.legalResponsibleName}
                 onChange={(e) => updateField('legalResponsibleName', e.target.value)}
-                className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                className={inputClass}
               />
             </FormField>
 
@@ -532,7 +536,7 @@ export function CompanySettingsTab() {
                 required
                 value={form.legalResponsibleCpf}
                 onChange={(e) => updateField('legalResponsibleCpf', e.target.value)}
-                className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm font-mono dark:border-stone-700 dark:bg-stone-950"
+                className={monoInputClass}
               />
             </FormField>
 
@@ -542,7 +546,7 @@ export function CompanySettingsTab() {
                 type="text"
                 value={form.legalResponsibleRole}
                 onChange={(e) => updateField('legalResponsibleRole', e.target.value)}
-                className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                className={inputClass}
               />
             </FormField>
 
@@ -553,7 +557,7 @@ export function CompanySettingsTab() {
                 onChange={(e) =>
                   updateField('pixKeyType', e.target.value as (typeof PIX_KEY_TYPES)[number])
                 }
-                className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                className={inputClass}
               >
                 <option value="cnpj">CNPJ</option>
                 <option value="cpf">CPF</option>
@@ -569,7 +573,7 @@ export function CompanySettingsTab() {
                 type="text"
                 value={form.pixKey}
                 onChange={(e) => updateField('pixKey', e.target.value)}
-                className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                className={inputClass}
               />
             </FormField>
 
@@ -579,7 +583,7 @@ export function CompanySettingsTab() {
                 type="text"
                 value={form.pixReceiverName}
                 onChange={(e) => updateField('pixReceiverName', e.target.value)}
-                className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                className={inputClass}
               />
             </FormField>
 
@@ -589,7 +593,7 @@ export function CompanySettingsTab() {
                 type="text"
                 value={form.pixCity}
                 onChange={(e) => updateField('pixCity', e.target.value)}
-                className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                className={inputClass}
               />
             </FormField>
 
@@ -599,7 +603,7 @@ export function CompanySettingsTab() {
                 type="text"
                 value={form.bankName}
                 onChange={(e) => updateField('bankName', e.target.value)}
-                className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                className={inputClass}
               />
             </FormField>
 
@@ -611,7 +615,7 @@ export function CompanySettingsTab() {
                   placeholder="Agência"
                   value={form.bankBranch}
                   onChange={(e) => updateField('bankBranch', e.target.value)}
-                  className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3 text-sm dark:border-stone-700 dark:bg-stone-950"
+                  className={inputClass}
                 />
                 <input
                   type="text"
@@ -619,7 +623,7 @@ export function CompanySettingsTab() {
                   aria-label="Número da conta bancária"
                   value={form.bankAccount}
                   onChange={(e) => updateField('bankAccount', e.target.value)}
-                  className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3 text-sm dark:border-stone-700 dark:bg-stone-950"
+                  className={inputClass}
                 />
               </div>
             </FormField>
@@ -630,7 +634,7 @@ export function CompanySettingsTab() {
           title="Textos padrão de recibos e contratos de eventos"
           description="Observações padrão sugeridas ao gerar novos documentos do Buffet."
         >
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
             <FormField label="Texto padrão de recibos" htmlFor="emp-rec-txt">
               <textarea
                 id="emp-rec-txt"
@@ -638,7 +642,7 @@ export function CompanySettingsTab() {
                 value={form.defaultReceiptText}
                 onChange={(e) => updateField('defaultReceiptText', e.target.value)}
                 placeholder="Ex.: Recebemos referente a sinal/parcela de prestação de serviços de buffet..."
-                className="w-full rounded-xl border border-stone-300 bg-white p-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                className="w-full rounded-lg border border-[#CBD5E1] bg-white p-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               />
             </FormField>
 
@@ -649,16 +653,16 @@ export function CompanySettingsTab() {
                 value={form.defaultContractText}
                 onChange={(e) => updateField('defaultContractText', e.target.value)}
                 placeholder="Ex.: Observações gerais sobre horários do salão, confirmação de convidados e foro..."
-                className="w-full rounded-xl border border-stone-300 bg-white p-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                className="w-full rounded-lg border border-[#CBD5E1] bg-white p-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               />
             </FormField>
           </div>
 
-          <div className="mt-6 flex justify-end">
+          <div className="mt-4 flex justify-end">
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-amber-500 px-6 py-2.5 text-sm font-semibold text-stone-950 shadow-xs hover:bg-amber-400 disabled:opacity-60"
+              className="inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-[#0099E5] px-5 py-1.5 text-sm font-semibold text-white shadow-xs hover:bg-[#007AB8] disabled:opacity-60"
             >
               <Save className="h-4 w-4" aria-hidden="true" />
               <span>{saving ? 'Salvando dados...' : 'Salvar dados da empresa'}</span>
@@ -673,20 +677,20 @@ export function CompanySettingsTab() {
         description="Quando desativado (modo offline), toda recuperação é feita com validação do Dono por código de uso único."
       >
         <form onSubmit={handleSaveSettings} className="space-y-4">
-          <label className="flex cursor-pointer items-center gap-3 text-sm font-medium text-stone-800 dark:text-stone-200">
+          <label className="flex cursor-pointer items-center gap-3 text-sm font-medium text-[#0B1E38] dark:text-slate-200">
             <input
               type="checkbox"
               checked={recovery.emailRecoveryEnabled}
               onChange={(e) =>
                 setRecovery((prev) => ({ ...prev, emailRecoveryEnabled: e.target.checked }))
               }
-              className="h-4 w-4 accent-amber-500"
+              className="h-4 w-4 accent-[#0099E5]"
             />
             <span>Habilitar fluxo de recuperação por link de e-mail (quando SMTP estiver ativo)</span>
           </label>
 
           {recovery.emailRecoveryEnabled && (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <FormField label="Servidor SMTP" htmlFor="smtp-host">
                 <input
                   id="smtp-host"
@@ -696,7 +700,7 @@ export function CompanySettingsTab() {
                     setRecovery((prev) => ({ ...prev, smtpHost: e.target.value }))
                   }
                   placeholder="smtp.seudominio.com.br"
-                  className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                  className={inputClass}
                 />
               </FormField>
               <FormField label="E-mail remetente" htmlFor="smtp-from">
@@ -708,7 +712,7 @@ export function CompanySettingsTab() {
                     setRecovery((prev) => ({ ...prev, smtpFrom: e.target.value }))
                   }
                   placeholder="nao-responda@zincbuffet.com.br"
-                  className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                  className={inputClass}
                 />
               </FormField>
               <FormField label="URL pública (opcional)" htmlFor="smtp-url">
@@ -719,26 +723,26 @@ export function CompanySettingsTab() {
                   onChange={(e) =>
                     setRecovery((prev) => ({ ...prev, appPublicUrl: e.target.value }))
                   }
-                  className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                  className={inputClass}
                 />
               </FormField>
             </div>
           )}
 
           <div className="flex items-center justify-between pt-1">
-            <span className="inline-flex items-center gap-1.5 text-xs text-stone-500 dark:text-stone-400">
+            <span className="inline-flex items-center gap-1.5 text-xs text-[#64748B] dark:text-slate-400">
               <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
               Modo atual:{' '}
-              <strong>
+              <strong className="text-[#0B1E38] dark:text-slate-200">
                 {recovery.emailRecoveryEnabled ? 'Link por e-mail habilitado' : 'Offline via Dono'}
               </strong>
             </span>
             <button
               type="submit"
               disabled={savingSettings}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-xs font-semibold text-stone-800 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200"
+              className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-4 py-1.5 text-xs font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
             >
-              <Mail className="h-4 w-4 text-amber-600" aria-hidden="true" />
+              <Mail className="h-4 w-4 text-[#0099E5]" aria-hidden="true" />
               <span>{savingSettings ? 'Salvando...' : 'Salvar parâmetros'}</span>
             </button>
           </div>

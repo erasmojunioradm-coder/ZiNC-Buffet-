@@ -449,10 +449,15 @@ export function UsersAndRolesTab() {
         csvValue: (r) => `${r.name} (${r.email})`,
         render: (r) => (
           <div>
-            <p className="font-semibold text-stone-900 dark:text-stone-100">
-              {r.name} {r.isOwner && <span className="text-xs text-amber-600">(Dono)</span>}
+            <p className="font-semibold text-[#0B1E38] dark:text-slate-100">
+              {r.name}{' '}
+              {r.isOwner && (
+                <span className="text-xs font-semibold text-[#0099E5] dark:text-[#00D2FF]">
+                  (Dono)
+                </span>
+              )}
             </p>
-            <p className="text-xs text-stone-500 dark:text-stone-400">{r.email}</p>
+            <p className="text-xs text-[#64748B] dark:text-slate-400">{r.email}</p>
           </div>
         ),
       },
@@ -464,9 +469,11 @@ export function UsersAndRolesTab() {
         csvValue: (r) => r.roleName,
         render: (r) => (
           <div>
-            <span className="text-sm font-medium">{r.roleName}</span>
+            <span className="text-sm font-medium text-[#0B1E38] dark:text-slate-100">
+              {r.roleName}
+            </span>
             {r.permissionOverrides.length > 0 && (
-              <p className="text-[11px] text-amber-700 dark:text-amber-400">
+              <p className="text-[11px] font-medium text-[#0099E5] dark:text-[#00D2FF]">
                 +{r.permissionOverrides.length} ajuste(s) individuais
               </p>
             )}
@@ -479,11 +486,11 @@ export function UsersAndRolesTab() {
         csvValue: (r) => r.employee?.fullName ?? 'Sem vínculo',
         render: (r) =>
           r.employee ? (
-            <span className="text-xs text-stone-700 dark:text-stone-300">
+            <span className="text-xs text-slate-700 dark:text-slate-300">
               {r.employee.fullName} ({r.employee.jobTitle})
             </span>
           ) : (
-            <span className="text-xs text-stone-400">Conta independente</span>
+            <span className="text-xs text-slate-400">Conta independente</span>
           ),
       },
       {
@@ -505,7 +512,7 @@ export function UsersAndRolesTab() {
             <button
               type="button"
               onClick={() => openEditUser(r)}
-              className="rounded-lg border border-stone-300 px-2.5 py-1.5 text-xs font-semibold hover:bg-stone-100 dark:border-stone-700 dark:hover:bg-stone-800"
+              className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               Editar / Permissões
             </button>
@@ -516,7 +523,7 @@ export function UsersAndRolesTab() {
                 setResetResult(null);
                 setCopiedSecret(false);
               }}
-              className="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-xs font-semibold text-amber-900 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-200"
+              className="rounded-lg border border-[#0099E5]/30 bg-[#0099E5]/10 px-2.5 py-1 text-xs font-semibold text-[#007AB8] hover:bg-[#0099E5]/20 dark:border-[#0099E5]/40 dark:bg-[#0099E5]/15 dark:text-[#00D2FF]"
             >
               Redefinir senha
             </button>
@@ -537,8 +544,8 @@ export function UsersAndRolesTab() {
         csvValue: (r) => r.fullName,
         render: (r) => (
           <div>
-            <p className="font-semibold text-stone-900 dark:text-stone-100">{r.fullName}</p>
-            <p className="text-xs text-stone-500 dark:text-stone-400">
+            <p className="font-semibold text-[#0B1E38] dark:text-slate-100">{r.fullName}</p>
+            <p className="text-xs text-[#64748B] dark:text-slate-400">
               {r.cpf ? formatCPF(r.cpf) : 'CPF não informado'}
             </p>
           </div>
@@ -571,7 +578,7 @@ export function UsersAndRolesTab() {
             <button
               type="button"
               onClick={() => openEditEmployee(r)}
-              className="rounded-lg border border-stone-300 px-2.5 py-1.5 text-xs font-semibold hover:bg-stone-100 dark:border-stone-700 dark:hover:bg-stone-800"
+              className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               Editar
             </button>
@@ -594,7 +601,7 @@ export function UsersAndRolesTab() {
                   setSubTab('users');
                   setUserFormOpen(true);
                 }}
-                className="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-xs font-semibold text-amber-900 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-200"
+                className="rounded-lg border border-[#0099E5]/30 bg-[#0099E5]/10 px-2.5 py-1 text-xs font-semibold text-[#007AB8] hover:bg-[#0099E5]/20 dark:border-[#0099E5]/40 dark:bg-[#0099E5]/15 dark:text-[#00D2FF]"
               >
                 Criar conta de acesso
               </button>
@@ -609,7 +616,7 @@ export function UsersAndRolesTab() {
   const selectedRoleForUser = roles.find((r) => r.id === userRoleId);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <InlineHelp text="Cadastrar um funcionário não cria acesso ao sistema automaticamente. O Dono decide quem recebe conta de login e quais módulos e ações cada pessoa pode acessar." />
 
       <Tabs
@@ -621,7 +628,7 @@ export function UsersAndRolesTab() {
             label: 'Contas de Usuário',
             count: users.length,
             content: (
-              <div className="space-y-6">
+              <div className="space-y-4">
                 <SectionCard
                   title="Usuários com acesso ao ZiNC Buffet"
                   description="Defina perfil, permissões individuais por módulo/ação e realize redefinições seguras de senha."
@@ -629,7 +636,7 @@ export function UsersAndRolesTab() {
                     <button
                       type="button"
                       onClick={openNewUser}
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-stone-950 hover:bg-amber-400"
+                      className="inline-flex min-h-[36px] items-center gap-2 rounded-lg bg-[#0099E5] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#007AB8]"
                     >
                       <UserPlus className="h-4 w-4" aria-hidden="true" />
                       <span>Nova conta de acesso</span>
@@ -664,8 +671,8 @@ export function UsersAndRolesTab() {
                     title={editingUser ? `Editar conta — ${editingUser.name}` : 'Nova conta de usuário'}
                     description="Escolha o perfil base e personalize permissões individuais se necessário."
                   >
-                    <form onSubmit={handleSaveUser} className="space-y-6">
-                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    <form onSubmit={handleSaveUser} className="space-y-4">
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                         <FormField label="Nome completo" htmlFor="u-name" required>
                           <input
                             id="u-name"
@@ -673,7 +680,7 @@ export function UsersAndRolesTab() {
                             required
                             value={userName}
                             onChange={(e) => setUserName(e.target.value)}
-                            className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                            className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                           />
                         </FormField>
 
@@ -684,7 +691,7 @@ export function UsersAndRolesTab() {
                             required
                             value={userEmail}
                             onChange={(e) => setUserEmail(e.target.value)}
-                            className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                            className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                           />
                         </FormField>
 
@@ -694,7 +701,7 @@ export function UsersAndRolesTab() {
                             type="text"
                             value={userCpf}
                             onChange={(e) => setUserCpf(e.target.value)}
-                            className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm font-mono dark:border-stone-700 dark:bg-stone-950"
+                            className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 font-mono text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                           />
                         </FormField>
 
@@ -704,7 +711,7 @@ export function UsersAndRolesTab() {
                             type="text"
                             value={userPhone}
                             onChange={(e) => setUserPhone(e.target.value)}
-                            className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                            className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                           />
                         </FormField>
 
@@ -714,7 +721,7 @@ export function UsersAndRolesTab() {
                             value={userRoleId}
                             disabled={editingUser?.isOwner}
                             onChange={(e) => setUserRoleId(e.target.value)}
-                            className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950 disabled:opacity-60"
+                            className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                           >
                             {roles.map((r) => (
                               <option key={r.id} value={r.id}>
@@ -729,7 +736,7 @@ export function UsersAndRolesTab() {
                             id="u-emp"
                             value={userEmployeeId}
                             onChange={(e) => setUserEmployeeId(e.target.value)}
-                            className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                            className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                           >
                             <option value="">Sem vínculo</option>
                             {employees
@@ -751,7 +758,7 @@ export function UsersAndRolesTab() {
                               minLength={8}
                               value={userPassword}
                               onChange={(e) => setUserPassword(e.target.value)}
-                              className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                              className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                             />
                           </FormField>
                         )}
@@ -759,23 +766,23 @@ export function UsersAndRolesTab() {
 
                       <div className="flex flex-wrap gap-6">
                         {!editingUser?.isOwner && (
-                          <label className="flex cursor-pointer items-center gap-2 text-sm font-medium">
+                          <label className="flex cursor-pointer items-center gap-2 text-sm font-medium text-[#0B1E38] dark:text-slate-200">
                             <input
                               type="checkbox"
                               checked={userActive}
                               onChange={(e) => setUserActive(e.target.checked)}
-                              className="h-4 w-4 accent-amber-500"
+                              className="h-4 w-4 accent-[#0099E5]"
                             />
                             <span>Conta ativa</span>
                           </label>
                         )}
                         {!editingUser && (
-                          <label className="flex cursor-pointer items-center gap-2 text-sm font-medium">
+                          <label className="flex cursor-pointer items-center gap-2 text-sm font-medium text-[#0B1E38] dark:text-slate-200">
                             <input
                               type="checkbox"
                               checked={userMustChange}
                               onChange={(e) => setUserMustChange(e.target.checked)}
-                              className="h-4 w-4 accent-amber-500"
+                              className="h-4 w-4 accent-[#0099E5]"
                             />
                             <span>Exigir troca de senha no primeiro login</span>
                           </label>
@@ -783,20 +790,20 @@ export function UsersAndRolesTab() {
                       </div>
 
                       {!editingUser?.isOwner && (
-                        <div className="space-y-3 border-t border-stone-200 pt-4 dark:border-stone-800">
+                        <div className="space-y-3 border-t border-[#E2E8F0] pt-4 dark:border-slate-800">
                           <div>
-                            <h4 className="text-sm font-bold text-stone-900 dark:text-stone-100">
+                            <h4 className="text-sm font-bold text-[#0B1E38] dark:text-slate-100">
                               Permissões individuais por módulo e ação
                             </h4>
-                            <p className="text-xs text-stone-500 dark:text-stone-400">
+                            <p className="text-xs text-[#64748B] dark:text-slate-400">
                               Por padrão o usuário herda o perfil ({selectedRoleForUser?.name}). Altere abaixo apenas o que desejar liberar ou bloquear individualmente.
                             </p>
                           </div>
 
-                          <div className="max-h-80 overflow-y-auto rounded-xl border border-stone-200 p-3 dark:border-stone-800 space-y-3">
+                          <div className="max-h-72 space-y-3 overflow-y-auto rounded-[10px] border border-[#E2E8F0] p-3 dark:border-slate-800">
                             {MODULE_GROUPS.map((group) => (
                               <div key={group.module} className="space-y-1.5">
-                                <p className="text-xs font-bold text-stone-700 dark:text-stone-300">
+                                <p className="text-xs font-bold text-slate-700 dark:text-slate-300">
                                   {group.moduleLabel}
                                 </p>
                                 <div className="flex flex-wrap gap-2">
@@ -828,8 +835,8 @@ export function UsersAndRolesTab() {
                                             : state === 'deny'
                                               ? 'border-rose-500 bg-rose-50 text-rose-900 line-through dark:bg-rose-950/60 dark:text-rose-200'
                                               : inherited
-                                                ? 'border-amber-300 bg-amber-50/70 text-stone-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-stone-100'
-                                                : 'border-stone-200 bg-stone-50 text-stone-500 dark:border-stone-800 dark:bg-stone-950 dark:text-stone-400'
+                                                ? 'border-[#0099E5]/40 bg-[#0099E5]/10 text-[#0B1E38] dark:border-[#0099E5]/50 dark:bg-[#0099E5]/15 dark:text-slate-100'
+                                                : 'border-[#E2E8F0] bg-[#F4F7FA] text-[#64748B] dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400'
                                         }`}
                                       >
                                         {perm.actionLabel}
@@ -852,14 +859,14 @@ export function UsersAndRolesTab() {
                         <button
                           type="button"
                           onClick={() => setUserFormOpen(false)}
-                          className="min-h-[44px] rounded-xl border border-stone-300 px-4 py-2 text-sm font-semibold text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:text-stone-200"
+                          className="min-h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-4 py-1.5 text-sm font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                         >
                           Cancelar
                         </button>
                         <button
                           type="submit"
                           disabled={savingUser}
-                          className="min-h-[44px] rounded-xl bg-amber-500 px-5 py-2 text-sm font-semibold text-stone-950 hover:bg-amber-400 disabled:opacity-60"
+                          className="min-h-[38px] rounded-lg bg-[#0099E5] px-5 py-1.5 text-sm font-semibold text-white hover:bg-[#007AB8] disabled:opacity-60"
                         >
                           {savingUser ? 'Salvando...' : 'Salvar conta'}
                         </button>
@@ -883,7 +890,7 @@ export function UsersAndRolesTab() {
                             type="button"
                             disabled={resetLoading}
                             onClick={() => void handleIssuePasswordReset('token')}
-                            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-stone-950 hover:bg-amber-400"
+                            className="inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-[#0099E5] px-4 py-1.5 text-sm font-semibold text-white hover:bg-[#007AB8]"
                           >
                             <KeyRound className="h-4 w-4" />
                             <span>Gerar código de uso único (30 min)</span>
@@ -893,29 +900,29 @@ export function UsersAndRolesTab() {
                             type="button"
                             disabled={resetLoading}
                             onClick={() => void handleIssuePasswordReset('provisional_password')}
-                            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100"
+                            className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-4 py-1.5 text-sm font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                           >
-                            <UserCheck className="h-4 w-4 text-amber-600" />
+                            <UserCheck className="h-4 w-4 text-[#0099E5]" />
                             <span>Gerar senha provisória</span>
                           </button>
 
                           <button
                             type="button"
                             onClick={() => setResetTarget(null)}
-                            className="min-h-[44px] rounded-xl px-4 py-2 text-sm font-semibold text-stone-600 hover:bg-stone-100 dark:text-stone-400 dark:hover:bg-stone-800"
+                            className="min-h-[38px] rounded-lg px-4 py-1.5 text-sm font-semibold text-[#64748B] hover:bg-[#F1F5F9] dark:text-slate-400 dark:hover:bg-slate-800"
                           >
                             Fechar
                           </button>
                         </div>
                       ) : (
-                        <div className="rounded-2xl border border-emerald-300 bg-emerald-50 p-4 dark:border-emerald-800 dark:bg-emerald-950/40 space-y-3">
+                        <div className="space-y-3 rounded-[10px] border border-emerald-300 bg-emerald-50 p-4 dark:border-emerald-800 dark:bg-emerald-950/40">
                           <p className="text-sm font-bold text-emerald-950 dark:text-emerald-200">
                             {resetResult.mode === 'token'
                               ? 'Código de uso único gerado (válido por 30 minutos):'
                               : 'Senha provisória gerada (troca obrigatória no próximo acesso):'}
                           </p>
                           <div className="flex flex-wrap items-center gap-3">
-                            <code className="rounded-xl border border-emerald-300 bg-white px-4 py-2 font-mono text-lg font-bold tracking-wider text-stone-950 dark:border-emerald-700 dark:bg-stone-950 dark:text-stone-100">
+                            <code className="rounded-lg border border-emerald-300 bg-white px-4 py-2 font-mono text-lg font-bold tracking-wider text-[#0B1E38] dark:border-emerald-700 dark:bg-slate-950 dark:text-slate-100">
                               {resetResult.secret}
                             </code>
                             <button
@@ -924,7 +931,7 @@ export function UsersAndRolesTab() {
                                 void navigator.clipboard.writeText(resetResult.secret);
                                 setCopiedSecret(true);
                               }}
-                              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-emerald-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-600"
+                              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#10B981] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-600"
                             >
                               {copiedSecret ? (
                                 <>
@@ -944,7 +951,7 @@ export function UsersAndRolesTab() {
                                 setResetTarget(null);
                                 setResetResult(null);
                               }}
-                              className="min-h-[40px] rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs font-semibold text-stone-800 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200"
+                              className="min-h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0B1E38] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                             >
                               Concluir
                             </button>
@@ -962,7 +969,7 @@ export function UsersAndRolesTab() {
             label: 'Funcionários',
             count: employees.length,
             content: (
-              <div className="space-y-6">
+              <div className="space-y-4">
                 <SectionCard
                   title="Cadastro de funcionários do ZiNC Buffet"
                   description="Funcionários cadastrados aqui NÃO recebem conta de acesso nem área administrativa automaticamente."
@@ -970,7 +977,7 @@ export function UsersAndRolesTab() {
                     <button
                       type="button"
                       onClick={openNewEmployee}
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-stone-950 hover:bg-amber-400"
+                      className="inline-flex min-h-[36px] items-center gap-2 rounded-lg bg-[#0099E5] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#007AB8]"
                     >
                       <Users className="h-4 w-4" aria-hidden="true" />
                       <span>Cadastrar funcionário</span>
@@ -1007,7 +1014,7 @@ export function UsersAndRolesTab() {
                     }
                   >
                     <form onSubmit={handleSaveEmployee} className="space-y-4">
-                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                         <FormField label="Nome completo" htmlFor="emp-f-name" required>
                           <input
                             id="emp-f-name"
@@ -1015,7 +1022,7 @@ export function UsersAndRolesTab() {
                             required
                             value={empName}
                             onChange={(e) => setEmpName(e.target.value)}
-                            className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                            className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                           />
                         </FormField>
 
@@ -1027,7 +1034,7 @@ export function UsersAndRolesTab() {
                             value={empJobTitle}
                             onChange={(e) => setEmpJobTitle(e.target.value)}
                             placeholder="Ex.: Chef de Cozinha, Consultora, Garçom"
-                            className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                            className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                           />
                         </FormField>
 
@@ -1037,7 +1044,7 @@ export function UsersAndRolesTab() {
                             type="text"
                             value={empCpf}
                             onChange={(e) => setEmpCpf(e.target.value)}
-                            className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm font-mono dark:border-stone-700 dark:bg-stone-950"
+                            className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 font-mono text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                           />
                         </FormField>
 
@@ -1047,7 +1054,7 @@ export function UsersAndRolesTab() {
                             type="email"
                             value={empEmail}
                             onChange={(e) => setEmpEmail(e.target.value)}
-                            className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                            className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                           />
                         </FormField>
 
@@ -1057,7 +1064,7 @@ export function UsersAndRolesTab() {
                             type="text"
                             value={empPhone}
                             onChange={(e) => setEmpPhone(e.target.value)}
-                            className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                            className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                           />
                         </FormField>
 
@@ -1067,7 +1074,7 @@ export function UsersAndRolesTab() {
                             type="text"
                             value={empNotes}
                             onChange={(e) => setEmpNotes(e.target.value)}
-                            className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                            className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                           />
                         </FormField>
                       </div>
@@ -1076,14 +1083,14 @@ export function UsersAndRolesTab() {
                         <button
                           type="button"
                           onClick={() => setEmpFormOpen(false)}
-                          className="min-h-[44px] rounded-xl border border-stone-300 px-4 py-2 text-sm font-semibold"
+                          className="min-h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-4 py-1.5 text-sm font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                         >
                           Cancelar
                         </button>
                         <button
                           type="submit"
                           disabled={savingEmp}
-                          className="min-h-[44px] rounded-xl bg-amber-500 px-5 py-2 text-sm font-semibold text-stone-950 hover:bg-amber-400"
+                          className="min-h-[38px] rounded-lg bg-[#0099E5] px-5 py-1.5 text-sm font-semibold text-white hover:bg-[#007AB8] disabled:opacity-60"
                         >
                           {savingEmp ? 'Salvando...' : 'Salvar funcionário'}
                         </button>
@@ -1099,7 +1106,7 @@ export function UsersAndRolesTab() {
             label: 'Perfis e Matriz',
             count: roles.length,
             content: (
-              <div className="space-y-6">
+              <div className="space-y-4">
                 <SectionCard
                   title="Perfis de acesso e matriz de permissões"
                   description="Perfis iniciais do ZiNC Buffet editáveis pelo Dono/Administrador."
@@ -1108,7 +1115,7 @@ export function UsersAndRolesTab() {
                       <button
                         type="button"
                         onClick={openNewRole}
-                        className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-stone-950 hover:bg-amber-400"
+                        className="inline-flex min-h-[36px] items-center gap-2 rounded-lg bg-[#0099E5] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#007AB8]"
                       >
                         <Plus className="h-4 w-4" aria-hidden="true" />
                         <span>Novo perfil</span>
@@ -1116,37 +1123,37 @@ export function UsersAndRolesTab() {
                     )
                   }
                 >
-                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
                     {roles.map((r) => (
                       <div
                         key={r.id}
-                        className="flex flex-col justify-between rounded-2xl border border-stone-200 bg-stone-50/70 p-4 dark:border-stone-800 dark:bg-stone-950/60 space-y-3"
+                        className="flex flex-col justify-between space-y-3 rounded-[10px] border border-[#E2E8F0] bg-[#F4F7FA]/70 p-4 dark:border-slate-800 dark:bg-slate-950/60"
                       >
                         <div>
                           <div className="flex items-center justify-between gap-2">
-                            <span className="inline-flex items-center gap-1.5 text-sm font-bold text-stone-900 dark:text-stone-100">
-                              <Shield className="h-4 w-4 text-amber-600" aria-hidden="true" />
+                            <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0B1E38] dark:text-slate-100">
+                              <Shield className="h-4 w-4 text-[#0099E5]" aria-hidden="true" />
                               {r.name}
                             </span>
                             <StatusBadge
                               label={`${r.userCount} conta(s)`}
-                              variant={r.isAdmin ? 'warning' : 'neutral'}
+                              variant={r.isAdmin ? 'info' : 'neutral'}
                             />
                           </div>
-                          <p className="mt-1.5 text-xs text-stone-600 dark:text-stone-400">
+                          <p className="mt-1.5 text-xs text-[#64748B] dark:text-slate-400">
                             {r.description}
                           </p>
                         </div>
 
-                        <div className="flex items-center justify-between border-t border-stone-200 pt-3 dark:border-stone-800">
-                          <span className="text-xs font-mono text-stone-500">
+                        <div className="flex items-center justify-between border-t border-[#E2E8F0] pt-3 dark:border-slate-800">
+                          <span className="font-mono text-xs text-[#64748B] tabular-nums">
                             {r.permissions.length} permissões
                           </span>
                           {canManageRoles && (
                             <button
                               type="button"
                               onClick={() => openEditRole(r)}
-                              className="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900"
+                              className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-1 text-xs font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                             >
                               Editar matriz
                             </button>
@@ -1162,8 +1169,8 @@ export function UsersAndRolesTab() {
                     title={editingRole ? `Matriz do perfil — ${editingRole.name}` : 'Novo perfil'}
                     description="Marque exatamente o que este perfil pode Ver, Criar, Editar, Excluir, Aprovar e Exportar."
                   >
-                    <form onSubmit={handleSaveRole} className="space-y-5">
-                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <form onSubmit={handleSaveRole} className="space-y-4">
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <FormField label="Nome do perfil" htmlFor="role-name" required>
                           <input
                             id="role-name"
@@ -1171,7 +1178,7 @@ export function UsersAndRolesTab() {
                             required
                             value={roleName}
                             onChange={(e) => setRoleName(e.target.value)}
-                            className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                            className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                           />
                         </FormField>
 
@@ -1181,26 +1188,26 @@ export function UsersAndRolesTab() {
                             type="text"
                             value={roleDesc}
                             onChange={(e) => setRoleDesc(e.target.value)}
-                            className="min-h-[44px] w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                            className="min-h-[38px] w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                           />
                         </FormField>
                       </div>
 
-                      <div className="overflow-x-auto rounded-xl border border-stone-200 dark:border-stone-800">
+                      <div className="overflow-x-auto rounded-[10px] border border-[#E2E8F0] dark:border-slate-800">
                         <table className="w-full border-collapse text-left text-xs">
-                          <thead className="bg-stone-100 text-stone-700 dark:bg-stone-900 dark:text-stone-300">
+                          <thead className="bg-[#F1F5F9] text-[#0B1E38] dark:bg-slate-900 dark:text-slate-300">
                             <tr>
-                              <th className="px-4 py-3 font-semibold">Módulo do ZiNC Buffet</th>
-                              <th className="px-4 py-3 font-semibold">Ações permitidas</th>
+                              <th className="px-4 py-2.5 font-semibold">Módulo do ZiNC Buffet</th>
+                              <th className="px-4 py-2.5 font-semibold">Ações permitidas</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-stone-200 dark:divide-stone-800">
+                          <tbody className="divide-y divide-[#E2E8F0] dark:divide-slate-800">
                             {MODULE_GROUPS.map((group) => (
                               <tr key={group.module}>
-                                <td className="px-4 py-3 font-semibold text-stone-900 dark:text-stone-100 whitespace-nowrap">
+                                <td className="whitespace-nowrap px-4 py-2.5 font-semibold text-[#0B1E38] dark:text-slate-100">
                                   {group.moduleLabel}
                                 </td>
-                                <td className="px-4 py-3">
+                                <td className="px-4 py-2.5">
                                   <div className="flex flex-wrap gap-3">
                                     {group.permissions.map((perm) => {
                                       const checked = rolePerms.has(perm.code);
@@ -1219,7 +1226,7 @@ export function UsersAndRolesTab() {
                                               else next.delete(perm.code);
                                               setRolePerms(next);
                                             }}
-                                            className="h-4 w-4 accent-amber-500"
+                                            className="h-4 w-4 accent-[#0099E5]"
                                           />
                                           <span>{perm.actionLabel}</span>
                                         </label>
@@ -1237,14 +1244,14 @@ export function UsersAndRolesTab() {
                         <button
                           type="button"
                           onClick={() => setRoleFormOpen(false)}
-                          className="min-h-[44px] rounded-xl border border-stone-300 px-4 py-2 text-sm font-semibold"
+                          className="min-h-[38px] rounded-lg border border-[#CBD5E1] bg-white px-4 py-1.5 text-sm font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                         >
                           Cancelar
                         </button>
                         <button
                           type="submit"
                           disabled={savingRole}
-                          className="min-h-[44px] rounded-xl bg-amber-500 px-5 py-2 text-sm font-semibold text-stone-950 hover:bg-amber-400"
+                          className="min-h-[38px] rounded-lg bg-[#0099E5] px-5 py-1.5 text-sm font-semibold text-white hover:bg-[#007AB8] disabled:opacity-60"
                         >
                           {savingRole ? 'Salvando...' : 'Salvar perfil'}
                         </button>
@@ -1267,7 +1274,7 @@ export function UsersAndRolesTab() {
                   <button
                     type="button"
                     onClick={() => void loadAll()}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-stone-300 px-3 py-1.5 text-xs font-semibold hover:bg-stone-50 dark:border-stone-700 dark:hover:bg-stone-800"
+                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-semibold text-[#0B1E38] hover:bg-[#F4F7FA] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
                   >
                     <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Atualizar</span>
@@ -1275,19 +1282,19 @@ export function UsersAndRolesTab() {
                 }
               >
                 {!canAudit ? (
-                  <p className="text-sm text-stone-500">
+                  <p className="text-sm text-[#64748B]">
                     Seu perfil não possui permissão para visualizar a auditoria detalhada.
                   </p>
                 ) : (
-                  <div className="space-y-4">
+                  <div className="space-y-3">
                     <input
                       type="search"
                       value={auditFilter}
                       onChange={(e) => setAuditFilter(e.target.value)}
                       placeholder="Filtrar auditoria por usuário, ação ou resumo..."
-                      className="min-h-[44px] w-full max-w-md rounded-xl border border-stone-300 bg-white px-3.5 text-sm dark:border-stone-700 dark:bg-stone-950"
+                      className="min-h-[38px] w-full max-w-md rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm text-[#0B1E38] focus:border-[#0099E5] focus:outline-2 focus:outline-[#0099E5]/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                     />
-                    <div className="space-y-2.5 max-h-[520px] overflow-y-auto pr-1">
+                    <div className="max-h-[480px] space-y-2.5 overflow-y-auto pr-1">
                       {auditLogs
                         .filter((entry) => {
                           const q = auditFilter.trim().toLowerCase();
@@ -1301,18 +1308,18 @@ export function UsersAndRolesTab() {
                         .map((entry) => (
                           <div
                             key={entry.id}
-                            className="rounded-xl border border-stone-200 bg-stone-50/80 p-3.5 text-xs dark:border-stone-800 dark:bg-stone-950/60 space-y-1.5"
+                            className="space-y-1.5 rounded-[10px] border border-[#E2E8F0] bg-[#F4F7FA]/80 p-3 text-xs dark:border-slate-800 dark:bg-slate-950/60"
                           >
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                              <span className="inline-flex items-center gap-1.5 font-semibold text-stone-900 dark:text-stone-100">
-                                <History className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
+                              <span className="inline-flex items-center gap-1.5 font-semibold text-[#0B1E38] dark:text-slate-100">
+                                <History className="h-3.5 w-3.5 text-[#0099E5]" aria-hidden="true" />
                                 {entry.summary}
                               </span>
-                              <span className="font-mono text-[11px] text-stone-500 tabular-nums">
+                              <span className="font-mono text-[11px] text-[#64748B] tabular-nums">
                                 {formatDateTimeBR(entry.createdAt)}
                               </span>
                             </div>
-                            <p className="text-[11px] text-stone-500 dark:text-stone-400">
+                            <p className="text-[11px] text-[#64748B] dark:text-slate-400">
                               Por: <strong>{entry.actorName}</strong> ({entry.actorEmail || 'sistema'}) · Ação:{' '}
                               <code>{entry.action}</code> · Entidade: {entry.entityType}
                             </p>

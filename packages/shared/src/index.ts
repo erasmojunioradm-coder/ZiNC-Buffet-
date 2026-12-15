@@ -9,4 +9,8 @@ export * from './people.js';
 export * from './culinary.js';
 export * from './finance.js';
 export * from './inventory.js';
+export * from './events.js';
+export * from './contracts.js';
+export * from './proposals.js';
+export * from './production.js';
 export * from './diagnostics.js';

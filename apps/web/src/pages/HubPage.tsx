@@ -2,13 +2,17 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { CompanySettingsTab } from '../components/admin/CompanySettingsTab';
 import { DiagnosticsTab } from '../components/admin/DiagnosticsTab';
 import { UsersAndRolesTab } from '../components/admin/UsersAndRolesTab';
+import { ContractsHub } from '../components/contracts/ContractsHub';
 import { MenuAndCulinaryHub } from '../components/culinary/MenuAndCulinaryHub';
 import { ErrorBoundary } from '../components/diagnostics/ErrorBoundary';
+import { EventsAgendaHub } from '../components/events/EventsAgendaHub';
 import { FinanceHub } from '../components/finance/FinanceHub';
 import { InventoryHub } from '../components/inventory/InventoryHub';
 import { PurchasesAndSuppliersHub } from '../components/inventory/PurchasesAndSuppliersHub';
 import { ClientsTab } from '../components/people/ClientsTab';
 import { TeamAndConsultantsTab } from '../components/people/TeamAndConsultantsTab';
+import { ProductionHub } from '../components/production/ProductionHub';
+import { ProposalsHub } from '../components/proposals/ProposalsHub';
 import {
   EmptyState,
   InlineHelp,
@@ -89,10 +93,14 @@ export function HubPage({
     let content;
     if (item.id === 'inicio') content = <HomePage embedded />;
     else if (item.id === 'onde-fica') content = <HelpDirectoryPage embedded />;
+    else if (item.id === 'eventos-agenda') content = <EventsAgendaHub />;
     else if (item.id === 'clientes') content = <ClientsTab />;
+    else if (item.id === 'propostas-comerciais') content = <ProposalsHub />;
+    else if (item.id === 'contratos-eventos') content = <ContractsHub />;
     else if (item.id === 'cardapios-fichas') content = <MenuAndCulinaryHub />;
     else if (item.id === 'insumos-estoque') content = <InventoryHub />;
     else if (item.id === 'compras-fornecedores') content = <PurchasesAndSuppliersHub />;
+    else if (item.id === 'producao-cozinha') content = <ProductionHub />;
     else if (item.id === 'equipe-escalas') content = <TeamAndConsultantsTab />;
     else if (item.id === 'contas-fluxo') content = <FinanceHub />;
     else if (item.id === 'dados-empresa') content = <CompanySettingsTab />;

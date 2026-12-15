@@ -4,7 +4,15 @@ import { AppError, ErrorCode } from './errors.js';
 export const APP_TIMEZONE = APP_INFO.timezone;
 
 export function toUtcDate(input: Date | string): Date {
-  const date = input instanceof Date ? new Date(input.getTime()) : new Date(input);
+  let date: Date;
+  if (input instanceof Date) {
+    date = new Date(input.getTime());
+  } else {
+    const trimmed = input.trim();
+    date = /^\d{4}-\d{2}-\d{2}$/.test(trimmed)
+      ? new Date(`${trimmed}T15:00:00.000Z`)
+      : new Date(input);
+  }
   if (Number.isNaN(date.getTime())) {
     throw new AppError(ErrorCode.VALIDATION_ERROR, `Data inválida: "${String(input)}".`);
   }

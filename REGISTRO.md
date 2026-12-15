@@ -12,6 +12,10 @@ Este arquivo centraliza o registro técnico de cada etapa concluída do **ZiNC B
 - [ETAPA 06 — Insumos, fichas técnicas, cardápios e serviços do Buffet](docs/registro/etapa-06-insumos-cardapios.md) — Concluída
 - [ETAPA 07 — Financeiro base (Contas e fluxo)](docs/registro/etapa-07-financeiro-base.md) — Concluída
 - [ETAPA 08 — Estoque, compras e inventário](docs/registro/etapa-08-estoque-compras-inventario.md) — Concluída
+- [ETAPA 09 — Agenda de festas e eventos](docs/registro/etapa-09-agenda-eventos.md) — Concluída
+- [ETAPA 10 — Contratos de eventos](docs/registro/etapa-10-contratos-eventos.md) — Concluída
+- [ETAPA 11 — Propostas e orçamentos com PDF](docs/registro/etapa-11-propostas-orcamentos.md) — Concluída
+- [ETAPA 12 — Produção e Cozinha](docs/registro/etapa-12-producao-cozinha.md) — Concluída
 
 ## Documentos vivos complementares
 

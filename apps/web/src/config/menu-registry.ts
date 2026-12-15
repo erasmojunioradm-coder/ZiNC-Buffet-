@@ -181,6 +181,7 @@ export const MENU_REGISTRY: MenuRegistryItem[] = [
     description: 'Calendário de festas, datas livres, pré-reservas e alertas de conflito.',
     keywords: ['agenda', 'festas', 'eventos', 'calendario', 'aniversario', 'casamento', '15 anos'],
     stage: 9,
+    implemented: true,
   },
   {
     id: 'crm-leads',
@@ -223,6 +224,7 @@ export const MENU_REGISTRY: MenuRegistryItem[] = [
     description: 'Orçamentos de buffet com PDF anexado, versões e conversão em contrato.',
     keywords: ['proposta', 'orcamento', 'pdf', 'valores', 'convidados'],
     stage: 11,
+    implemented: true,
   },
   {
     id: 'contratos-eventos',
@@ -236,6 +238,7 @@ export const MENU_REGISTRY: MenuRegistryItem[] = [
     description: 'Modelos de contrato de buffet, assinatura digital, aditivos e versões.',
     keywords: ['contrato', 'assinatura', 'aditivo', 'clausulas', 'termo'],
     stage: 10,
+    implemented: true,
   },
 
   // 4. Cardápios e Estoque
@@ -307,6 +310,7 @@ export const MENU_REGISTRY: MenuRegistryItem[] = [
     description: 'Ficha operacional automática do contrato, cronograma D-7/D-1 e checklist da cozinha.',
     keywords: ['producao', 'cozinha', 'ficha operacional', 'preparo', 'lista de compras'],
     stage: 12,
+    implemented: true,
   },
   {
     id: 'equipe-escalas',

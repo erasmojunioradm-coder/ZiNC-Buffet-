@@ -1,8 +1,8 @@
 # ZiNC Buffet ERP — Pacote Vivo
 
-**Última etapa concluída:** ETAPA 8 — Estoque, compras e inventário  
+**Última etapa concluída:** ETAPA 12 — Produção e Cozinha  
 **Versão atual do sistema:** `0.1.0`  
-**Versão atual do esquema de banco:** `7`
+**Versão atual do esquema de banco:** `11`
 
 ## Estado atual dos módulos
 
@@ -16,12 +16,20 @@
 | Insumos, fichas técnicas, cardápios e serviços | 6 | Concluído | Insumos com conversão e perda, fichas técnicas com recálculo em cascata, pacotes de buffet, catálogo de serviços extras, importação CSV/Excel, reajuste %, duplicação, etiquetas de cozinha e relatório de consumo/desperdício |
 | Financeiro base (Contas e fluxo) | 7 | Concluído | Plano de contas, centros de custo por festa/administrativo, contas a receber/pagar com parcelamento exato em centavos, multa/juros, baixa parcial/total com estorno, despesa avulsa, bancos/caixas/transferências, comprovantes anexados e implantação de saldos iniciais (manual e CSV/Excel) |
 | Estoque, compras e inventário | 8 | Concluído | Lotes com validade e prioridade FEFO, estoque multi-localização, perdas e histórico de preços, utensílios/patrimônio com QR e depreciação, inventário físico (insumos/patrimônio) com aprovação, requisições e reservas por evento, compras com recebimento parcial/total integrado ao pagar, importação segura de NF-e XML, lista agrupada e Curva ABC |
-| Agenda, Contratos, Propostas, Produção, Pagamentos, Fechamento, Parceria, CRM, Logística, Dashboard, Fiscal, Backup | 9–22 | Pendentes | A executar na ordem |
+| Agenda de festas e eventos | 9 | Concluído | Calendário mensal e disponibilidade de finais de semana, salões próprios/parceiros com intervalo de limpeza, pré-reservas com validade, bloqueio de conflito de espaço/horário (`409` com exceção por permissão), checklist D-30..Dia D, cronograma do Dia D, lista de convidados com RSVP e restrições alimentares, anexos e contador vivo na barra lateral |
+| Contratos de eventos | 10 | Concluído | Modelos com variáveis (`MOD-xxxx`), emissão de minutas vinculadas à agenda (`CONT-xxxx`), histórico imutável de versões, assinatura eletrônica/presencial com canvas e lacre SHA-256, aditivos com aprovação gerencial e recálculo de valor/convidados, distrato, gerador PDF 1.4 offline + arquivamento em Anexos e contador lateral ao vivo |
+| Propostas e orçamentos com PDF | 11 | Concluído | Construtor por pacotes e serviços extras (`PROP-xxxx`), cálculo automático por adulto/criança e margem estimada, alçada para desconto >5% (`proposals:approve`), revisões versionadas, duplicação, PDF 1.4 offline + arquivamento e conversão atômica em Agenda + Contrato |
+| Produção e Cozinha | 12 | Concluído | Ficha operacional (`PROD-xxxx`) gerada por evento/contrato/pacote, escala automática de receitas por adulto/criança, praças de preparo, separação de insumos com saldo livre FEFO e geração de requisição, alertas de restrição alimentar, checklist D-7..Pós-Evento e PDF 1.4 offline |
+| Pagamentos, Fechamento, Parceria, CRM, Logística, Dashboard, Fiscal, Backup | 13–22 | Pendentes | A executar na ordem |
 
 ## Como o sistema funciona hoje
 
 - Ao abrir pela primeira vez sem empresa configurada, o sistema exibe o **Assistente de Primeira Configuração** (3 passos: conta do Dono, dados do ZiNC Buffet e revisão final), com o atalho **"Preencher dados de teste (1 clique)"** em ambiente de desenvolvimento/pré-visualização.
 - Após configurado, o acesso exige login com e-mail e senha (Argon2id + bloqueio temporário após 5 falhas), com botão visível **"Esqueci minha senha"** e suporte a recuperação segura pelo Dono.
+- Em **Operação e Equipe → Produção e Cozinha**, a cozinha gera fichas operacionais (`PROD-xxxx`) diretamente da Agenda/Contrato com escalonamento automático das receitas e insumos pelo número real de adultos e crianças, exibe alertas de alergias da lista de convidados, reserva lotes FEFO em 1 clique, acompanha o preparo por praça e checklist `D-7` a `Pós-Evento` e exporta/arquiva a ficha em PDF 100% offline.
+- Em **Clientes e Contratos → Propostas e Orçamentos**, a equipe comercial monta orçamentos a partir dos pacotes do cardápio e serviços extras com cálculo em tempo real de receita e margem estimada, respeita o teto de 5% para descontos sem aprovação gerencial, gera e arquiva PDFs 100% offline, acompanha revisões e converte propostas aprovadas diretamente em festa na Agenda e Contrato jurídico.
+- Em **Clientes e Contratos → Contratos de Eventos**, o usuário gerencia modelos de minuta com variáveis dinâmicas, emite contratos vinculados diretamente ao cliente e à festa da agenda, acompanha versões imutáveis, registra assinaturas com rubrica em tela e hash SHA-256, aprova aditivos com recálculo automático de convidados e valor total, formaliza distratos e gera/arquiva o PDF oficial 100% offline.
+- Em **Eventos e Agenda → Agenda de Festas**, o usuário visualiza o calendário mensal, consulta finais de semana livres, gerencia salões próprios/parceiros, agenda eventos ou pré-reservas com detecção em tempo real de conflitos de espaço/horário e acompanha checklist (`D-30` a `Dia D`), cronograma de horários, convidados/restrições alimentares e anexos — com sincronia automática no histórico do cliente e centro de custo.
 - Em **Cardápios e Estoque → Cardápios e Fichas**, o usuário gerencia insumos com conversão compra/consumo e etiquetas de identificação para cozinha, fichas técnicas com cálculo automático de custo e perda, pacotes de Buffet com margem estimada, catálogo de serviços extras, importação CSV/Excel e relatório simulado de consumo e desperdício.
 - Em **Cardápios e Estoque → Insumos e Estoque**, o usuário controla lotes com validade (**FEFO**), movimentações/perdas por local, requisições e reservas por evento (bloqueando conflito simultâneo), utensílios/patrimônio com etiquetas QR e exportação ao contador, inventário físico com aprovação gerencial (`inventory:approve`) e relatórios de Curva ABC, giro e perdas.
 - Em **Cardápios e Estoque → Compras e Fornecedores**, o usuário cria pedidos de compra manualmente ou importando XML de NF-e (com bloqueio XXE), realiza recebimento parcial ou total gerando lotes, histórico de preços, recálculo das fichas técnicas e conta a pagar no financeiro, além de gerar a lista de compras agrupada para múltiplos eventos.

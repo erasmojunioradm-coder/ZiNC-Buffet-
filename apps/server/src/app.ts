@@ -20,11 +20,15 @@ import type { DataPaths } from './paths.js';
 import { registerAdminRoutes } from './routes/admin.js';
 import { registerAttachmentRoutes } from './routes/attachments.js';
 import { registerClientRoutes } from './routes/clients.js';
+import { registerContractRoutes } from './routes/contracts.js';
 import { registerCulinaryRoutes } from './routes/culinary.js';
 import { registerDiagnosticsRoutes } from './routes/diagnostics.js';
+import { registerEventsRoutes } from './routes/events.js';
 import { registerFinanceRoutes } from './routes/finance.js';
 import { registerInventoryRoutes } from './routes/inventory.js';
+import { registerProductionRoutes } from './routes/production.js';
 import { registerProfileAndCompanyRoutes } from './routes/profile-and-company.js';
+import { registerProposalRoutes } from './routes/proposals.js';
 import { registerSetupAndAuthRoutes } from './routes/setup-and-auth.js';
 import { registerSpreadsheetRoutes } from './routes/spreadsheets.js';
 import { registerSupplierRoutes } from './routes/suppliers.js';
@@ -243,6 +247,10 @@ export async function buildServer(options: BuildServerOptions): Promise<FastifyI
   registerTeamAndConsultantRoutes(app, prisma);
   registerFinanceRoutes(app, prisma);
   registerInventoryRoutes(app, prisma);
+  registerEventsRoutes(app, prisma);
+  registerProposalRoutes(app, prisma, dataPaths);
+  registerContractRoutes(app, prisma, dataPaths);
+  registerProductionRoutes(app, prisma, dataPaths);
   registerDiagnosticsRoutes(app, prisma, diagnosticsLogger, dataPaths);
 
   if (webDistDir && fs.existsSync(webDistDir)) {

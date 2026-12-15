@@ -52,3 +52,28 @@ Este documento registra tudo o que foi implementado em código/estrutura, mas **
 2. **Importação de arquivos XML de NF-e reais de fornecedores:**
    - Testar o importador de XML de NF-e com arquivos reais emitidos pelos principais fornecedores de alimentos, bebidas e descartáveis do ZiNC Buffet, validando associação automática por EAN/nome, conversão de unidades e geração do título no Contas a Pagar.
 
+## ETAPA 9 — Pendente de teste real externo
+
+1. **Validação da agenda com calendário real e múltiplos salões simultâneos do ZiNC Buffet:**
+   - Cadastrar todos os salões próprios e espaços parceiros reais utilizados pelo ZiNC Buffet (com capacidades e intervalos reais de limpeza entre eventos) e validar com a equipe comercial a usabilidade da reserva de datas no tablet e computador em rede local.
+
+## ETAPA 10 — Pendente de teste real externo
+
+1. **Validação jurídica dos modelos padrão e impressão/leitura externa dos PDFs gerados:**
+   - Revisar com o departamento jurídico/contábil do ZiNC Buffet as cláusulas dos três modelos padrão (`MOD-PADRAO`, `MOD-CASAMENTO`, `MOD-CORP`) e validar a abertura e impressão dos PDFs exportados (`CONT-xxxx.pdf`) no Adobe Reader, navegadores e aplicativo Electron.
+2. **Assinatura eletrônica externa (ICP-Brasil / Gov.br ou provedor de assinatura por e-mail/WhatsApp):**
+   - Caso a empresa deseje certificação externa ICP-Brasil com envio por link público fora da rede local, avaliar integração futura em nuvem; a assinatura eletrônica interna com rubrica manuscrita em tela e lacre SHA-256 funciona integralmente offline.
+
+## ETAPA 11 — Pendente de teste real externo
+
+1. **Validação visual dos PDFs de orçamento e compartilhamento real via WhatsApp/E-mail:**
+   - Abrir os PDFs de propostas (`PROP-xxxx.pdf`) no Adobe Reader, Chrome e aplicativo Electron com pacotes reais de cardápio do ZiNC Buffet e validar com a equipe comercial o envio ao cliente e a conversão para contrato após aprovação.
+2. **Revisão da alçada padrão de desconto (5%) com a diretoria do ZiNC Buffet:**
+   - Confirmar se o teto de 5% de desconto sem `proposals:approve` reflete a política comercial da empresa ou se deve ser parametrizado por perfil.
+
+## ETAPA 12 — Pendente de teste real externo
+
+1. **Validação da Ficha Operacional impressa na cozinha em eventos reais:**
+   - Imprimir a ficha operacional PDF (`PROD-xxxx-ficha-operacional.pdf`) para uma festa real do ZiNC Buffet e validar com o Chef e líderes de praça a clareza da divisão por praças, alertas de alergias, separação em peso bruto e sequência de checklist `D-7` a `Pós-Evento`.
+2. **Teste de usabilidade do checklist em tablet na cozinha:**
+   - Acessar **Operação e Equipe → Produção e Cozinha** via navegador ou aplicativo Electron em tablet na cozinha durante um pré-preparo real e confirmar velocidade de marcação das tarefas e status dos pratos.

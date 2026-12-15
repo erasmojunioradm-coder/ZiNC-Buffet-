@@ -1,10 +1,15 @@
 import type { PrismaClient } from '@prisma/client';
-import { INITIAL_ROLES, PERMISSION_CATALOG } from '@zinc/shared';
+import {
+  DEFAULT_CONTRACT_TEMPLATES,
+  INITIAL_ROLES,
+  PERMISSION_CATALOG,
+} from '@zinc/shared';
 
 const DEFAULT_SEQUENCES = [
   { documentType: 'EVENT', prefix: 'EVT-', currentValue: 0, padding: 4 },
   { documentType: 'PROPOSAL', prefix: 'PROP-', currentValue: 0, padding: 4 },
   { documentType: 'CONTRACT', prefix: 'CONT-', currentValue: 0, padding: 4 },
+  { documentType: 'CONTRACT_TEMPLATE', prefix: 'MOD-', currentValue: 0, padding: 4 },
   { documentType: 'RECEIPT', prefix: 'REC-', currentValue: 0, padding: 4 },
   { documentType: 'SUPPLY', prefix: 'INS-', currentValue: 0, padding: 4 },
   { documentType: 'RECIPE', prefix: 'FIC-', currentValue: 0, padding: 4 },
@@ -17,6 +22,7 @@ const DEFAULT_SEQUENCES = [
   { documentType: 'INVENTORY', prefix: 'INV-', currentValue: 0, padding: 4 },
   { documentType: 'REQUISITION', prefix: 'REQ-', currentValue: 0, padding: 4 },
   { documentType: 'PURCHASE', prefix: 'CMP-', currentValue: 0, padding: 4 },
+  { documentType: 'PRODUCTION_ORDER', prefix: 'PROD-', currentValue: 0, padding: 4 },
 ];
 
 const DEFAULT_CHART_ACCOUNTS = [
@@ -175,7 +181,45 @@ export async function seedRolesPermissionsAndDefaults(prisma: PrismaClient): Pro
     });
   }
 
-  // 7. Configuração inicial de recuperação/e-mail
+  // 7. Salão próprio inicial padrão (apenas se ainda não houver espaços cadastrados)
+  const existingVenueCount = await prisma.eventVenue.count({ where: { companyId: 'singleton' } });
+  if (existingVenueCount === 0) {
+    await prisma.eventVenue.create({
+      data: {
+        companyId: 'singleton',
+        name: 'Salão Principal ZiNC Buffet',
+        isOwnSpace: true,
+        capacityGuests: 200,
+        turnaroundMinutes: 60,
+        defaultFeeCents: 0,
+        notes: 'Espaço principal do ZiNC Buffet.',
+        active: true,
+      },
+    });
+  }
+
+  // 7b. Modelos iniciais de contrato do ZiNC Buffet
+  const existingTemplateCount = await prisma.contractTemplate.count({
+    where: { companyId: 'singleton' },
+  });
+  if (existingTemplateCount === 0) {
+    for (const tpl of DEFAULT_CONTRACT_TEMPLATES) {
+      await prisma.contractTemplate.create({
+        data: {
+          companyId: 'singleton',
+          code: tpl.code,
+          name: tpl.name,
+          eventProfile: tpl.eventProfile,
+          description: tpl.description,
+          bodyText: tpl.bodyText,
+          isDefault: tpl.isDefault,
+          active: true,
+        },
+      });
+    }
+  }
+
+  // 8. Configuração inicial de recuperação/e-mail
   const recoverySetting = await prisma.setting.findUnique({
     where: { key: 'auth.recovery' },
   });

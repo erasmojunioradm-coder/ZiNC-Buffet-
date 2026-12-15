@@ -11,7 +11,7 @@ datasource db {
 model SystemMetadata {
   id            String   @id @default("singleton")
   appName       String   @default("ZiNC Buffet")
-  schemaVersion String   @default("7")
+  schemaVersion String   @default("11")
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 }
@@ -270,6 +270,9 @@ model Client {
   phones               ClientPhone[]
   addresses            ClientAddress[]
   events               ClientEventRecord[]
+  buffetEvents         BuffetEvent[]
+  eventContracts       EventContract[]
+  proposals            Proposal[]
   commissions          ConsultantCommission[]
 
   @@index([companyId, fullName])
@@ -384,6 +387,9 @@ model CommercialConsultant {
   createdAt            DateTime               @default(now())
   updatedAt            DateTime               @updatedAt
   commissions          ConsultantCommission[]
+  buffetEvents         BuffetEvent[]
+  eventContracts       EventContract[]
+  proposals            Proposal[]
 }
 
 model ConsultantCommission {
@@ -534,6 +540,9 @@ model BuffetPackage {
   createdAt                  DateTime            @default(now())
   updatedAt                  DateTime            @updatedAt
   items                      BuffetPackageItem[]
+  buffetEvents               BuffetEvent[]
+  proposals                  Proposal[]
+  productionOrders           ProductionOrder[]
 
   @@index([companyId, name])
   @@index([code])
@@ -608,6 +617,7 @@ model CostCenter {
   createdAt           DateTime       @default(now())
   updatedAt           DateTime       @updatedAt
   entries             FinanceEntry[]
+  buffetEvents        BuffetEvent[]
 
   @@index([companyId, type])
   @@index([clientEventRecordId])
@@ -962,6 +972,7 @@ model EventStockRequisition {
   createdAt           DateTime                    @default(now())
   updatedAt           DateTime                    @updatedAt
   items               EventStockRequisitionItem[]
+  productionOrders    ProductionOrder[]
 
   @@index([companyId, eventDate])
   @@index([status])
@@ -1041,6 +1052,463 @@ model PurchaseOrderItem {
   @@index([supplyItemId])
 }
 
+model EventVenue {
+  id                String        @id @default(cuid())
+  companyId         String        @default("singleton")
+  name              String
+  isOwnSpace        Boolean       @default(true)
+  capacityGuests    Int           @default(150)
+  turnaroundMinutes Int           @default(60)
+  defaultFeeCents   Int           @default(0)
+  address           String        @default("")
+  notes             String        @default("")
+  active            Boolean       @default(true)
+  deletedAt         DateTime?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  buffetEvents      BuffetEvent[]
+  proposals         Proposal[]
 
+  @@index([companyId, name])
+  @@index([active])
+}
+
+model BuffetEvent {
+  id                      String                     @id @default(cuid())
+  companyId               String                     @default("singleton")
+  code                    String                     @default("")
+  title                   String
+  eventType               String                     @default("Aniversário Infantil")
+  status                  String                     @default("confirmado")
+  clientId                String
+  clientEventRecordId     String?
+  consultantId            String?
+  packageId               String?
+  venueId                 String?
+  costCenterId            String?
+  venueMode               String                     @default("salao_proprio")
+  venueName               String                     @default("Salão Principal ZiNC Buffet")
+  venueAddress            String                     @default("")
+  eventDate               String
+  startTime               String                     @default("19:00")
+  endTime                 String                     @default("23:30")
+  setupMinutes            Int                        @default(120)
+  preReservationExpiresAt String                     @default("")
+  adultsCount             Int                        @default(80)
+  childrenCount           Int                        @default(20)
+  guestCount              Int                        @default(100)
+  staffPlannedCount       Int                        @default(6)
+  honoreeName             String                     @default("")
+  themeOrColors           String                     @default("")
+  contractedAmountCents   Int                        @default(0)
+  paidAmountCents         Int                        @default(0)
+  menuNotes               String                     @default("")
+  logisticsNotes          String                     @default("")
+  internalNotes           String                     @default("")
+  cancelReason            String                     @default("")
+  conflictOverrideByName  String                     @default("")
+  createdByUserId         String?
+  createdByName           String                     @default("")
+  deletedAt               DateTime?
+  createdAt               DateTime                   @default(now())
+  updatedAt               DateTime                   @updatedAt
+  client                  Client                     @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  consultant              CommercialConsultant?      @relation(fields: [consultantId], references: [id], onDelete: SetNull)
+  buffetPackage           BuffetPackage?             @relation(fields: [packageId], references: [id], onDelete: SetNull)
+  venue                   EventVenue?                @relation(fields: [venueId], references: [id], onDelete: SetNull)
+  costCenter              CostCenter?                @relation(fields: [costCenterId], references: [id], onDelete: SetNull)
+  checklistItems          BuffetEventChecklistItem[]
+  timelineItems           BuffetEventTimelineItem[]
+  guests                  BuffetEventGuest[]
+  eventContracts          EventContract[]
+  proposals               Proposal[]
+  productionOrders        ProductionOrder[]
+
+  @@index([companyId, eventDate])
+  @@index([status])
+  @@index([clientId])
+  @@index([venueId])
+  @@index([code])
+}
+
+model BuffetEventChecklistItem {
+  id              String      @id @default(cuid())
+  eventId         String
+  phase           String      @default("D-7")
+  title           String
+  dueDate         String      @default("")
+  responsibleName String      @default("")
+  completed       Boolean     @default(false)
+  completedAt     DateTime?
+  completedByName String      @default("")
+  sortOrder       Int         @default(0)
+  createdAt       DateTime    @default(now())
+  event           BuffetEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([eventId])
+}
+
+model BuffetEventTimelineItem {
+  id              String      @id @default(cuid())
+  eventId         String
+  time            String
+  title           String
+  responsibleName String      @default("")
+  durationMinutes Int         @default(30)
+  notes           String      @default("")
+  done            Boolean     @default(false)
+  sortOrder       Int         @default(0)
+  createdAt       DateTime    @default(now())
+  event           BuffetEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([eventId])
+}
+
+model BuffetEventGuest {
+  id           String      @id @default(cuid())
+  eventId      String
+  name         String
+  ageGroup     String      @default("adulto")
+  tableLabel   String      @default("")
+  rsvpStatus   String      @default("confirmado")
+  dietaryNotes String      @default("")
+  checkedIn    Boolean     @default(false)
+  notes        String      @default("")
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  event        BuffetEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([eventId])
+}
+
+model ContractTemplate {
+  id           String          @id @default(cuid())
+  companyId    String          @default("singleton")
+  code         String          @default("")
+  name         String
+  eventProfile String          @default("Geral")
+  description  String          @default("")
+  bodyText     String
+  isDefault    Boolean         @default(false)
+  active       Boolean         @default(true)
+  deletedAt    DateTime?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  contracts    EventContract[]
+
+  @@index([companyId, name])
+  @@index([active])
+}
+
+model EventContract {
+  id                  String                @id @default(cuid())
+  companyId           String                @default("singleton")
+  code                String                @default("")
+  title               String
+  status              String                @default("rascunho")
+  version             Int                   @default(1)
+  clientId            String
+  buffetEventId       String?
+  templateId          String?
+  consultantId        String?
+  contractDate        String
+  eventDate           String                @default("")
+  startTime           String                @default("19:00")
+  endTime             String                @default("23:30")
+  venueName           String                @default("Salão Principal ZiNC Buffet")
+  adultsCount         Int                   @default(80)
+  childrenCount       Int                   @default(20)
+  guestCount          Int                   @default(100)
+  baseAmountCents     Int                   @default(0)
+  discountCents       Int                   @default(0)
+  addendumsTotalCents Int                   @default(0)
+  finalAmountCents    Int                   @default(0)
+  paymentTerms        String                @default("")
+  bodyText            String
+  notes               String                @default("")
+  internalNotes       String                @default("")
+  sentForSignatureAt  DateTime?
+  signedAt            DateTime?
+  signedByName        String                @default("")
+  signedByDocument    String                @default("")
+  signedByEmail       String                @default("")
+  signatureMode       String                @default("assinatura_eletronica_interna")
+  signatureHash       String                @default("")
+  signatureDataUrl    String                @default("")
+  cancelledAt         DateTime?
+  cancelReason        String                @default("")
+  approvedByName      String                @default("")
+  createdByUserId     String?
+  createdByName       String                @default("")
+  deletedAt           DateTime?
+  createdAt           DateTime              @default(now())
+  updatedAt           DateTime              @updatedAt
+  client              Client                @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  buffetEvent         BuffetEvent?          @relation(fields: [buffetEventId], references: [id], onDelete: SetNull)
+  template            ContractTemplate?     @relation(fields: [templateId], references: [id], onDelete: SetNull)
+  consultant          CommercialConsultant? @relation(fields: [consultantId], references: [id], onDelete: SetNull)
+  versions               ContractVersion[]
+  addendums              ContractAddendum[]
+  convertedFromProposals Proposal[]
+  productionOrders       ProductionOrder[]
+
+  @@index([companyId, status])
+  @@index([clientId])
+  @@index([buffetEventId])
+  @@index([eventDate])
+  @@index([code])
+}
+
+model ContractVersion {
+  id              String        @id @default(cuid())
+  contractId      String
+  versionNumber   Int
+  changeSummary   String        @default("")
+  bodyText        String
+  amountCents     Int           @default(0)
+  guestCount      Int           @default(0)
+  createdByUserId String?
+  createdByName   String        @default("")
+  createdAt       DateTime      @default(now())
+  contract        EventContract @relation(fields: [contractId], references: [id], onDelete: Cascade)
+
+  @@index([contractId, versionNumber])
+}
+
+model ContractAddendum {
+  id               String        @id @default(cuid())
+  contractId       String
+  code             String        @default("")
+  addendumType     String        @default("acrescimo_convidados")
+  title            String
+  description      String        @default("")
+  guestDelta       Int           @default(0)
+  amountDeltaCents Int           @default(0)
+  effectiveDate    String
+  bodyText         String        @default("")
+  status           String        @default("rascunho")
+  approvedAt       DateTime?
+  approvedByName   String        @default("")
+  createdByUserId  String?
+  createdByName    String        @default("")
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  contract         EventContract @relation(fields: [contractId], references: [id], onDelete: Cascade)
+
+  @@index([contractId])
+  @@index([status])
+}
+
+model Proposal {
+  id                   String                @id @default(cuid())
+  companyId            String                @default("singleton")
+  code                 String                @default("")
+  title                String
+  status               String                @default("rascunho")
+  version              Int                   @default(1)
+  clientId             String
+  buffetEventId        String?
+  packageId            String?
+  venueId              String?
+  consultantId         String?
+  convertedContractId  String?
+  clientEventRecordId  String?
+  eventType            String                @default("Aniversário Infantil")
+  eventDate            String                @default("")
+  startTime            String                @default("19:00")
+  endTime              String                @default("23:30")
+  durationHours        Float                 @default(4.5)
+  venueMode            String                @default("salao_proprio")
+  venueName            String                @default("Salão Principal ZiNC Buffet")
+  adultsCount          Int                   @default(80)
+  childrenCount        Int                   @default(20)
+  guestCount           Int                   @default(100)
+  issueDate            String
+  validUntilDate       String
+  subtotalCents        Int                   @default(0)
+  discountPercentBps   Int                   @default(0)
+  discountCents        Int                   @default(0)
+  totalDiscountCents   Int                   @default(0)
+  finalAmountCents     Int                   @default(0)
+  estimatedCostCents   Int                   @default(0)
+  estimatedMarginCents Int                   @default(0)
+  paymentTerms         String                @default("")
+  inclusionsText       String                @default("")
+  notes                String                @default("")
+  internalNotes        String                @default("")
+  rejectionReason      String                @default("")
+  sentAt               DateTime?
+  approvedAt           DateTime?
+  rejectedAt           DateTime?
+  convertedAt          DateTime?
+  approvedByName       String                @default("")
+  createdByUserId      String?
+  createdByName        String                @default("")
+  deletedAt            DateTime?
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+  client               Client                @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  buffetEvent          BuffetEvent?          @relation(fields: [buffetEventId], references: [id], onDelete: SetNull)
+  buffetPackage        BuffetPackage?        @relation(fields: [packageId], references: [id], onDelete: SetNull)
+  venue                EventVenue?           @relation(fields: [venueId], references: [id], onDelete: SetNull)
+  consultant           CommercialConsultant? @relation(fields: [consultantId], references: [id], onDelete: SetNull)
+  convertedContract    EventContract?        @relation(fields: [convertedContractId], references: [id], onDelete: SetNull)
+  items                ProposalItem[]
+  versions             ProposalVersion[]
+
+  @@index([companyId, status])
+  @@index([clientId])
+  @@index([buffetEventId])
+  @@index([validUntilDate])
+  @@index([code])
+}
+
+model ProposalItem {
+  id                      String   @id @default(cuid())
+  proposalId              String
+  itemType                String   @default("item_personalizado")
+  billingBasis            String   @default("fixo")
+  referenceId             String?
+  code                    String   @default("")
+  name                    String
+  description             String   @default("")
+  quantity                Float    @default(1)
+  unitPriceCents          Int      @default(0)
+  unitCostCents           Int      @default(0)
+  totalCents              Int      @default(0)
+  estimatedCostTotalCents Int      @default(0)
+  sortOrder               Int      @default(0)
+  proposal                Proposal @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+
+  @@index([proposalId])
+}
+
+model ProposalVersion {
+  id               String   @id @default(cuid())
+  proposalId       String
+  versionNumber    Int
+  changeSummary    String   @default("")
+  snapshotJson     String   @default("{}")
+  adultsCount      Int      @default(0)
+  childrenCount    Int      @default(0)
+  guestCount       Int      @default(0)
+  finalAmountCents Int      @default(0)
+  createdByUserId  String?
+  createdByName    String   @default("")
+  createdAt        DateTime @default(now())
+  proposal         Proposal @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+
+  @@index([proposalId, versionNumber])
+}
+
+model ProductionOrder {
+  id                  String                      @id @default(cuid())
+  companyId           String                      @default("singleton")
+  code                String                      @default("")
+  title               String
+  status              String                      @default("planejada")
+  buffetEventId       String
+  contractId          String?
+  packageId           String?
+  requisitionId       String?
+  eventTitle          String
+  eventDate           String
+  startTime           String                      @default("19:00")
+  endTime             String                      @default("23:30")
+  venueName           String                      @default("Salão Principal ZiNC Buffet")
+  clientName          String                      @default("")
+  adultsCount         Int                         @default(80)
+  childrenCount       Int                         @default(20)
+  guestCount          Int                         @default(100)
+  responsibleName     String                      @default("")
+  dietarySummary      String                      @default("")
+  kitchenNotes        String                      @default("")
+  timelineSummaryJson String                      @default("[]")
+  createdByUserId     String?
+  createdByName       String                      @default("")
+  deletedAt           DateTime?
+  createdAt           DateTime                    @default(now())
+  updatedAt           DateTime                    @updatedAt
+  buffetEvent         BuffetEvent                 @relation(fields: [buffetEventId], references: [id], onDelete: Restrict)
+  contract            EventContract?              @relation(fields: [contractId], references: [id], onDelete: SetNull)
+  buffetPackage       BuffetPackage?              @relation(fields: [packageId], references: [id], onDelete: SetNull)
+  requisition         EventStockRequisition?      @relation(fields: [requisitionId], references: [id], onDelete: SetNull)
+  dishes              ProductionOrderDish[]
+  ingredients         ProductionOrderIngredient[]
+  tasks               ProductionOrderTask[]
+
+  @@index([companyId, eventDate])
+  @@index([status])
+  @@index([buffetEventId])
+  @@index([contractId])
+  @@index([code])
+}
+
+model ProductionOrderDish {
+  id                 String          @id @default(cuid())
+  productionOrderId  String
+  recipeId           String?
+  recipeCode         String          @default("")
+  recipeName         String
+  category           String          @default("pratos_principais")
+  station            String          @default("cozinha_quente")
+  servingsMultiplier Float           @default(1)
+  yieldPortions      Float           @default(10)
+  yieldUnit          String          @default("porções")
+  scaleFactor        Float           @default(1)
+  plannedPortions    Float           @default(100)
+  preparedPortions   Float           @default(0)
+  status             String          @default("pendente")
+  prepSummary        String          @default("")
+  cakeDetails        String          @default("")
+  notes              String          @default("")
+  sortOrder          Int             @default(0)
+  productionOrder    ProductionOrder @relation(fields: [productionOrderId], references: [id], onDelete: Cascade)
+
+  @@index([productionOrderId])
+  @@index([station])
+}
+
+model ProductionOrderIngredient {
+  id                String          @id @default(cuid())
+  productionOrderId String
+  supplyItemId      String
+  supplyCode        String          @default("")
+  supplyName        String
+  consumptionUnit   String          @default("g")
+  purchaseUnit      String          @default("kg")
+  conversionFactor  Float           @default(1000)
+  storageLocation   String          @default("despensa_seca")
+  grossRequiredQty  Float           @default(0)
+  netRequiredQty    Float           @default(0)
+  sourceRecipesJson String          @default("[]")
+  notes             String          @default("")
+  sortOrder         Int             @default(0)
+  productionOrder   ProductionOrder @relation(fields: [productionOrderId], references: [id], onDelete: Cascade)
+
+  @@index([productionOrderId])
+  @@index([supplyItemId])
+}
+
+model ProductionOrderTask {
+  id                String          @id @default(cuid())
+  productionOrderId String
+  phase             String          @default("D-1")
+  station           String          @default("cozinha_quente")
+  title             String
+  dueDate           String          @default("")
+  scheduledTime     String          @default("")
+  responsibleName   String          @default("")
+  completed         Boolean         @default(false)
+  completedAt       DateTime?
+  completedByName   String          @default("")
+  notes             String          @default("")
+  sortOrder         Int             @default(0)
+  productionOrder   ProductionOrder @relation(fields: [productionOrderId], references: [id], onDelete: Cascade)
+
+  @@index([productionOrderId])
+  @@index([phase])
+  @@index([completed])
+}
 
 

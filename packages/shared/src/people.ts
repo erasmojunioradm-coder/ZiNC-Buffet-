@@ -157,6 +157,9 @@ export const ATTACHMENT_ENTITY_TYPES = [
   'PurchaseOrder',
   'EventStockRequisition',
   'ProductionOrder',
+  'PaymentTransaction',
+  'EventClosing',
+  'CrmLead',
 ] as const;
 export type AttachmentEntityType = (typeof ATTACHMENT_ENTITY_TYPES)[number];
 

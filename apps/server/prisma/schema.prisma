@@ -11,7 +11,7 @@ datasource db {
 model SystemMetadata {
   id            String   @id @default("singleton")
   appName       String   @default("ZiNC Buffet")
-  schemaVersion String   @default("11")
+  schemaVersion String   @default("14")
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 }
@@ -274,6 +274,8 @@ model Client {
   eventContracts       EventContract[]
   proposals            Proposal[]
   commissions          ConsultantCommission[]
+  paymentTransactions  PaymentTransaction[]
+  crmLeads             CrmLead[]
 
   @@index([companyId, fullName])
   @@index([companyId, document])
@@ -390,6 +392,7 @@ model CommercialConsultant {
   buffetEvents         BuffetEvent[]
   eventContracts       EventContract[]
   proposals            Proposal[]
+  crmLeads             CrmLead[]
 }
 
 model ConsultantCommission {
@@ -543,6 +546,7 @@ model BuffetPackage {
   buffetEvents               BuffetEvent[]
   proposals                  Proposal[]
   productionOrders           ProductionOrder[]
+  crmLeads                   CrmLead[]
 
   @@index([companyId, name])
   @@index([code])
@@ -642,6 +646,8 @@ model BankAccount {
   settlements         FinanceSettlement[]
   transfersOut        BankTransfer[]      @relation("BankTransferSource")
   transfersIn         BankTransfer[]      @relation("BankTransferTarget")
+  cardTerminals       CardTerminal[]
+  paymentTransactions PaymentTransaction[]
 
   @@index([companyId, active])
 }
@@ -731,8 +737,9 @@ model FinanceInstallment {
   notes             String              @default("")
   createdAt         DateTime            @default(now())
   updatedAt         DateTime            @updatedAt
-  entry             FinanceEntry        @relation(fields: [entryId], references: [id], onDelete: Cascade)
-  settlements       FinanceSettlement[]
+  entry               FinanceEntry         @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  settlements         FinanceSettlement[]
+  paymentTransactions PaymentTransaction[]
 
   @@index([companyId, dueDate])
   @@index([entryId])
@@ -1068,6 +1075,7 @@ model EventVenue {
   updatedAt         DateTime      @updatedAt
   buffetEvents      BuffetEvent[]
   proposals         Proposal[]
+  crmLeads          CrmLead[]
 
   @@index([companyId, name])
   @@index([active])
@@ -1123,6 +1131,9 @@ model BuffetEvent {
   eventContracts          EventContract[]
   proposals               Proposal[]
   productionOrders        ProductionOrder[]
+  paymentTransactions     PaymentTransaction[]
+  eventClosings           EventClosing[]
+  convertedFromCrmLeads   CrmLead[]
 
   @@index([companyId, eventDate])
   @@index([status])
@@ -1251,6 +1262,7 @@ model EventContract {
   addendums              ContractAddendum[]
   convertedFromProposals Proposal[]
   productionOrders       ProductionOrder[]
+  paymentTransactions    PaymentTransaction[]
 
   @@index([companyId, status])
   @@index([clientId])
@@ -1355,6 +1367,7 @@ model Proposal {
   convertedContract    EventContract?        @relation(fields: [convertedContractId], references: [id], onDelete: SetNull)
   items                ProposalItem[]
   versions             ProposalVersion[]
+  convertedFromCrmLeads CrmLead[]
 
   @@index([companyId, status])
   @@index([clientId])
@@ -1510,5 +1523,294 @@ model ProductionOrderTask {
   @@index([phase])
   @@index([completed])
 }
+
+model CardTerminal {
+  id                          String               @id @default(cuid())
+  companyId                   String               @default("singleton")
+  name                        String
+  brand                       String               @default("SumUp")
+  model                       String               @default("Solo")
+  serialNumber                String               @default("")
+  connectionMode              String               @default("sumup_solo")
+  defaultBankAccountId        String?
+  debitFeeBps                 Int                  @default(135)
+  creditCashFeeBps            Int                  @default(310)
+  creditInstallment2To6FeeBps Int                  @default(490)
+  creditInstallment7To12FeeBps Int                 @default(690)
+  pixMachineFeeBps            Int                  @default(0)
+  anticipationFeeBps          Int                  @default(0)
+  settlementDaysDebit         Int                  @default(1)
+  settlementDaysCredit        Int                  @default(1)
+  settlementDaysPix           Int                  @default(0)
+  isDefault                   Boolean              @default(false)
+  active                      Boolean              @default(true)
+  notes                       String               @default("")
+  deletedAt                   DateTime?
+  createdAt                   DateTime             @default(now())
+  updatedAt                   DateTime             @updatedAt
+  defaultBankAccount          BankAccount?         @relation(fields: [defaultBankAccountId], references: [id], onDelete: SetNull)
+  transactions                PaymentTransaction[]
+
+  @@index([companyId, active])
+  @@index([brand])
+}
+
+model PaymentTransaction {
+  id                     String              @id @default(cuid())
+  companyId              String              @default("singleton")
+  code                   String              @default("")
+  title                  String
+  channel                String              @default("pix_estatico_copia_cola")
+  status                 String              @default("pendente")
+  terminalId             String?
+  clientId               String?
+  buffetEventId          String?
+  contractId             String?
+  financeInstallmentId   String?
+  financeSettlementId    String?
+  bankAccountId          String?
+  grossAmountCents       Int                 @default(0)
+  feeBps                 Int                 @default(0)
+  feeAmountCents         Int                 @default(0)
+  netAmountCents         Int                 @default(0)
+  refundedAmountCents    Int                 @default(0)
+  installmentsCount      Int                 @default(1)
+  installmentAmountCents Int                 @default(0)
+  issueDate              String
+  dueDate                String              @default("")
+  expectedSettlementDate String              @default("")
+  settledDate            String              @default("")
+  paidAt                 DateTime?
+  pixTxid                String              @default("")
+  pixKeyUsed             String              @default("")
+  pixPayload             String              @default("")
+  paymentLinkUrl         String              @default("")
+  cardBrandLabel         String              @default("")
+  cardLast4              String              @default("")
+  nsuOrAuthCode          String              @default("")
+  endToEndId             String              @default("")
+  reconciled             Boolean             @default(false)
+  reconciledAt           DateTime?
+  reconciledByName       String              @default("")
+  reconciledNote         String              @default("")
+  notes                  String              @default("")
+  createdByUserId        String?
+  createdByName          String              @default("")
+  deletedAt              DateTime?
+  createdAt              DateTime            @default(now())
+  updatedAt              DateTime            @updatedAt
+  terminal               CardTerminal?       @relation(fields: [terminalId], references: [id], onDelete: SetNull)
+  client                 Client?             @relation(fields: [clientId], references: [id], onDelete: SetNull)
+  buffetEvent            BuffetEvent?        @relation(fields: [buffetEventId], references: [id], onDelete: SetNull)
+  contract               EventContract?      @relation(fields: [contractId], references: [id], onDelete: SetNull)
+  financeInstallment     FinanceInstallment? @relation(fields: [financeInstallmentId], references: [id], onDelete: SetNull)
+  bankAccount            BankAccount?        @relation(fields: [bankAccountId], references: [id], onDelete: SetNull)
+  refunds                PaymentRefund[]
+
+  @@index([companyId, status])
+  @@index([channel])
+  @@index([issueDate])
+  @@index([terminalId])
+  @@index([clientId])
+  @@index([buffetEventId])
+  @@index([financeInstallmentId])
+  @@index([code])
+}
+
+model PaymentRefund {
+  id              String             @id @default(cuid())
+  companyId       String             @default("singleton")
+  transactionId   String
+  refundCode      String             @default("")
+  amountCents     Int
+  reason          String
+  financeReversed Boolean            @default(false)
+  createdByUserId String?
+  createdByName   String             @default("")
+  createdAt       DateTime           @default(now())
+  transaction     PaymentTransaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+
+  @@index([transactionId])
+  @@index([companyId])
+}
+
+model EventClosing {
+  id                        String             @id @default(cuid())
+  companyId                 String             @default("singleton")
+  code                      String             @default("")
+  buffetEventId             String
+  costCenterId              String?
+  title                     String
+  status                    String             @default("rascunho")
+  eventDate                 String             @default("")
+  clientName                String             @default("")
+  venueName                 String             @default("")
+  guestCount                Int                @default(0)
+  partnerName               String             @default("Parceria Comercial")
+  contractRevenueCents      Int                @default(0)
+  receivedAmountCents       Int                @default(0)
+  extraRevenueCents         Int                @default(0)
+  discountsCents            Int                @default(0)
+  grossRevenueCents         Int                @default(0)
+  paymentFeesCents          Int                @default(0)
+  taxPercentBps             Int                @default(0)
+  taxDeductionCents         Int                @default(0)
+  netRevenueCents           Int                @default(0)
+  structureFeeBps           Int                @default(3000)
+  structureBase             String             @default("receita_bruta")
+  structureFeeOverrideCents Int?
+  structureFeeCents         Int                @default(0)
+  autoSuppliesCostCents     Int                @default(0)
+  autoFinanceExpensesCents  Int                @default(0)
+  autoCommissionsCents      Int                @default(0)
+  pixPurchasesCents         Int                @default(0)
+  manualStaffCostsCents     Int                @default(0)
+  manualOtherCostsCents     Int                @default(0)
+  totalDirectCostsCents     Int                @default(0)
+  distributableProfitCents  Int                @default(0)
+  marginPercentBps          Int                @default(0)
+  zincShareBps              Int                @default(5000)
+  partnerShareBps           Int                @default(5000)
+  zincProfitShareCents      Int                @default(0)
+  partnerProfitShareCents   Int                @default(0)
+  zincReimbursementCents    Int                @default(0)
+  partnerReimbursementCents Int                @default(0)
+  zincTotalRetentionCents   Int                @default(0)
+  partnerNetTransferCents   Int                @default(0)
+  partnerFinanceEntryId     String?
+  sourceSnapshotJson        String             @default("{}")
+  lastSyncedAt              DateTime           @default(now())
+  concludedAt               DateTime?
+  concludedByName           String             @default("")
+  reopenedAt                DateTime?
+  reopenReason              String             @default("")
+  notes                     String             @default("")
+  partnerNotes              String             @default("")
+  createdByUserId           String?
+  createdByName             String             @default("")
+  deletedAt                 DateTime?
+  createdAt                 DateTime           @default(now())
+  updatedAt                 DateTime           @updatedAt
+  buffetEvent               BuffetEvent        @relation(fields: [buffetEventId], references: [id], onDelete: Restrict)
+  items                     EventClosingItem[]
+
+  @@index([companyId, status])
+  @@index([buffetEventId])
+  @@index([eventDate])
+  @@index([code])
+}
+
+model EventClosingItem {
+  id               String       @id @default(cuid())
+  companyId        String       @default("singleton")
+  closingId        String
+  itemType         String
+  categoryLabel    String       @default("")
+  description      String
+  amountCents      Int
+  occurredDate     String       @default("")
+  paidBy           String       @default("caixa_evento")
+  pixKey           String       @default("")
+  pixTxidOrReceipt String       @default("")
+  payeeName        String       @default("")
+  reimbursed       Boolean      @default(false)
+  financeEntryId   String?
+  notes            String       @default("")
+  createdByUserId  String?
+  createdByName    String       @default("")
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+  closing          EventClosing @relation(fields: [closingId], references: [id], onDelete: Cascade)
+
+  @@index([closingId])
+  @@index([itemType])
+  @@index([paidBy])
+}
+
+model CrmLead {
+  id                   String                @id @default(cuid())
+  companyId            String                @default("singleton")
+  code                 String                @default("")
+  title                String
+  contactName          String
+  phone                String                @default("")
+  whatsapp             String                @default("")
+  email                String                @default("")
+  origin               String                @default("WhatsApp")
+  eventType            String                @default("Aniversário Infantil")
+  preferredDate        String                @default("")
+  preferredStartTime   String                @default("19:00")
+  preferredEndTime     String                @default("23:30")
+  adultsCount          Int                   @default(80)
+  childrenCount        Int                   @default(20)
+  guestCount           Int                   @default(100)
+  estimatedBudgetCents Int                   @default(0)
+  temperature          String                @default("morno")
+  stage                String                @default("novo_contato")
+  lossReason           String                @default("")
+  venueMode            String                @default("salao_proprio")
+  venueId              String?
+  venueName            String                @default("")
+  packageId            String?
+  consultantId         String?
+  clientId             String?
+  convertedEventId     String?
+  convertedProposalId  String?
+  nextFollowUpDate     String                @default("")
+  nextFollowUpNote     String                @default("")
+  lastContactAt        DateTime              @default(now())
+  tastingDate          String                @default("")
+  tastingTime          String                @default("")
+  tastingLocation      String                @default("")
+  tastingStatus        String                @default("nenhuma")
+  tastingMenuNotes     String                @default("")
+  tastingGuestsCount   Int                   @default(2)
+  notes                String                @default("")
+  internalNotes        String                @default("")
+  wonAt                DateTime?
+  lostAt               DateTime?
+  createdByUserId      String?
+  createdByName        String                @default("")
+  deletedAt            DateTime?
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+  client               Client?               @relation(fields: [clientId], references: [id], onDelete: SetNull)
+  consultant           CommercialConsultant? @relation(fields: [consultantId], references: [id], onDelete: SetNull)
+  venue                EventVenue?           @relation(fields: [venueId], references: [id], onDelete: SetNull)
+  buffetPackage        BuffetPackage?        @relation(fields: [packageId], references: [id], onDelete: SetNull)
+  convertedEvent       BuffetEvent?          @relation(fields: [convertedEventId], references: [id], onDelete: SetNull)
+  convertedProposal    Proposal?             @relation(fields: [convertedProposalId], references: [id], onDelete: SetNull)
+  interactions         CrmInteraction[]
+
+  @@index([companyId, stage])
+  @@index([temperature])
+  @@index([nextFollowUpDate])
+  @@index([tastingDate])
+  @@index([consultantId])
+  @@index([clientId])
+  @@index([code])
+}
+
+model CrmInteraction {
+  id              String   @id @default(cuid())
+  companyId       String   @default("singleton")
+  leadId          String
+  interactionType String   @default("whatsapp")
+  subject         String
+  summary         String
+  occurredDate    String   @default("")
+  occurredTime    String   @default("")
+  createdByUserId String?
+  createdByName   String   @default("")
+  createdAt       DateTime @default(now())
+  lead            CrmLead  @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  @@index([leadId])
+  @@index([occurredDate])
+  @@index([interactionType])
+}
+
+
+
 
 

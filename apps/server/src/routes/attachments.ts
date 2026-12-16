@@ -26,7 +26,9 @@ const VIEW_PERMISSIONS = [
   'contracts:view',
   'production:view',
   'finance:view',
+  'payments:view',
   'closing:view',
+  'crm:view',
   'admin:users',
 ];
 
@@ -47,7 +49,12 @@ const CREATE_PERMISSIONS = [
   'contracts:edit',
   'production:edit',
   'finance:create',
+  'payments:create',
+  'payments:edit',
+  'closing:create',
   'closing:edit',
+  'crm:create',
+  'crm:edit',
   'admin:users',
 ];
 
@@ -70,7 +77,12 @@ const DELETE_PERMISSIONS = [
   'contracts:delete',
   'production:edit',
   'finance:edit',
+  'closing:edit',
+  'closing:approve',
   'finance:delete',
+  'payments:edit',
+  'crm:edit',
+  'crm:delete',
   'admin:users',
 ];
 

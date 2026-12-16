@@ -16,6 +16,9 @@ Este arquivo centraliza o registro técnico de cada etapa concluída do **ZiNC B
 - [ETAPA 10 — Contratos de eventos](docs/registro/etapa-10-contratos-eventos.md) — Concluída
 - [ETAPA 11 — Propostas e orçamentos com PDF](docs/registro/etapa-11-propostas-orcamentos.md) — Concluída
 - [ETAPA 12 — Produção e Cozinha](docs/registro/etapa-12-producao-cozinha.md) — Concluída
+- [ETAPA 13 — Pix e Maquininhas](docs/registro/etapa-13-pix-maquininhas.md) — Concluída
+- [ETAPA 14 — Fechamento e Parceria](docs/registro/etapa-14-fechamento-parceria.md) — Concluída
+- [ETAPA 15 — CRM e Atendimentos](docs/registro/etapa-15-crm-atendimentos.md) — Concluída
 
 ## Documentos vivos complementares
 

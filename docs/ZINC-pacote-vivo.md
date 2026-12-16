@@ -1,8 +1,8 @@
 # ZiNC Buffet ERP — Pacote Vivo
 
-**Última etapa concluída:** ETAPA 12 — Produção e Cozinha  
+**Última etapa concluída:** ETAPA 15 — CRM e Atendimentos  
 **Versão atual do sistema:** `0.1.0`  
-**Versão atual do esquema de banco:** `11`
+**Versão atual do esquema de banco:** `14`
 
 ## Estado atual dos módulos
 
@@ -20,12 +20,18 @@
 | Contratos de eventos | 10 | Concluído | Modelos com variáveis (`MOD-xxxx`), emissão de minutas vinculadas à agenda (`CONT-xxxx`), histórico imutável de versões, assinatura eletrônica/presencial com canvas e lacre SHA-256, aditivos com aprovação gerencial e recálculo de valor/convidados, distrato, gerador PDF 1.4 offline + arquivamento em Anexos e contador lateral ao vivo |
 | Propostas e orçamentos com PDF | 11 | Concluído | Construtor por pacotes e serviços extras (`PROP-xxxx`), cálculo automático por adulto/criança e margem estimada, alçada para desconto >5% (`proposals:approve`), revisões versionadas, duplicação, PDF 1.4 offline + arquivamento e conversão atômica em Agenda + Contrato |
 | Produção e Cozinha | 12 | Concluído | Ficha operacional (`PROD-xxxx`) gerada por evento/contrato/pacote, escala automática de receitas por adulto/criança, praças de preparo, separação de insumos com saldo livre FEFO e geração de requisição, alertas de restrição alimentar, checklist D-7..Pós-Evento e PDF 1.4 offline |
-| Pagamentos, Fechamento, Parceria, CRM, Logística, Dashboard, Fiscal, Backup | 13–22 | Pendentes | A executar na ordem |
+| Pix e Maquininhas | 13 | Concluído | Gerador Pix EMV BR Code offline + QR SVG, cadastro de maquininhas (SumUp e outras marcas) com taxas por modalidade, cálculo automático de líquido, baixa automática em parcelas a receber, estorno parcial/total (`payments:approve`), conciliação e exportação CSV |
+| Fechamento e Parceria | 14 | Concluído | Base única da festa (`FEC-xxxx`), DRE consolidada, 30% estrutura ZiNC, Pix de compras com espelhamento no Financeiro, divisão ZiNC × Parceria com reembolsos, conclusão/reabertura (`closing:approve`), PDFs ZiNC/Parceria offline e CSV |
+| CRM e Atendimentos | 15 | Concluído | Funil Kanban comercial (`CRM-xxxx`), temperatura, degustações agendadas, fila de retornos, checagem ao vivo de conflito na Agenda, conversão atômica em Cliente + Proposta (`PROP-xxxx`) + Agenda (`EVT-xxxx`), atalhos WhatsApp e CSV |
+| Logística, Dashboard, Fiscal, Backup | 16–22 | Pendentes | A executar na ordem |
 
 ## Como o sistema funciona hoje
 
 - Ao abrir pela primeira vez sem empresa configurada, o sistema exibe o **Assistente de Primeira Configuração** (3 passos: conta do Dono, dados do ZiNC Buffet e revisão final), com o atalho **"Preencher dados de teste (1 clique)"** em ambiente de desenvolvimento/pré-visualização.
 - Após configurado, o acesso exige login com e-mail e senha (Argon2id + bloqueio temporário após 5 falhas), com botão visível **"Esqueci minha senha"** e suporte a recuperação segura pelo Dono.
+- Em **Eventos e Agenda → CRM e Atendimentos**, a equipe comercial acompanha interessados em funil Kanban de 7 etapas (`CRM-xxxx`), verifica na hora se a data e o salão desejados estão livres na Agenda, agenda degustações, copia ou abre mensagens de retorno no WhatsApp, controla follow-ups em atraso e converte leads diretamente em Cliente, Proposta Comercial e pré-reserva na Agenda.
+- Em **Financeiro → Fechamento e Parceria**, o sistema consolida automaticamente na Base Única da festa os contratos vigentes, taxas de cartão, requisições de estoque, despesas do centro de custo e comissões; calcula a DRE com reserva de **30% de estrutura ZiNC**, permite lançar extras e **Pix de compras** (com reembolso ZiNC/Parceria), conclui o acerto gerando o repasse a pagar no Financeiro e emite os PDFs offline do **Relatório ZiNC** e do **Demonstrativo de Parceria**.
+- Em **Financeiro → Pix e Maquininhas**, a equipe gera cobranças Pix com QR Code SVG offline e Copia e Cola (padrão BCB EMV), registra links e vendas em maquininhas cadastradas (SumUp e outras operadoras) com cálculo automático de taxa e valor líquido, confirma recebimentos dando baixa automática nas parcelas em aberto, aplica estornos parciais/totais com alçada gerencial e exporta a conciliação em CSV.
 - Em **Operação e Equipe → Produção e Cozinha**, a cozinha gera fichas operacionais (`PROD-xxxx`) diretamente da Agenda/Contrato com escalonamento automático das receitas e insumos pelo número real de adultos e crianças, exibe alertas de alergias da lista de convidados, reserva lotes FEFO em 1 clique, acompanha o preparo por praça e checklist `D-7` a `Pós-Evento` e exporta/arquiva a ficha em PDF 100% offline.
 - Em **Clientes e Contratos → Propostas e Orçamentos**, a equipe comercial monta orçamentos a partir dos pacotes do cardápio e serviços extras com cálculo em tempo real de receita e margem estimada, respeita o teto de 5% para descontos sem aprovação gerencial, gera e arquiva PDFs 100% offline, acompanha revisões e converte propostas aprovadas diretamente em festa na Agenda e Contrato jurídico.
 - Em **Clientes e Contratos → Contratos de Eventos**, o usuário gerencia modelos de minuta com variáveis dinâmicas, emite contratos vinculados diretamente ao cliente e à festa da agenda, acompanha versões imutáveis, registra assinaturas com rubrica em tela e hash SHA-256, aprova aditivos com recálculo automático de convidados e valor total, formaliza distratos e gera/arquiva o PDF oficial 100% offline.

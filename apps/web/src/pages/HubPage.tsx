@@ -3,6 +3,7 @@ import { CompanySettingsTab } from '../components/admin/CompanySettingsTab';
 import { DiagnosticsTab } from '../components/admin/DiagnosticsTab';
 import { UsersAndRolesTab } from '../components/admin/UsersAndRolesTab';
 import { ContractsHub } from '../components/contracts/ContractsHub';
+import { CrmHub } from '../components/crm/CrmHub';
 import { MenuAndCulinaryHub } from '../components/culinary/MenuAndCulinaryHub';
 import { ErrorBoundary } from '../components/diagnostics/ErrorBoundary';
 import { EventsAgendaHub } from '../components/events/EventsAgendaHub';
@@ -10,7 +11,9 @@ import { FinanceHub } from '../components/finance/FinanceHub';
 import { InventoryHub } from '../components/inventory/InventoryHub';
 import { PurchasesAndSuppliersHub } from '../components/inventory/PurchasesAndSuppliersHub';
 import { ClientsTab } from '../components/people/ClientsTab';
+import { ClosingHub } from '../components/closing/ClosingHub';
 import { TeamAndConsultantsTab } from '../components/people/TeamAndConsultantsTab';
+import { PaymentsHub } from '../components/payments/PaymentsHub';
 import { ProductionHub } from '../components/production/ProductionHub';
 import { ProposalsHub } from '../components/proposals/ProposalsHub';
 import {
@@ -94,6 +97,7 @@ export function HubPage({
     if (item.id === 'inicio') content = <HomePage embedded />;
     else if (item.id === 'onde-fica') content = <HelpDirectoryPage embedded />;
     else if (item.id === 'eventos-agenda') content = <EventsAgendaHub />;
+    else if (item.id === 'crm-leads') content = <CrmHub />;
     else if (item.id === 'clientes') content = <ClientsTab />;
     else if (item.id === 'propostas-comerciais') content = <ProposalsHub />;
     else if (item.id === 'contratos-eventos') content = <ContractsHub />;
@@ -103,6 +107,8 @@ export function HubPage({
     else if (item.id === 'producao-cozinha') content = <ProductionHub />;
     else if (item.id === 'equipe-escalas') content = <TeamAndConsultantsTab />;
     else if (item.id === 'contas-fluxo') content = <FinanceHub />;
+    else if (item.id === 'fechamento-eventos') content = <ClosingHub />;
+    else if (item.id === 'pagamentos-maquininhas') content = <PaymentsHub />;
     else if (item.id === 'dados-empresa') content = <CompanySettingsTab />;
     else if (item.id === 'usuarios-perfis') content = <UsersAndRolesTab />;
     else if (item.id === 'diagnostico-backup') content = <DiagnosticsTab />;

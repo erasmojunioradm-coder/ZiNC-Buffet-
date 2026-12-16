@@ -77,3 +77,26 @@ Este documento registra tudo o que foi implementado em código/estrutura, mas **
    - Imprimir a ficha operacional PDF (`PROD-xxxx-ficha-operacional.pdf`) para uma festa real do ZiNC Buffet e validar com o Chef e líderes de praça a clareza da divisão por praças, alertas de alergias, separação em peso bruto e sequência de checklist `D-7` a `Pós-Evento`.
 2. **Teste de usabilidade do checklist em tablet na cozinha:**
    - Acessar **Operação e Equipe → Produção e Cozinha** via navegador ou aplicativo Electron em tablet na cozinha durante um pré-preparo real e confirmar velocidade de marcação das tarefas e status dos pratos.
+
+## ETAPA 13 — Pendente de teste real externo
+
+1. **Leitura do QR Code Pix em aplicativo bancário real:**
+   - Configurar a chave Pix real do ZiNC Buffet em *Administração → Dados da Empresa*, gerar uma cobrança de R$ 1,00 em **Financeiro → Pix e Maquininhas** e escanear o QR Code / colar o código Copia e Cola no aplicativo bancário de celular para confirmar compatibilidade total dos dados do recebedor.
+2. **Conferência das taxas reais da maquininha SumUp / adquirente no primeiro fechamento:**
+   - Cadastrar as maquininhas físicas da empresa com os percentuais vigentes do contrato (débito, crédito 1x, 2x–6x, 7x–12x e antecipação) e conferir na exportação CSV se o valor líquido previsto coincide com o extrato da operadora.
+
+
+## ETAPA 14 — Pendente de teste real externo
+
+1. **Validação dos critérios de 30% de Estrutura e Partilha com a Diretoria e Parceria:**
+   - Realizar o primeiro fechamento real de uma festa concluída do ZiNC Buffet em **Financeiro → Fechamento e Parceria**, conferindo se os custos automáticos de requisições de estoque, taxas da SumUp e lançamentos do centro de custo batem integralmente com os comprovantes reais.
+2. **Conferência visual e assinatura dos relatórios PDF ZiNC e Parceria:**
+   - Gerar os dois PDFs (`FEC-xxxx-relatorio-zinc.pdf` e `FEC-xxxx-relatorio-parceria.pdf`), abrir no aplicativo Electron e no navegador e validar com a parceria o formato de prestação de contas e reembolsos de Pix de compras.
+
+## ETAPA 15 — Pendente de teste real externo
+
+1. **Disparo real de mensagens via WhatsApp Web / aplicativo desktop:**
+   - O botão **Abrir WhatsApp** (`https://wa.me/55...`) e o botão **Copiar msg WhatsApp** funcionam offline para preparar a mensagem; validar no computador e celular da equipe comercial do ZiNC Buffet a abertura direta no WhatsApp Web/App com os contatos reais.
+2. **Validação da cadência de retornos e degustações com os consultores:**
+   - Testar durante uma semana real de atendimentos o acompanhamento das colunas do funil Kanban, lembretes de follow-up e conversão direta para Proposta (`PROP-xxxx`) e pré-reserva na Agenda (`EVT-xxxx`).
+

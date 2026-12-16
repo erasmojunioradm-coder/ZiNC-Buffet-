@@ -194,7 +194,8 @@ export const MENU_REGISTRY: MenuRegistryItem[] = [
     permission: 'crm:view',
     description: 'Funil comercial de interessados, degustações agendadas e retornos.',
     keywords: ['crm', 'leads', 'funil', 'degustacao', 'atendimento', 'whatsapp'],
-    stage: 17,
+    stage: 15,
+    implemented: true,
   },
 
   // 3. Clientes e Contratos
@@ -367,6 +368,7 @@ export const MENU_REGISTRY: MenuRegistryItem[] = [
     description: 'Base única da festa, DRE, 30% estrutura, Pix de compras e relatórios ZiNC e Parceria.',
     keywords: ['fechamento', 'dre', 'parceria', 'socia', 'pix', '30%', 'extras', 'lucro'],
     stage: 14,
+    implemented: true,
   },
   {
     id: 'pagamentos-maquininhas',
@@ -380,6 +382,7 @@ export const MENU_REGISTRY: MenuRegistryItem[] = [
     description: 'Cobranças Pix, links de pagamento e cadastro de maquininhas SumUp e outras marcas.',
     keywords: ['pix', 'cartao', 'maquininha', 'sumup', 'terminal', 'taxa', 'estorno'],
     stage: 13,
+    implemented: true,
   },
 
   // 7. Relatórios

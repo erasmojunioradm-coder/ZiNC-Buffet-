@@ -13,4 +13,7 @@ export * from './events.js';
 export * from './contracts.js';
 export * from './proposals.js';
 export * from './production.js';
+export * from './payments.js';
+export * from './closing.js';
+export * from './crm.js';
 export * from './diagnostics.js';

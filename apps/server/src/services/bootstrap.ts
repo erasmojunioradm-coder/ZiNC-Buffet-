@@ -23,6 +23,10 @@ const DEFAULT_SEQUENCES = [
   { documentType: 'REQUISITION', prefix: 'REQ-', currentValue: 0, padding: 4 },
   { documentType: 'PURCHASE', prefix: 'CMP-', currentValue: 0, padding: 4 },
   { documentType: 'PRODUCTION_ORDER', prefix: 'PROD-', currentValue: 0, padding: 4 },
+  { documentType: 'PAYMENT_CHARGE', prefix: 'PAG-', currentValue: 0, padding: 4 },
+  { documentType: 'PAYMENT_REFUND', prefix: 'EST-', currentValue: 0, padding: 4 },
+  { documentType: 'EVENT_CLOSING', prefix: 'FEC-', currentValue: 0, padding: 4 },
+  { documentType: 'CRM_LEAD', prefix: 'CRM-', currentValue: 0, padding: 4 },
 ];
 
 const DEFAULT_CHART_ACCOUNTS = [
